@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.vercel/
+.npm-cache/
+.env*
+!.env.example
+*.log
+logs/
+.codex-logs/
+out/
+coverage/
+playwright-report/
+test-results/
+website-capture/
