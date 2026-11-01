@@ -226,8 +226,22 @@ function footer() {
 }
 
 function cardLink(path, title, description, eyebrow, mark, specs = []) {
+  const imageMap = {
+    AMF: "AMF_PANEL.jpg",
+    APFC: "APFC_PANEL.jpg",
+    LV: "LOW VOLTAGE PANEL.webp",
+    MCC: "MCC_PANEL.webp",
+    PCC: "PCC_PANEL.jpg",
+    VFD: "Variable-Frequency-Drive-Panel_VDF.jpg"
+  };
+  const imgSrc = imageMap[mark] ? "/" + imageMap[mark] : "";
   const tenderSpecs = (specs || []).slice(0, 4).map(([lbl, val]) => "<div class=\"tender-spec-item\"><span class=\"tender-spec-lbl\">" + escapeHtml(lbl) + "</span><span class=\"tender-spec-val\">" + escapeHtml(val) + "</span></div>").join("");
-  return "<article class=\"catalog-card\"><div class=\"catalog-card-top\"><span class=\"product-mark\" aria-hidden=\"true\">" + escapeHtml(mark || "TR") + "</span><span class=\"card-tender-badge\">CPRI TESTED</span><span class=\"card-arrow\" aria-hidden=\"true\">↗</span></div><div class=\"card-copy\"><span class=\"card-eyebrow\">" + escapeHtml(eyebrow || "Product") + "</span><h3><a href=\"" + path + "\">" + escapeHtml(title) + "</a></h3><p>" + escapeHtml(description) + "</p></div>" + (tenderSpecs ? "<div class=\"card-tender-matrix\" aria-label=\"Tender specifications\">" + tenderSpecs + "</div>" : "") + "<a class=\"card-link\" href=\"" + path + "\">Explore technical datasheet <span aria-hidden=\"true\">→</span></a></article>";
+  return "<article class=\"catalog-card\">"
+    + "<div class=\"catalog-card-top\"><span class=\"product-mark\" aria-hidden=\"true\">" + escapeHtml(mark || "TR") + "</span><span class=\"card-tender-badge\">CPRI TESTED</span><span class=\"card-arrow\" aria-hidden=\"true\">↗</span></div>"
+    + (imgSrc ? "<div class=\"card-image\"><img src=\"" + imgSrc + "\" alt=\"" + escapeHtml(title) + "\" loading=\"lazy\" style=\"width:100%;height:auto;object-fit:cover;\"/></div>" : "")
+    + "<div class=\"card-copy\"><span class=\"card-eyebrow\">" + escapeHtml(eyebrow || "Product") + "</span><h3><a href=\"" + path + "\">" + escapeHtml(title) + "</a></h3><p>" + escapeHtml(description) + "</p></div>"
+    + (tenderSpecs ? "<div class=\"card-tender-matrix\" aria-label=\"Tender specifications\">" + tenderSpecs + "</div>" : "")
+    + "<a class=\"card-link\" href=\"" + path + "\">Explore technical datasheet <span aria-hidden=\"true\">→</span></a></article>";
 }
 
 function articleCard(article) {
