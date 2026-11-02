@@ -565,17 +565,17 @@ const articles = [
 ];
 
 const staticPages = {
-  "/": { kind: "home", title: "Industrial electrical panel manufacturer", metaTitle: "Industrial electrical panel manufacturer | Power Metal Works", description: "Power Metal Works designs and manufactures low-voltage panels, solar electrical panels, and distribution and protection systems at the Sample Warehouse.", kicker: "Switchgear manufacturing", summary: "Electrical systems designed around the work they need to do.", source: "Captured public company material" },
-  "/products/": { kind: "products", title: "Electrical panels and power distribution solutions", metaTitle: "Electrical panels and power distribution solutions | Power Metal Works", description: "Explore Power Metal Works's low-voltage power, solar electrical, and distribution and protection panels.", kicker: "Product portfolio", summary: "Panel families for industrial, infrastructure, commercial, and renewable energy applications.", source: "Captured public product catalog" },
-  "/about-vanguard-power-systems/": { kind: "about", title: "Engineering reliable power solutions", metaTitle: "About Power Metal Works | Industrial electrical panel manufacturer", description: "Learn about Power Metal Works, its electrical panel engineering and manufacturing work, and its Sample Warehouse.", kicker: "About Power Metal Works", summary: "An engineering and manufacturing company focused on power distribution and control panels.", source: "Captured public company material" },
-  "/electrical-panels-blog/": { kind: "articles", title: "Ideas for better electrical systems", metaTitle: "Electrical panels and industrial automation insights | Power Metal Works", description: "Read Power Metal Works articles on electrical panels, industrial power systems, solar projects, and product selection.", kicker: "Insights", summary: "Practical notes for engineers, EPC teams, and specialists who specify electrical systems.", source: "Captured public article archive" },
-  "/contact-us-electrical-panel-manufacturer-in-india/": { kind: "contact", title: "Let's Discuss Your Electrical Requirements", metaTitle: "Contact Our Sales Team | Power Metal Works", description: "Looking for reliable electrical panels and power distribution solutions? Share your project requirements with us. Our sales team will get in touch to understand your needs and assist you with the right solution.", kicker: "CONTACT OUR SALES TEAM", summary: "Looking for reliable electrical panels and power distribution solutions? Share your project requirements with us. Our sales team will get in touch to understand your needs and assist you with the right solution.", source: "Captured public contact page" },
-  "/manufacturing-and-capabilities/": { kind: "manufacturing", title: "Manufacturing, testing, and engineering", metaTitle: "Manufacturing and capabilities | Power Metal Works", description: "Explore Power Metal Works's published fabrication, manufacturing, electrical testing, and design capabilities at its Sample Warehouse.", kicker: "Capabilities", summary: "Engineering, fabrication, and testing connected across the panel lifecycle.", source: "Captured public manufacturing page" },
-  "/careers/": { kind: "careers", title: "Careers in electrical panel manufacturing", metaTitle: "Careers at Power Metal Works", description: "Explore the values and work described on Power Metal Works' public careers page.", kicker: "Careers", summary: "Learn about work across electrical engineering, manufacturing, and renewable energy systems.", source: "Captured public careers page; direct contact details omitted from this redesign" },
-  "/faqs/": { kind: "faqs", title: "Frequently asked questions", metaTitle: "Electrical panel FAQs | Power Metal Works", description: "Answers to common questions about low-voltage panels, MCC and PCC panels, solar panels, APFC panels, and project enquiries.", kicker: "Help centre", summary: "Start with common panel and project questions, then contact the team with your application details.", source: "Captured public FAQ page" },
-  "/category/electrical-panel/": { kind: "category", title: "Electrical panel guides", metaTitle: "Electrical panel guides | Power Metal Works", description: "Guides to MCC panels, low-tension panels, solar project specifications, and electrical panel selection.", kicker: "Article collection", summary: "Electrical panel articles from the Power Metal Works insights archive.", category: "Electrical panels", source: "Captured WordPress category archive" },
-  "/category/manufacturer/": { kind: "category", title: "Choosing a panel manufacturer", metaTitle: "Manufacturer selection articles | Power Metal Works", description: "Guidance on reviewing electrical panel manufacturers, engineering, quality, testing, and support.", kicker: "Article collection", summary: "Questions to ask when comparing an electrical panel manufacturer.", category: "Manufacturer", source: "Captured WordPress category archive" },
-  "/category/tips/": { kind: "category", title: "Electrical panel selection tips", metaTitle: "Electrical panel tips | Power Metal Works", description: "Practical tips for selecting electrical panels and planning industrial and solar electrical systems.", kicker: "Article collection", summary: "A focused collection of electrical panel selection guidance.", category: "Tips", source: "Captured WordPress category archive" }
+  "/": { kind: "home", title: "Industrial Electrical Panel Manufacturer", metaTitle: "Industrial Electrical Panel Manufacturer | Power Metal Works", description: "Power Metal Works designs and manufactures low-voltage panels, solar electrical panels, and distribution and protection systems at the Sample Warehouse.", kicker: "Switchgear Manufacturing", summary: "Electrical systems designed around the work they need to do.", source: "Captured public company material" },
+  "/products/": { kind: "products", title: "Electrical Panels and Power Distribution Solutions", metaTitle: "Electrical Panels and Power Distribution Solutions | Power Metal Works", description: "Explore Power Metal Works's low-voltage power, solar electrical, and distribution and protection panels.", kicker: "Product Portfolio", summary: "Panel families for industrial, infrastructure, commercial, and renewable energy applications.", source: "Captured public product catalog" },
+  "/about-vanguard-power-systems/": { kind: "about", title: "Engineering Reliable Power Solutions", metaTitle: "About Power Metal Works | Industrial Electrical Panel Manufacturer", description: "Learn about Power Metal Works, its electrical panel engineering and manufacturing work, and its Sample Warehouse.", kicker: "About Power Metal Works", summary: "An engineering and manufacturing company focused on power distribution and control panels.", source: "Captured public company material" },
+  "/electrical-panels-blog/": { kind: "articles", title: "Ideas for Better Electrical Systems", metaTitle: "Electrical Panels and Industrial Automation Insights | Power Metal Works", description: "Read Power Metal Works articles on electrical panels, industrial power systems, solar projects, and product selection.", kicker: "Insights", summary: "Practical notes for engineers, EPC teams, and specialists who specify electrical systems.", source: "Captured public article archive" },
+  "/contact-us-electrical-panel-manufacturer-in-india/": { kind: "contact", title: "Let's Discuss Your Electrical Requirements", metaTitle: "Contact Our Sales Team | Power Metal Works", description: "Looking for reliable electrical panels and power distribution solutions? Share your project requirements with us. Our sales team will get in touch to understand your needs and assist you with the right solution.", kicker: "Contact Our Sales Team", summary: "Looking for reliable electrical panels and power distribution solutions? Share your project requirements with us. Our sales team will get in touch to understand your needs and assist you with the right solution.", source: "Captured public contact page" },
+  "/manufacturing-and-capabilities/": { kind: "manufacturing", title: "Manufacturing, Testing, and Engineering", metaTitle: "Manufacturing and Capabilities | Power Metal Works", description: "Explore Power Metal Works's published fabrication, manufacturing, electrical testing, and design capabilities at its Sample Warehouse.", kicker: "Capabilities", summary: "Engineering, fabrication, and testing connected across the panel lifecycle.", source: "Captured public manufacturing page" },
+  "/careers/": { kind: "careers", title: "Careers in Electrical Panel Manufacturing", metaTitle: "Careers at Power Metal Works", description: "Explore the values and work described on Power Metal Works' public careers page.", kicker: "Careers", summary: "Learn about work across electrical engineering, manufacturing, and renewable energy systems.", source: "Captured public careers page; direct contact details omitted from this redesign" },
+  "/faqs/": { kind: "faqs", title: "Frequently Asked Questions", metaTitle: "Electrical Panel FAQs | Power Metal Works", description: "Answers to common questions about low-voltage panels, MCC and PCC panels, solar panels, APFC panels, and project enquiries.", kicker: "Help Centre", summary: "Start with common panel and project questions, then contact the team with your application details.", source: "Captured public FAQ page" },
+  "/category/electrical-panel/": { kind: "category", title: "Electrical Panel Guides", metaTitle: "Electrical Panel Guides | Power Metal Works", description: "Guides to MCC panels, low-tension panels, solar project specifications, and electrical panel selection.", kicker: "Article Collection", summary: "Electrical panel articles from the Power Metal Works insights archive.", category: "Electrical panels", source: "Captured WordPress category archive" },
+  "/category/manufacturer/": { kind: "category", title: "Choosing a Panel Manufacturer", metaTitle: "Manufacturer Selection Articles | Power Metal Works", description: "Guidance on reviewing electrical panel manufacturers, engineering, quality, testing, and support.", kicker: "Article Collection", summary: "Questions to ask when comparing an electrical panel manufacturer.", category: "Manufacturer", source: "Captured WordPress category archive" },
+  "/category/tips/": { kind: "category", title: "Electrical Panel Selection Tips", metaTitle: "Electrical Panel Tips | Power Metal Works", description: "Practical tips for selecting electrical panels and planning industrial and solar electrical systems.", kicker: "Article Collection", summary: "A focused collection of electrical panel selection guidance.", category: "Tips", source: "Captured WordPress category archive" }
 };
 
 const aliases = new Map([
@@ -663,8 +663,34 @@ function articleCard(article) {
   return "<article class=\"article-card\">" + imgHtml + "<div class=\"article-card-meta\"><span>" + escapeHtml(article.category) + "</span><span aria-hidden=\"true\">/</span><span>" + escapeHtml(article.read) + "</span></div><h2><a href=\"" + article.path + "\">" + escapeHtml(article.title) + "</a></h2><p>" + escapeHtml(article.excerpt) + "</p><a class=\"text-link\" href=\"" + article.path + "\">Read article <span aria-hidden=\"true\">→</span></a></article>";
 }
 
+const TITLE_CASE_EXCEPTIONS = new Set([
+  "a", "an", "the",
+  "and", "but", "or", "nor", "for", "so", "yet",
+  "as", "at", "by", "in", "of", "off", "on", "per", "to", "up", "via", "with"
+]);
+
+function toTitleCase(text) {
+  if (!text) return "";
+  const words = String(text).split(" ");
+  return words
+    .map((word, index) => {
+      if (!word) return word;
+      const lower = word.toLowerCase();
+      const isFirstOrLast = index === 0 || index === words.length - 1;
+      const cleanWord = lower.replace(/^[^\w]+|[^\w]+$/g, "");
+      if (!isFirstOrLast && TITLE_CASE_EXCEPTIONS.has(cleanWord)) {
+        return lower;
+      }
+      if (/^[0-9]+$/.test(word)) return word;
+      return lower.charAt(0).toUpperCase() + lower.slice(1);
+    })
+    .join(" ");
+}
+
 function pageIntro(page, extraClass) {
-  return "<section class=\"page-intro " + (extraClass || "") + "\"><div class=\"container intro-inner\"><div><p class=\"eyebrow\"><span class=\"eyebrow-rule\"></span>" + escapeHtml(page.kicker || "Power Metal Works") + "</p><h1>" + escapeHtml(page.title) + "</h1><p class=\"intro-summary\">" + escapeHtml(page.summary) + "</p></div></div></section>";
+  const kicker = toTitleCase(page.kicker || "Power Metal Works");
+  const title = toTitleCase(page.title);
+  return "<section class=\"page-intro " + (extraClass || "") + "\"><div class=\"container intro-inner\"><div><p class=\"eyebrow\"><span class=\"eyebrow-rule\"></span>" + escapeHtml(kicker) + "</p><h1>" + escapeHtml(title) + "</h1><p class=\"intro-summary\">" + escapeHtml(page.summary) + "</p></div></div></section>";
 }
 
 function renderHome() {
@@ -716,7 +742,7 @@ function renderArticlesList(category, title, description) {
   const found = articles.filter((article) => !normalizedCategory
     || normalizedCategory === "electrical panels"
     || ((normalizedCategory === "manufacturer" || normalizedCategory === "tips") && article.category === "Manufacturer selection"));
-  const intro = { kicker: category ? "Article collection" : "Insights", title: title || "Ideas for Better Electrical Systems", summary: description || "Practical notes for engineers, EPC teams, and specialists who specify electrical systems." };
+  const intro = { kicker: category ? "Article Collection" : "Insights", title: title || "Ideas for Better Electrical Systems", summary: description || "Practical notes for engineers, EPC teams, and specialists who specify electrical systems." };
   return "<main id=\"main\">" + pageIntro(intro, "intro-sand") + "<section class=\"section-block\"><div class=\"container\"><div class=\"article-grid article-grid-list\">" + found.map(articleCard).join("") + "</div></div></section></main>";
 }
 
@@ -894,14 +920,14 @@ export function renderPublicRequest(pathname, searchParams = new URLSearchParams
 }
 
 export function renderRetiredPage() {
-  const page = { title: "This archive has been retired", metaTitle: "Page retired | Power Metal Works", description: "This author archive is no longer available." };
-  const body = "<main id=\"main\"><section class=\"page-intro intro-ink\"><div class=\"container intro-inner\"><div><p class=\"eyebrow eyebrow-light\"><span class=\"eyebrow-rule\"></span>Retired page</p><h1>This archive has been retired.</h1><p class=\"intro-summary\">The former WordPress author archive is no longer published. Browse Power Metal Works's current insights or return to the home page.</p><a class=\"button button-accent\" href=\"/electrical-panels-blog/\">Browse insights <span aria-hidden=\"true\">↗</span></a></div></div></section></main>";
-  return { type: "html", status: 410, contentType: "text/html; charset=utf-8", body: "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"robots\" content=\"noindex, nofollow\"><meta name=\"description\" content=\"This author archive is no longer available.\"><title>" + escapeHtml(page.metaTitle) + "</title><link rel=\"stylesheet\" href=\"/public-site.css\"></head><body class=\"public-site\">" + header("") + body + footer() + "</body></html>" };
+  const page = { title: "This Archive Has Been Retired", metaTitle: "Page Retired | Power Metal Works", description: "This author archive is retired and no longer available." };
+  const body = "<main id=\"main\"><section class=\"page-intro intro-ink\"><div class=\"container intro-inner\"><div><p class=\"eyebrow eyebrow-light\"><span class=\"eyebrow-rule\"></span>Retired Page</p><h1>This Archive Has Been Retired</h1><p class=\"intro-summary\">The former WordPress author archive has been retired and is no longer published. Browse Power Metal Works's current insights or return to the home page.</p><a class=\"button button-accent\" href=\"/electrical-panels-blog/\">Browse insights <span aria-hidden=\"true\">↗</span></a></div></div></section></main>";
+  return { type: "html", status: 410, contentType: "text/html; charset=utf-8", body: "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"robots\" content=\"noindex, nofollow\"><meta name=\"description\" content=\"This author archive is retired and no longer available.\"><title>" + escapeHtml(page.metaTitle) + "</title><link rel=\"stylesheet\" href=\"/public-site.css\"></head><body class=\"public-site\">" + header("") + body + footer() + "</body></html>" };
 }
 
 export function renderNotFoundPage() {
-  const page = { title: "Page not found", description: "The page you requested could not be found." };
-  const body = "<main id=\"main\"><section class=\"page-intro intro-sand\"><div class=\"container intro-inner\"><div><p class=\"eyebrow\"><span class=\"eyebrow-rule\"></span>404 / Not found</p><h1>We cannot find<br>that page.</h1><p class=\"intro-summary\">The address may have changed. Browse the product catalog or return to Power Metal Works's home page.</p><a class=\"button button-dark\" href=\"/\">Back to home <span aria-hidden=\"true\">↗</span></a></div></div></section></main>";
+  const page = { title: "Page Not Found", description: "The page you requested could not be found." };
+  const body = "<main id=\"main\"><section class=\"page-intro intro-sand\"><div class=\"container intro-inner\"><div><p class=\"eyebrow\"><span class=\"eyebrow-rule\"></span>404 / Not Found</p><h1>We Cannot Find<br>That Page</h1><p class=\"intro-summary\">The address may have changed. Browse the product catalog or return to Power Metal Works's home page.</p><a class=\"button button-dark\" href=\"/\">Back to home <span aria-hidden=\"true\">↗</span></a></div></div></section></main>";
   return { type: "html", status: 404, contentType: "text/html; charset=utf-8", body: "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"robots\" content=\"noindex, nofollow\"><meta name=\"description\" content=\"" + page.description + "\"><title>" + page.title + " | Power Metal Works</title><link rel=\"stylesheet\" href=\"/public-site.css\"></head><body class=\"public-site\">" + header("") + body + footer() + "</body></html>" };
 }
 
