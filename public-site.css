@@ -1574,6 +1574,10 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; word-break: break-wo
   background: var(--pub-peacock-dark);
   border-bottom: 1px solid rgba(224, 122, 30, 0.22);
 }
+.intro-ink h1,
+.intro-ink .intro-inner h1 {
+  color: white;
+}
 .intro-ink .intro-summary { color: var(--ink-dark-secondary); }
 .intro-ink .intro-index {
   border-color: rgba(224, 122, 30, 0.6);
