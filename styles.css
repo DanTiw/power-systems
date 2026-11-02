@@ -147,7 +147,8 @@ h1, h2, h3, h4 { text-wrap: balance; }
 
 .app-shell { min-height: 100vh; }
 .sidebar { position: fixed; z-index: 30; inset: 0 auto 0 0; display: flex; width: 252px; flex-direction: column; padding: 22px 14px 14px; color: var(--ink-dark-primary); background: var(--navy); box-shadow: 5px 0 18px rgb(15 36 43 / 5%); }
-.brand { display: flex; align-items: center; gap: 11px; padding: 0 10px; min-height: 49px; }
+.brand { display: flex; align-items: center; gap: 12px; padding: 0 10px; min-height: 54px; }
+.brand .brand-logo { width: 42px; height: 42px; object-fit: contain; flex-shrink: 0; }
 .brand-mark { display: grid; width: 34px; height: 34px; padding: 7px; grid-template-columns: 1fr 1fr; gap: 3px; border: 1px solid var(--border-dark-hairline); border-radius: 9px; transform: rotate(-5deg); }
 .brand-mark span { border-radius: 2px; background: var(--accent-telemetry-cyan); }
 .brand-mark span:nth-child(2), .brand-mark span:nth-child(3) { opacity: .46; }

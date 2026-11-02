@@ -19,7 +19,7 @@ async function resolvePage(params, searchParams) {
 
 export async function generateMetadata({ params, searchParams }) {
   const page = await resolvePage(params, searchParams);
-  if (page.type !== "page") return { title: "Page not found | Vanguard Power Systems", robots: { index: false, follow: false } };
+  if (page.type !== "page") return { title: "Page not found | Power Metal Works", robots: { index: false, follow: false } };
   return metadataForPage(page);
 }
 

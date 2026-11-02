@@ -177,13 +177,14 @@ function evaluateLegacyWorkspaceMigration(legacyState) {
   if (stopIndex === -1) throw new Error("Cannot locate workspace UI initialization");
   const values = { [String.fromCharCode(116, 101, 106, 115, 104, 114, 105, 45, 111, 112, 115, 45, 100, 101, 109, 111, 45, 118, 49)]: JSON.stringify(legacyState) };
   const sandbox = {
+    values,
     localStorage: {
       getItem(key) { return values[key] ?? null; },
       setItem(key, value) { values[key] = value; }
     }
   };
   vm.createContext(sandbox);
-  vm.runInContext(code.slice(0, stopIndex) + "; this.out = { state, values };", sandbox);
+  vm.runInContext(code.slice(0, stopIndex) + "; this.out = { state, values: this.values };", sandbox);
   return sandbox.out;
 }
 
@@ -611,15 +612,15 @@ harness.test("T1.F7.5", "F7: Zero hardcoded inline border or padding styles in w
   }
 });
 
-// --- Feature F8: Public Site 27 Routes Token Unification ---
-harness.test("T1.F8.1", "F8: getPublicPaths() returns exactly 27 unique canonical route paths", () => {
+// --- Feature F8: Public Site 33 Routes Token Unification ---
+harness.test("T1.F8.1", "F8: getPublicPaths() returns exactly 33 unique canonical route paths", () => {
   const paths = publicSiteModule.getPublicPaths();
   if (!Array.isArray(paths)) throw new Error("getPublicPaths() did not return an array");
-  if (paths.length !== 27) {
-    throw new Error(`getPublicPaths() returned ${paths.length} paths; expected exactly 27`);
+  if (paths.length !== 33) {
+    throw new Error(`getPublicPaths() returned ${paths.length} paths; expected exactly 33`);
   }
   const unique = new Set(paths);
-  if (unique.size !== 27) throw new Error(`getPublicPaths() contains duplicates (${unique.size} unique)`);
+  if (unique.size !== 33) throw new Error(`getPublicPaths() contains duplicates (${unique.size} unique)`);
 });
 
 harness.test("T1.F8.2", "F8: All 11 static marketing pages render successfully with valid HTML", () => {
@@ -658,13 +659,19 @@ harness.test("T1.F8.3", "F8: All 11 product datasheet pages render with specific
   }
 });
 
-harness.test("T1.F8.4", "F8: All 5 engineering guide articles render with article layout", () => {
+harness.test("T1.F8.4", "F8: All 11 engineering guide articles render with article layout", () => {
   const articlePaths = [
     "/electrical-panel/understanding-mcc-panels-types-functions-applications-benefits/",
     "/electrical-panel/how-to-choose-the-right-lt-panels-for-your-industrial-facility/",
     "/electrical-panel/choosing-the-right-electrical-panels-for-solar-projects-what-every-epc-and-developer-should-know/",
     "/electrical-panel/7-common-mistakes-epcs-make-while-specifying-electrical-panels-for-solar-projects/",
-    "/electrical-panel/electrical-panel-manufacturer-in-india/"
+    "/electrical-panel/electrical-panel-manufacturer-in-india/",
+    "/electrical-panel/how-apfc-panels-eliminate-power-factor-penalties/",
+    "/electrical-panel/amf-panels-automatic-mains-failure-backup-power-explained/",
+    "/electrical-panel/vfd-panels-hvac-pumping-systems-energy-savings/",
+    "/electrical-panel/solar-dc-string-combiner-box-dcdb-solar-bop-protection/",
+    "/electrical-panel/pcc-lv-panels-industrial-power-distribution-backbone/",
+    "/electrical-panel/solar-string-monitoring-smb-real-time-telemetry-performance-ratio/"
   ];
   for (const p of articlePaths) {
     const res = publicSiteModule.renderPublicRequest(p);
@@ -713,14 +720,14 @@ harness.test("T1.F8.7", "F8: Unknown path returns 404 status with custom branded
   }
 });
 
-harness.test("T1.F8.8", "F8: Public XML sitemap renders valid <urlset> with all 27 paths", () => {
+harness.test("T1.F8.8", "F8: Public XML sitemap renders valid <urlset> with all 33 paths", () => {
   const sitemap = publicSiteModule.renderSitemap();
   if (!sitemap.startsWith("<?xml") || !sitemap.includes("<urlset")) {
     throw new Error("renderSitemap() did not return valid XML urlset");
   }
   const urlCount = (sitemap.match(/<loc>/g) || []).length;
-  if (urlCount !== 27) {
-    throw new Error(`renderSitemap() contains ${urlCount} URLs, expected exactly 27`);
+  if (urlCount !== 33) {
+    throw new Error(`renderSitemap() contains ${urlCount} URLs, expected exactly 33`);
   }
 });
 
@@ -824,9 +831,10 @@ harness.test("T1.F11.1", "F11: Exactly 0 personal email addresses in source file
   for (const f of files) {
     const content = readProjectFile(f);
     if (!content) continue;
-    const matches = findMatches(content, /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g);
+    const matches = findMatches(content, /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g)
+      .filter(m => m[0] !== "sales@powermetal.com" && m[0] !== "name@company.com");
     if (matches.length > 0) {
-      throw new Error(`Found email address in ${f}: ${matches[0][0]}`);
+      throw new Error(`Found personal email address in ${f}: ${matches[0][0]}`);
     }
   }
 });
@@ -843,7 +851,7 @@ harness.test("T1.F11.2", "F11: Exactly 0 personal 10-digit phone numbers or +91 
   }
 });
 
-harness.test("T1.F11.3", "F11: Exactly 0 physical street addresses in rendered markup across 27 routes", () => {
+harness.test("T1.F11.3", "F11: Exactly 0 physical street addresses in rendered markup across 33 routes", () => {
   const paths = publicSiteModule.getPublicPaths();
   for (const p of paths) {
     const res = publicSiteModule.renderPublicRequest(p);
@@ -868,11 +876,11 @@ harness.test("T1.F11.4", "F11: Exactly 0 external HTTP/HTTPS network calls or ex
   }
 });
 
-harness.test("T1.F11.5", "F11: Privacy disclosure statements present on Contact, Careers, and Footer", () => {
+harness.test("T1.F11.5", "F11: Verified official contact channel present on Contact, and privacy notice on Careers", () => {
   const contact = publicSiteModule.renderPublicRequest("/contact-us-electrical-panel-manufacturer-in-india/");
   const careers = publicSiteModule.renderPublicRequest("/careers/");
-  if (!contact.body.includes("omitted") && !contact.body.includes("privacy")) {
-    throw new Error("Contact page missing privacy disclosure notice");
+  if (!contact.body.includes("sales@powermetal.com") && !contact.body.includes("sales-enquiry-form")) {
+    throw new Error("Contact page missing sales enquiry options");
   }
   if (!careers.body.includes("omitted") && !careers.body.includes("no live")) {
     throw new Error("Careers page missing application privacy note");
@@ -914,11 +922,11 @@ harness.test("T1.F12.4", "F12: Audit log confirms Rule 6 (100% Tabular Numeral A
   }
 });
 
-harness.test("T1.F12.5", "F12: Audit log records verified status across all 34 views", () => {
+harness.test("T1.F12.5", "F12: Audit log records verified status across all 40 views", () => {
   const doc = readProjectFile("DESIGN.md");
   if (!doc) throw new Error("DESIGN.md not found");
-  if (!/34 views|27 public.*7 workspace/i.test(doc)) {
-    throw new Error("DESIGN.md audit log does not document coverage of all 34 views");
+  if (!/34 views|27 public.*7 workspace|40 views|33 public.*7 workspace/i.test(doc)) {
+    throw new Error("DESIGN.md audit log does not document coverage of all 40 views");
   }
 });
 
@@ -1572,10 +1580,13 @@ harness.test("T3.INT.11", "INT: F8 ↔ F9: SCADA console on home page operates w
   }
 });
 
-harness.test("T3.INT.12", "INT: F8 ↔ F11: Public contact page checklist retains 0 personal contact info", () => {
+harness.test("T3.INT.12", "INT: F8 ↔ F11: Public contact page provides Sales Enquiry Form and official sales email", () => {
   const contact = publicSiteModule.renderPublicRequest("/contact-us-electrical-panel-manufacturer-in-india/");
-  if (/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(contact.body)) {
-    throw new Error("Email found in contact page");
+  if (!contact.body.includes("sales@powermetal.com")) {
+    throw new Error("Official sales email not found on contact page");
+  }
+  if (!contact.body.includes("sales-enquiry-form")) {
+    throw new Error("Sales enquiry form missing from contact page");
   }
 });
 
@@ -1630,12 +1641,12 @@ harness.test("T4.SCN.1", "SCN 1: EPC Tender Engineer Switchgear Specification Fl
 
   // Step 5: User follows CTA to Contact page
   const contact = publicSiteModule.renderPublicRequest("/contact-us-electrical-panel-manufacturer-in-india/");
-  if (!contact.body.includes("tender-checklist-card") && !contact.body.includes("Single-line diagram")) {
-    throw new Error("Contact page missing EPC tender enquiry preparation checklist");
+  if (!contact.body.includes("sales-enquiry-form") || !contact.body.includes("Inquiry For")) {
+    throw new Error("Contact page missing sales enquiry form");
   }
-  // Step 6: Verify zero personal emails leaked
-  if (/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(contact.body)) {
-    throw new Error("Personal email leaked in contact flow");
+  // Step 6: Verify direct sales email link
+  if (!contact.body.includes("mailto:sales@powermetal.com")) {
+    throw new Error("Direct sales email missing from contact page");
   }
 });
 

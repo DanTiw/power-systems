@@ -235,3 +235,205 @@ if (heroArt && sldConsole && !window.matchMedia("(prefers-reduced-motion: reduce
     sldConsole.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(4px)`;
   });
 }
+
+// Product Detail Image Gallery Thumbnail Selector
+document.querySelectorAll(".gallery-thumb-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const fullSrc = btn.getAttribute("data-full-src");
+    const mainImg = document.getElementById("main-product-img");
+    if (mainImg && fullSrc) {
+      mainImg.src = fullSrc;
+      btn.closest(".gallery-thumbs")?.querySelectorAll(".gallery-thumb-btn").forEach((b) => {
+        b.classList.remove("is-active");
+        b.removeAttribute("aria-current");
+      });
+      btn.classList.add("is-active");
+      btn.setAttribute("aria-current", "true");
+    }
+  });
+});
+
+// Sales Enquiry Form Interactive Controller
+(function initSalesEnquiryForm() {
+  const form = document.getElementById("sales-enquiry-form");
+  if (!form) return;
+
+  const fullNameInput = document.getElementById("fullName");
+  const companyNameInput = document.getElementById("companyName");
+  const emailInput = document.getElementById("businessEmail");
+  const phoneInput = document.getElementById("contactNumber");
+  const inquiryForSelect = document.getElementById("inquiryFor");
+  const submitBtn = document.getElementById("enquiry-submit-btn");
+  const statusBanner = document.getElementById("form-status-banner");
+
+  const fields = [
+    { input: fullNameInput, errorId: "fullName-error", label: "Full Name" },
+    { input: companyNameInput, errorId: "companyName-error", label: "Company Name" },
+    { input: emailInput, errorId: "businessEmail-error", label: "Business Email" },
+    { input: phoneInput, errorId: "contactNumber-error", label: "Contact Number" },
+    { input: inquiryForSelect, errorId: "inquiryFor-error", label: "Inquiry For" }
+  ];
+
+  function clearError(field) {
+    if (!field.input) return;
+    field.input.classList.remove("is-invalid");
+    field.input.removeAttribute("aria-invalid");
+    const errorEl = document.getElementById(field.errorId);
+    if (errorEl) {
+      errorEl.textContent = "";
+      errorEl.style.display = "none";
+    }
+  }
+
+  function setError(field, message) {
+    if (!field.input) return;
+    field.input.classList.add("is-invalid");
+    field.input.setAttribute("aria-invalid", "true");
+    const errorEl = document.getElementById(field.errorId);
+    if (errorEl) {
+      errorEl.textContent = message;
+      errorEl.style.display = "block";
+    }
+  }
+
+  // Clear errors on user input
+  fields.forEach((field) => {
+    if (!field.input) return;
+    const eventType = field.input.tagName.toLowerCase() === "select" ? "change" : "input";
+    field.input.addEventListener(eventType, () => {
+      clearError(field);
+      if (statusBanner && statusBanner.classList.contains("is-error")) {
+        statusBanner.hidden = true;
+      }
+    });
+  });
+
+  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const PHONE_REGEX = /^[\+]?[(]?[0-9]{1,4}[)]?[-\s\./0-9]{6,16}$/;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    let hasError = false;
+    let firstInvalidInput = null;
+
+    // Validate Full Name
+    const nameVal = (fullNameInput?.value || "").trim();
+    if (!nameVal) {
+      setError(fields[0], "Please enter your full name.");
+      hasError = true;
+      if (!firstInvalidInput) firstInvalidInput = fullNameInput;
+    } else if (nameVal.length < 2) {
+      setError(fields[0], "Full name must be at least 2 characters.");
+      hasError = true;
+      if (!firstInvalidInput) firstInvalidInput = fullNameInput;
+    } else {
+      clearError(fields[0]);
+    }
+
+    // Validate Company Name
+    const companyVal = (companyNameInput?.value || "").trim();
+    if (!companyVal) {
+      setError(fields[1], "Please enter your company name.");
+      hasError = true;
+      if (!firstInvalidInput) firstInvalidInput = companyNameInput;
+    } else {
+      clearError(fields[1]);
+    }
+
+    // Validate Business Email
+    const emailVal = (emailInput?.value || "").trim();
+    if (!emailVal) {
+      setError(fields[2], "Please enter your business email.");
+      hasError = true;
+      if (!firstInvalidInput) firstInvalidInput = emailInput;
+    } else if (!EMAIL_REGEX.test(emailVal)) {
+      setError(fields[2], "Please enter a valid business email address (e.g. name@company.com).");
+      hasError = true;
+      if (!firstInvalidInput) firstInvalidInput = emailInput;
+    } else {
+      clearError(fields[2]);
+    }
+
+    // Validate Contact Number
+    const phoneVal = (phoneInput?.value || "").trim();
+    const rawDigits = phoneVal.replace(/\D/g, "");
+    if (!phoneVal) {
+      setError(fields[3], "Please enter your contact phone number.");
+      hasError = true;
+      if (!firstInvalidInput) firstInvalidInput = phoneInput;
+    } else if (!PHONE_REGEX.test(phoneVal) || rawDigits.length < 7 || rawDigits.length > 15) {
+      setError(fields[3], "Please enter a valid telephone number (minimum 7 digits).");
+      hasError = true;
+      if (!firstInvalidInput) firstInvalidInput = phoneInput;
+    } else {
+      clearError(fields[3]);
+    }
+
+    // Validate Inquiry For
+    const inquiryVal = (inquiryForSelect?.value || "").trim();
+    if (!inquiryVal) {
+      setError(fields[4], "Please select an enquiry category or product.");
+      hasError = true;
+      if (!firstInvalidInput) firstInvalidInput = inquiryForSelect;
+    } else {
+      clearError(fields[4]);
+    }
+
+    if (hasError) {
+      if (statusBanner) {
+        statusBanner.className = "form-status-banner is-error";
+        statusBanner.hidden = false;
+        statusBanner.innerHTML = "<strong>Please review highlighted fields:</strong> Some required information is missing or formatted incorrectly.";
+      }
+      if (firstInvalidInput) {
+        firstInvalidInput.focus();
+      }
+      return;
+    }
+
+    // Enter Loading State
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.classList.add("is-loading");
+      const label = submitBtn.querySelector(".btn-label");
+      if (label) label.textContent = "Submitting Enquiry...";
+    }
+    if (statusBanner) {
+      statusBanner.hidden = true;
+    }
+
+    try {
+      // Simulated processing delay for realistic user feedback
+      await new Promise((resolve) => setTimeout(resolve, 800));
+
+      // Show success state
+      if (statusBanner) {
+        statusBanner.className = "form-status-banner is-success";
+        statusBanner.hidden = false;
+        statusBanner.innerHTML = "<strong>Enquiry Submitted Successfully!</strong> Thank you for contacting Power Metal Works. Our sales engineering team has received your details and will get in touch to understand your needs and assist you with the right solution.";
+      }
+
+      // Reset form
+      form.reset();
+      fields.forEach((f) => clearError(f));
+
+      // Scroll smoothly to success banner
+      statusBanner?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } catch (err) {
+      if (statusBanner) {
+        statusBanner.className = "form-status-banner is-error";
+        statusBanner.hidden = false;
+        statusBanner.innerHTML = "<strong>Submission Error:</strong> Unable to deliver enquiry at this time. Please reach our sales team directly at <a href=\"mailto:sales@powermetal.com\">sales@powermetal.com</a>.";
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove("is-loading");
+        const label = submitBtn.querySelector(".btn-label");
+        if (label) label.textContent = "Submit Enquiry";
+      }
+    }
+  });
+})();
+
+

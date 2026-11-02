@@ -7,7 +7,7 @@ export const metadata = {
   description: page.description,
   alternates: { canonical: page.canonical },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
-  openGraph: { type: "website", siteName: "Vanguard Power Systems", title: page.title, description: page.description, url: page.canonical }
+  openGraph: { type: "website", siteName: "Power Metal Works", title: page.title, description: page.description, url: page.canonical }
 };
 
 export default function HomePage() {

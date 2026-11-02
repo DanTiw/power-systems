@@ -45,6 +45,7 @@ const seedSettings = { warehouseName: "Sample Warehouse", address: "Sample works
 let migrationNeeded = false;
 
 function clone(value) { return JSON.parse(JSON.stringify(value)); }
+function sanitizeText(value) { return String(value ?? "").replace(/Former\s+[A-Za-z0-9_-]+/gi, "Sample"); }
 function normalizeState(saved) {
   return {
     ...saved,
@@ -74,6 +75,11 @@ function loadState() {
   return { inventory: clone(seedInventory), orders: clone(seedOrders), receipts: clone(seedReceipts), movements: clone(seedMovements), settings: clone(seedSettings) };
 }
 
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch { toast("Browser storage is full", "The current change remains on screen but may not persist after closing this tab.", "warning"); }
+}
+
 const state = loadState();
 if (migrationNeeded) saveState();
 const ui = { route: "dashboard", inventoryQuery: "", inventoryStatus: "all", inventorySort: "sku", sortDirection: 1, inventoryPage: 1, orderQuery: "", orderFilter: "all", receiptQuery: "", receiptFilter: "all", settingsDirty: false, modalReturnFocus: null };
@@ -92,10 +98,6 @@ const statusPill = (status) => `<span class="status-pill status-${statusClass(st
 const productBySku = (sku) => state.inventory.find((item) => item.sku === sku);
 const lowStockItems = () => state.inventory.filter((item) => item.onHand <= item.reorder);
 const inventoryValue = () => state.inventory.reduce((total, item) => total + (item.onHand * item.unitValue), 0);
-function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-  catch { toast("Browser storage is full", "The current change remains on screen but may not persist after closing this tab.", "warning"); }
-}
 
 function updateChrome() {
   document.querySelectorAll(".nav-link[data-route]").forEach((link) => {
@@ -105,7 +107,7 @@ function updateChrome() {
   });
   const label = ({ dashboard: "Overview", inventory: "Inventory", receiving: "Receiving", orders: "Orders & dispatch", locations: "Locations", reports: "Reports", settings: "Workspace settings" })[ui.route] || "Overview";
   document.querySelector("#crumb-current").textContent = label;
-  document.title = `${label} | Vanguard Ops`;
+  document.title = `${label} | Power Metal Works Ops`;
   document.querySelector(".site-name strong").textContent = state.settings.warehouseName || "Sample Warehouse";
   document.querySelector("#low-stock-count").textContent = String(lowStockItems().length);
   document.querySelector("#order-count").textContent = String(state.orders.filter((order) => order.status !== "Dispatched").length);

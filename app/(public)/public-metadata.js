@@ -8,7 +8,7 @@ export function metadataForPage(page) {
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
     openGraph: {
       type: page.openGraphType,
-      siteName: "Vanguard Power Systems",
+      siteName: "Power Metal Works",
       title: page.title,
       description: page.description,
       url: page.canonical

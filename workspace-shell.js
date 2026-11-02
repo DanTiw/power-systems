@@ -27,8 +27,8 @@ export const workspaceShell = String.raw`
 
     <div class="app-shell">
       <aside class="sidebar" id="sidebar" aria-label="Main navigation">
-        <a class="brand" href="#dashboard" aria-label="Vanguard Ops home">
-          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <a class="brand" href="#dashboard" aria-label="Power Metal Works Ops home">
+          <img class="brand-logo" src="/IMG/LOGO.png" alt="Power Metal Works Logo" width="42" height="42" />
           <span class="brand-copy"><strong translate="no">vanguard<span>ops</span></strong><small>WAREHOUSE CONTROL</small></span>
         </a>
         <div class="site-switcher">

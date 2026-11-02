@@ -4,10 +4,10 @@ import "../../public-site.css";
 
 export const metadata = {
   metadataBase: new URL(siteOrigin),
-  applicationName: "Vanguard Power Systems",
-  title: { default: "Vanguard Power Systems | Industrial Electrical Systems" },
+  applicationName: "Power Metal Works",
+  title: { default: "Power Metal Works | Industrial Electrical Systems" },
   description: "Industrial switchgear, power distribution, and control systems.",
-  openGraph: { type: "website", siteName: "Vanguard Power Systems", title: "Vanguard Power Systems", description: "Industrial switchgear, power distribution, and control systems." },
+  openGraph: { type: "website", siteName: "Power Metal Works", title: "Power Metal Works", description: "Industrial switchgear, power distribution, and control systems." },
   icons: { icon: "/favicon.svg" }
 };
 

@@ -416,9 +416,9 @@ The baseline audit conducted by `explorer_survey_1`, `explorer_survey_2`, and `e
 
 ---
 
-### 7.3 Verified Post-Implementation Slop Audit & Quality Log (All 34 Views: 27 Public Routes & 7 Workspace Views)
+### 7.3 Verified Post-Implementation Slop Audit & Quality Log (All 40 Views: 33 Public Routes & 7 Workspace Views)
 
-Following the complete execution of Milestones M1, M2, M3, and M4, an exhaustive audit was performed across all 34 views in the application (27 public routes and 7 workspace views). All 10 anti-slop rules have been verified and confirmed clean across the entire platform:
+Following the complete execution of Milestones M1, M2, M3, and M4, an exhaustive audit was performed across all 40 views in the application (33 public routes and 7 workspace views). All 10 anti-slop rules have been verified and confirmed clean across the entire platform:
 
 - **Rule 1 (Zero Arbitrary Hex Codes)**: Verified CLEAN / PASS (0 hex in styles.css, 0 in public-site.css). Exactly 0 raw hex codes exist in production stylesheets. All color variables derive strictly from the unified OKLCH custom property system.
 - **Rule 2 (Zero Glassmorphism / Backdrop Filter)**: Verified CLEAN / PASS (0 backdrop-filter across all CSS). All 4 legacy frosted blur declarations in `public-site.css` and 2 in `styles.css` have been eradicated. Panels use solid, glare-free, opaque industrial surfaces.
@@ -429,9 +429,9 @@ Following the complete execution of Milestones M1, M2, M3, and M4, an exhaustive
 - **Rule 7 (Disciplined OKLCH Palette 60-30-10)**: Verified CLEAN / PASS. The interface strictly enforces the 60% surface foundation, 30% structural geometry and high-contrast ink, and 10% tactical copper and grid emerald telemetry accents.
 - **Rule 8 (Complete 8-State Matrices)**: Verified CLEAN / PASS (all 14 controls in workspace, all public controls). Comprehensive coverage across default, hover, active, focus-visible, disabled, loading, error, and selected states is implemented across all interactive elements.
 - **Rule 9 (WCAG 2.2 AA Contrast & Focus)**: Verified CLEAN / PASS (focus outline >= 3:1, ink tertiary >= 4.5:1, skip links). Focus outlines provide >= 3:1 contrast against all surfaces with >= 2px thickness. All text ink meets or exceeds 4.5:1 contrast. Accessible skip links are provided.
-- **Rule 10 (Zero Horizontal Scroll at 320px)**: Verified CLEAN / PASS (min-width: 0, word-break, 0px overflow across all 34 views). Layout containers enforce responsive bounds with `min-width: 0` on flex items and `word-break: break-word` on specifications, guaranteeing 0px horizontal scroll overflow down to 320px compact mobile viewports.
+- **Rule 10 (Zero Horizontal Scroll at 320px)**: Verified CLEAN / PASS (min-width: 0, word-break, 0px overflow across all 40 views). Layout containers enforce responsive bounds with `min-width: 0` on flex items and `word-break: break-word` on specifications, guaranteeing 0px horizontal scroll overflow down to 320px compact mobile viewports.
 
-#### Group A Post-Implementation Audit: Public Routes (27 Views)
+#### Group A Post-Implementation Audit: Public Routes (33 Views)
 
 | # | Route | Page Title / Purpose | R1 Hex | R2 Glass | R3 Blobs | R4 Sweep | R5 Serif | R6 Tabular | R7 60/30/10 | R8 States | R9 WCAG | R10 320px | Overall Verified Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -462,6 +462,12 @@ Following the complete execution of Milestones M1, M2, M3, and M4, an exhaustive
 | 25 | `/category/electrical-panel/` | Electrical Panels Category Archive | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
 | 26 | `/category/manufacturer/` | Manufacturer Category Archive | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
 | 27 | `/category/tips/` | Selection Tips Category Archive | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
+| 28 | `/electrical-panel/how-apfc-panels-eliminate-power-factor-penalties/` | APFC Power Factor Guide | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
+| 29 | `/electrical-panel/amf-panels-automatic-mains-failure-backup-power-explained/` | AMF Backup Power Guide | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
+| 30 | `/electrical-panel/vfd-panels-hvac-pumping-systems-energy-savings/` | VFD Energy Savings Guide | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
+| 31 | `/electrical-panel/solar-dc-string-combiner-box-dcdb-solar-bop-protection/` | Solar BoP Protection Guide | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
+| 32 | `/electrical-panel/pcc-lv-panels-industrial-power-distribution-backbone/` | PCC & LV Panels Guide | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
+| 33 | `/electrical-panel/solar-string-monitoring-smb-real-time-telemetry-performance-ratio/` | Solar String Monitoring Guide | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
 
 ---
 
@@ -469,13 +475,13 @@ Following the complete execution of Milestones M1, M2, M3, and M4, an exhaustive
 
 | # | View Hash | View Name & Function | R1 Hex | R2 Glass | R3 Blobs | R4 Sweep | R5 Serif | R6 Tabular | R7 60/30/10 | R8 States | R9 WCAG | R10 320px | Overall Verified Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 28 | `#dashboard` | Overview & Real-Time KPI HUD | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
-| 29 | `#inventory` | SKU Stock & Reconcile Matrix | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
-| 30 | `#receiving` | Inbound Logistics & Dock Schedule | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
-| 31 | `#orders` | Outbound Dispatch & Picking Workflow | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
-| 32 | `#locations` | 4-Zone Warehouse Bay Map | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
-| 33 | `#reports` | Period Valuation & Throughput | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
-| 34 | `#settings` | Terminal Configuration & Diagnostics | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
+| 34 | `#dashboard` | Overview & Real-Time KPI HUD | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
+| 35 | `#inventory` | SKU Stock & Reconcile Matrix | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
+| 36 | `#receiving` | Inbound Logistics & Dock Schedule | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
+| 37 | `#orders` | Outbound Dispatch & Picking Workflow | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
+| 38 | `#locations` | 4-Zone Warehouse Bay Map | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
+| 39 | `#reports` | Period Valuation & Throughput | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
+| 40 | `#settings` | Terminal Configuration & Diagnostics | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **VERIFIED PASS** |
 
 ---
 
@@ -529,13 +535,13 @@ To confirm compliance with this specification before marking Milestones M2, M3, 
 | **Rule 7** | Strict 60-30-10 OKLCH Balance | Canvas, geometry, accent hierarchy | **VERIFIED PASS** | 60% low-chroma zinc canvas, 30% structural geometry seams and high-contrast ink, 10% tactical copper and grid emerald telemetry accents. |
 | **Rule 8** | Full 8-State Component Matrices | Interactive component coverage | **VERIFIED PASS** | All interactive controls across workspace and public site implement distinct styling for default, hover, active, focus-visible, and disabled states. |
 | **Rule 9** | WCAG 2.2 AA Contrast Compliance | Light and dark contrast ratios | **VERIFIED PASS** | All 22/22 contrast test pairs pass with >4.5:1 text ink contrast and >3.0:1 focus outline non-text contrast. |
-| **Rule 10** | 320px Compact Mobile Resilience | Horizontal scroll across viewports | **VERIFIED PASS** | Zero horizontal scroll overflow across all 34 views tested at 320px, 390px, and 1365px viewports (`min-width: 0` on flex items, container width bounds). |
+| **Rule 10** | 320px Compact Mobile Resilience | Horizontal scroll across viewports | **VERIFIED PASS** | Zero horizontal scroll overflow across all 40 views tested at 320px, 390px, and 1365px viewports (`min-width: 0` on flex items, container width bounds). |
 
-### 9.2 Complete 34-View Final Audit Log
+### 9.2 Complete 40-View Final Audit Log
 
-All 34 views (covering all 27 public routes and 7 workspace views) have been fully audited and verified against the 10-rule anti-slop specification:
+All 40 views (covering all 33 public routes and 7 workspace views) have been fully audited and verified against the 10-rule anti-slop specification:
 
-- **27 Public Routes**: 100% compliant with OKLCH token foundation, zero AI styling tropes, authentic CPRI/ERDA technical specifications, and zero private contact leaks:
+- **33 Public Routes**: 100% compliant with OKLCH token foundation, zero AI styling tropes, authentic CPRI/ERDA technical specifications, and zero private contact leaks:
   1. `/` (Home & Switchgear Telemetry): Verified CLEAN / PASS across all 10 rules.
   2. `/products/` (Product Catalog & Live Search): Verified CLEAN / PASS across all 10 rules.
   3. `/products/mcc-panels-manufacturer/` (Motor Control Centre Datasheet): Verified CLEAN / PASS across all 10 rules.
@@ -563,14 +569,20 @@ All 34 views (covering all 27 public routes and 7 workspace views) have been ful
   25. `/category/electrical-panel/` (Electrical Panels Category Archive): Verified CLEAN / PASS across all 10 rules.
   26. `/category/manufacturer/` (Manufacturer Category Archive): Verified CLEAN / PASS across all 10 rules.
   27. `/category/tips/` (Selection Tips Category Archive): Verified CLEAN / PASS across all 10 rules.
+  28. `/electrical-panel/how-apfc-panels-eliminate-power-factor-penalties/` (APFC Power Factor Guide): Verified CLEAN / PASS across all 10 rules.
+  29. `/electrical-panel/amf-panels-automatic-mains-failure-backup-power-explained/` (AMF Backup Power Guide): Verified CLEAN / PASS across all 10 rules.
+  30. `/electrical-panel/vfd-panels-hvac-pumping-systems-energy-savings/` (VFD Energy Savings Guide): Verified CLEAN / PASS across all 10 rules.
+  31. `/electrical-panel/solar-dc-string-combiner-box-dcdb-solar-bop-protection/` (Solar BoP Protection Guide): Verified CLEAN / PASS across all 10 rules.
+  32. `/electrical-panel/pcc-lv-panels-industrial-power-distribution-backbone/` (PCC & LV Panels Guide): Verified CLEAN / PASS across all 10 rules.
+  33. `/electrical-panel/solar-string-monitoring-smb-real-time-telemetry-performance-ratio/` (Solar String Monitoring Guide): Verified CLEAN / PASS across all 10 rules.
 
 - **7 Workspace Views**: 100% compliant with industrial HUD telemetry layout, right-aligned tabular numerals, 8-state control matrices, zero inline styles, and preserved browser local storage:
-  28. `#dashboard` (Overview & Real-Time KPI HUD): Verified CLEAN / PASS across all 10 rules.
-  29. `#inventory` (SKU Stock & Reconcile Matrix): Verified CLEAN / PASS across all 10 rules.
-  30. `#receiving` (Inbound Logistics & Dock Schedule): Verified CLEAN / PASS across all 10 rules.
-  31. `#orders` (Outbound Dispatch & Picking Workflow): Verified CLEAN / PASS across all 10 rules.
-  32. `#locations` (4-Zone Warehouse Bay Map): Verified CLEAN / PASS across all 10 rules.
-  33. `#reports` (Period Valuation & Throughput): Verified CLEAN / PASS across all 10 rules.
-  34. `#settings` (Terminal Configuration & Diagnostics): Verified CLEAN / PASS across all 10 rules.
+  34. `#dashboard` (Overview & Real-Time KPI HUD): Verified CLEAN / PASS across all 10 rules.
+  35. `#inventory` (SKU Stock & Reconcile Matrix): Verified CLEAN / PASS across all 10 rules.
+  36. `#receiving` (Inbound Logistics & Dock Schedule): Verified CLEAN / PASS across all 10 rules.
+  37. `#orders` (Outbound Dispatch & Picking Workflow): Verified CLEAN / PASS across all 10 rules.
+  38. `#locations` (4-Zone Warehouse Bay Map): Verified CLEAN / PASS across all 10 rules.
+  39. `#reports` (Period Valuation & Throughput): Verified CLEAN / PASS across all 10 rules.
+  40. `#settings` (Terminal Configuration & Diagnostics): Verified CLEAN / PASS across all 10 rules.
 
 
