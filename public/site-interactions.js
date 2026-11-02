@@ -436,4 +436,40 @@ document.querySelectorAll(".gallery-thumb-btn").forEach((btn) => {
   });
 })();
 
+// Industrial Scroll-Reveal Controller (60 FPS IntersectionObserver)
+(function initScrollReveal() {
+  if (typeof window === "undefined" || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  document.documentElement.classList.add("has-reveal");
+
+  const targets = document.querySelectorAll(
+    ".intro-band, .facts-band, .product-section, .capability-band, .insight-section, .contact-strip, .story-grid, .about-end"
+  );
+  if (!targets.length) return;
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-revealed");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    root: null,
+    rootMargin: "0px 0px -40px 0px",
+    threshold: 0.1
+  });
+
+  targets.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      el.classList.add("is-revealed");
+    } else {
+      observer.observe(el);
+    }
+  });
+})();
+
+
 
