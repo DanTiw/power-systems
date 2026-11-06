@@ -32,14 +32,22 @@ export async function GET(request, { params }) {
     const ext = path.extname(safeFilename).toLowerCase();
     const contentType = MIME_TYPES[ext] || "application/octet-stream";
 
+    const headers = {
+      "Content-Type": contentType,
+      "Content-Length": String(data.byteLength),
+      "Last-Modified": lastModified,
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "Content-Disposition": "inline",
+      "X-Content-Type-Options": "nosniff"
+    };
+
+    if (safeFilename.startsWith("CERT_")) {
+      headers["X-Robots-Tag"] = "noindex, nofollow, noarchive";
+    }
+
     return new NextResponse(data, {
       status: 200,
-      headers: {
-        "Content-Type": contentType,
-        "Content-Length": String(data.byteLength),
-        "Last-Modified": lastModified,
-        "Cache-Control": "public, max-age=0, must-revalidate"
-      }
+      headers
     });
   } catch {
     return new NextResponse("Image not found", { status: 404 });

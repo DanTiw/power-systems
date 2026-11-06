@@ -763,7 +763,6 @@ function certCard(cert) {
     + "<div class=\"cert-meta-item\"><dt>Accreditation:</dt><dd>" + escapeHtml(cert.accreditation) + "</dd></div>"
     + "<div class=\"cert-meta-item cert-meta-scope\"><dt>Verified Scope / Rating:</dt><dd>" + escapeHtml(cert.scope) + "</dd></div>"
     + "</dl>"
-    + "<div class=\"cert-security-badge\"><svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg><span>Secure Document · View-Only · Download/Print Restricted</span></div>"
     + "<div class=\"cert-actions\">"
     + "<button type=\"button\" class=\"button button-outline cert-btn-view\" data-cert-open=\"" + escapeHtml(cert.id) + "\">"
     + "<svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/></svg>"
@@ -820,8 +819,7 @@ function renderCertificatesSection(options = {}) {
     + "</div>"
     + "</div>"
     + "</div>"
-    + "</div>"
-    + "<div class=\"cert-print-forbidden-notice\" aria-hidden=\"true\">POWER METAL WORKS CERTIFICATIONS — SECURE VIEW-ONLY DOCUMENT. PRINTING AND REPRODUCTION ARE STRICTLY PROHIBITED.</div>";
+    + "</div>";
 
   return "<section class=\"section-block cert-section\" id=\"" + sectionId + "\" aria-labelledby=\"cert-heading-" + (isInner ? "inner" : "home") + "\">"
     + "<div class=\"container\">"

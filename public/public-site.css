@@ -1693,8 +1693,9 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; word-break: break-wo
   border-bottom: 1px solid rgba(224, 122, 30, 0.22);
 }
 .intro-ink h1,
-.intro-ink .intro-inner h1 {
-  color: white;
+.intro-ink .intro-inner h1,
+.intro-ink .intro-inner > div:first-child h1 {
+  color: white !important;
 }
 .intro-ink .intro-summary { color: var(--ink-dark-secondary); }
 .intro-ink .intro-index {
@@ -3720,20 +3721,6 @@ body.cert-modal-open {
   body.cert-modal-open * {
     display: none !important;
     visibility: hidden !important;
-  }
-  .cert-print-forbidden-notice {
-    display: block !important;
-    position: fixed;
-    top: 40%;
-    left: 5%;
-    right: 5%;
-    text-align: center;
-    font-size: 14pt;
-    font-weight: 700;
-    color: oklch(0.2 0 0);
-    border: 2px dashed oklch(0.45 0.18 26);
-    padding: 24px;
-    background: oklch(0.99 0 0);
   }
 }
 
