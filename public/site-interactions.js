@@ -216,7 +216,7 @@ setInterval(() => {
 const heroSection = document.querySelector(".home-hero");
 const heroArt = document.querySelector(".hero-art");
 
-if (heroArt && sldConsole && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if (heroArt && sldConsole && !(typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
   let isHovered = false;
 
   heroSection?.addEventListener("mouseenter", () => { isHovered = true; });
@@ -439,12 +439,10 @@ document.querySelectorAll(".gallery-thumb-btn").forEach((btn) => {
 // Industrial Scroll-Reveal Controller (60 FPS IntersectionObserver)
 (function initScrollReveal() {
   if (typeof window === "undefined" || !("IntersectionObserver" in window)) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  document.documentElement.classList.add("has-reveal");
+  if (typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const targets = document.querySelectorAll(
-    ".intro-band, .facts-band, .product-section, .capability-band, .insight-section, .contact-strip, .story-grid, .about-end"
+    ".intro-band, .facts-band, .cert-section, .product-section, .capability-band, .insight-section, .contact-strip, .story-grid, .about-end"
   );
   if (!targets.length) return;
 
@@ -463,12 +461,14 @@ document.querySelectorAll(".gallery-thumb-btn").forEach((btn) => {
 
   targets.forEach((el) => {
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
+    if (rect.top < window.innerHeight) {
       el.classList.add("is-revealed");
     } else {
       observer.observe(el);
     }
   });
+
+  document.documentElement.classList.add("has-reveal");
 })();
 
 

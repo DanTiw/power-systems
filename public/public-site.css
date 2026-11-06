@@ -3079,10 +3079,374 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; word-break: break-wo
 }
 
 /* ==========================================================================
+   CERTIFICATIONS & QUALITY ASSURANCE SECTION
+   ========================================================================== */
+.cert-section {
+  background: var(--surface-canvas);
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  padding: 4.5rem 0;
+  position: relative;
+}
+
+.cert-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin-bottom: 2.75rem;
+}
+
+.cert-heading-copy h2 {
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink-primary);
+  margin-top: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.cert-lead {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-width: 72ch;
+  margin: 0;
+}
+
+.cert-trust-badges {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.cert-trust-badge {
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-top: 3px solid var(--accent-tactical);
+  padding: 0.95rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  border-radius: 2px;
+}
+
+.cert-trust-num {
+  font-family: var(--font-mono, monospace);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: -0.01em;
+}
+
+.cert-trust-lbl {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-tertiary);
+  font-weight: 600;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.cert-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cert-card:hover {
+  border-color: var(--border-interactive);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px oklch(0.2 0.03 215 / 0.07);
+}
+
+.cert-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface-recessed);
+  border-bottom: 1px solid var(--border-hairline);
+  flex-wrap: wrap;
+}
+
+.cert-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+}
+
+.cert-badge-iso {
+  background: var(--accent-tactical-soft);
+  color: var(--accent-tactical-hover);
+  border: 1px solid oklch(0.680 0.180 54 / 0.35);
+}
+
+.cert-badge-erda {
+  background: var(--accent-grid-soft);
+  color: var(--accent-grid-text);
+  border: 1px solid oklch(0.640 0.170 152 / 0.35);
+}
+
+.cert-std-pill {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  color: var(--ink-tertiary);
+  font-weight: 500;
+}
+
+.cert-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-sunken);
+  border-bottom: 1px solid var(--border-hairline);
+  overflow: hidden;
+}
+
+.cert-thumb-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  text-decoration: none;
+}
+
+.cert-thumb-link:focus-visible {
+  outline: 2px solid var(--accent-tactical);
+  outline-offset: -2px;
+}
+
+.cert-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  background: oklch(0.99 0 0);
+}
+
+.cert-card:hover .cert-img {
+  transform: scale(1.04);
+}
+
+.cert-zoom-overlay {
+  position: absolute;
+  inset: 0;
+  background: oklch(0.145 0.018 215 / 0.72);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  color: var(--ink-dark-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.cert-thumb-link:hover .cert-zoom-overlay,
+.cert-thumb-link:focus-visible .cert-zoom-overlay {
+  opacity: 1;
+}
+
+.cert-zoom-icon {
+  stroke: var(--accent-tactical);
+}
+
+.cert-body {
+  padding: 1.15rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 0.95rem;
+}
+
+.cert-title {
+  font-size: 1.02rem;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.cert-meta-list {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.cert-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.cert-meta-item dt {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-tertiary);
+  font-weight: 600;
+}
+
+.cert-meta-item dd {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+}
+
+.cert-meta-item dd strong {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.82rem;
+  color: var(--ink-primary);
+}
+
+.cert-meta-item dd code {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  color: var(--ink-primary);
+  background: var(--surface-sunken);
+  padding: 0.1rem 0.3rem;
+  border-radius: 2px;
+  word-break: break-all;
+}
+
+.cert-meta-scope dd {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.cert-actions {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-hairline);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.cert-btn-view,
+.cert-btn-dl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.5rem 0.65rem;
+  text-decoration: none;
+  min-height: 40px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.cert-btn-view {
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-primary);
+}
+
+.cert-btn-view:hover {
+  border-color: var(--border-interactive);
+  color: var(--ink-primary);
+  background: var(--surface-recessed);
+}
+
+.cert-btn-dl {
+  background: var(--surface-recessed);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-primary);
+}
+
+.cert-btn-dl:hover {
+  background: var(--accent-tactical-soft);
+  border-color: var(--accent-tactical);
+  color: var(--accent-tactical-hover);
+}
+
+.cert-footer-note {
+  margin-top: 2rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-tactical);
+  border-radius: 2px;
+}
+
+.cert-footer-note p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 1040px) {
+  .cert-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+  .cert-trust-badges {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .cert-section {
+    padding: 3rem 0;
+  }
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+  .cert-trust-badges {
+    grid-template-columns: 1fr;
+  }
+  .cert-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    PROGRESSIVE ENHANCEMENT: INDUSTRIAL SCROLL-REVEAL & STAGGER ORCHESTRATION
    ========================================================================== */
-.has-reveal .intro-band,
+.has-reveal .intro-band {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
 .has-reveal .facts-band,
+.has-reveal .cert-section,
 .has-reveal .product-section,
 .has-reveal .capability-band,
 .has-reveal .insight-section,
@@ -3090,13 +3454,18 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; word-break: break-wo
 .has-reveal .story-grid,
 .has-reveal .about-end {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+  transition: opacity 0.45s ease;
+  will-change: opacity;
 }
 
-.has-reveal .intro-band.is-revealed,
+.has-reveal .intro-band.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
 .has-reveal .facts-band.is-revealed,
+.has-reveal .cert-section.is-revealed,
 .has-reveal .product-section.is-revealed,
 .has-reveal .capability-band.is-revealed,
 .has-reveal .insight-section.is-revealed,
@@ -3104,7 +3473,6 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; word-break: break-wo
 .has-reveal .story-grid.is-revealed,
 .has-reveal .about-end.is-revealed {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
   will-change: auto;
 }
 
@@ -3112,6 +3480,11 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; word-break: break-wo
 .facts-band.is-revealed .fact-card:nth-child(2) { animation: card-reveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 120ms; }
 .facts-band.is-revealed .fact-card:nth-child(3) { animation: card-reveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 180ms; }
 .facts-band.is-revealed .fact-card:nth-child(4) { animation: card-reveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 240ms; }
+
+.cert-section.is-revealed .cert-card:nth-child(1) { animation: card-reveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 60ms; }
+.cert-section.is-revealed .cert-card:nth-child(2) { animation: card-reveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 120ms; }
+.cert-section.is-revealed .cert-card:nth-child(3) { animation: card-reveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 180ms; }
+.cert-section.is-revealed .cert-card:nth-child(4) { animation: card-reveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 240ms; }
 
 .product-section.is-revealed .catalog-card:nth-child(1) { animation: card-reveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 60ms; }
 .product-section.is-revealed .catalog-card:nth-child(2) { animation: card-reveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 120ms; }
@@ -3201,6 +3574,7 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; word-break: break-wo
   }
   .has-reveal .intro-band,
   .has-reveal .facts-band,
+  .has-reveal .cert-section,
   .has-reveal .product-section,
   .has-reveal .capability-band,
   .has-reveal .insight-section,
@@ -3208,6 +3582,10 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; word-break: break-wo
   .has-reveal .story-grid,
   .has-reveal .about-end {
     opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .cert-card, .cert-img, .cert-zoom-overlay {
     transform: none !important;
     transition: none !important;
   }

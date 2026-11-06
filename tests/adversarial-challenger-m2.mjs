@@ -429,7 +429,7 @@ assertTest('Syntax Check', 'Syntax check passes for public/workspace-app.js and 
 assertTest('Master E2E Suite', 'node tests/e2e-suite.mjs passes all Milestone 2 targets with 0 regressions', () => {
   let output = '';
   try {
-    execSync('node tests/e2e-suite.mjs', { cwd: ROOT_DIR, stdio: 'pipe' });
+    output = execSync('node tests/e2e-suite.mjs', { cwd: ROOT_DIR, stdio: 'pipe' }).toString();
   } catch (err) {
     output = (err.stdout?.toString() || '') + (err.stderr?.toString() || '');
   }
