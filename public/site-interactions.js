@@ -471,5 +471,196 @@ document.querySelectorAll(".gallery-thumb-btn").forEach((btn) => {
   document.documentElement.classList.add("has-reveal");
 })();
 
+// Secure Certificate Viewer & Anti-Download / Anti-Print Controller
+(function initSecureCertificateViewer() {
+  if (typeof window === "undefined") return;
+
+  const modal = document.getElementById("cert-viewer-modal");
+  const modalImg = document.getElementById("cert-modal-img");
+  const modalTitle = document.getElementById("cert-modal-title");
+  const modalBadge = document.getElementById("cert-modal-badge");
+  const modalNum = document.getElementById("cert-modal-number");
+  const modalAuth = document.getElementById("cert-modal-authority");
+  const modalScope = document.getElementById("cert-modal-scope");
+
+  const certMap = {
+    "iso-9001-2015": {
+      title: "ISO 9001:2015 Quality Management System Certificate",
+      badge: "ISO 9001:2015",
+      badgeClass: "cert-badge-iso",
+      certNumber: "26MEQY80",
+      authority: "Magnitude Management Services Pvt. Ltd. (MMS / EGAC / IAF)",
+      scope: "Design, Manufacturing, Assembly, Testing, Supply, and Installation of L.T. Panels & Cable Trays",
+      image: "/IMG/CERT_ISO_9001_2015.png",
+      alt: "Power Metal Works ISO 9001:2015 Certificate of Registration 26MEQY80"
+    },
+    "erda-solar-3600a-test-report": {
+      title: "ERDA Electrical Type Test Certificate — 3600A Solar LT Panel",
+      badge: "IEC 61439-1/2: 2020",
+      badgeClass: "cert-badge-erda",
+      certNumber: "RP-2627-024341 (ULR-NABLT0726GJ188032600001269)",
+      authority: "ERDA Vadodara (NABL Accredited Test Facility)",
+      scope: "Temperature-Rise Limits (Cl. 10.10) on 800V AC, 3600A Solar LT Panel",
+      image: "/IMG/CERT_ERDA_TEST_REPORT_3600A.png",
+      alt: "ERDA Electrical Test Report RP-2627-024341 Temperature-Rise Verification"
+    },
+    "erda-solar-3600a-certificate": {
+      title: "ERDA Electrical Test Certificate — 3600A Solar LT Switchgear",
+      badge: "ERDA Test Certificate",
+      badgeClass: "cert-badge-erda",
+      certNumber: "RP-2627-022777 (ULR-NABL T0726GJ188032600000652)",
+      authority: "ERDA Vadodara (50 Years of Testing Excellence)",
+      scope: "Design Verification of 3600A Solar Panel (800V, 3600A Incomer with Outgoings)",
+      image: "/IMG/CERT_ERDA_CERTIFICATE_3600A.png",
+      alt: "ERDA Electrical Test Report Certificate RP-2627-022777"
+    },
+    "erda-busbar-feeder-test": {
+      title: "ERDA Electrical Test Report — Busbar & Feeder Temperature-Rise",
+      badge: "ERDA / ISO 14001 Verified",
+      badgeClass: "cert-badge-erda",
+      certNumber: "RP-2627-022777 (Busbar/Feeder)",
+      authority: "Electrical Research and Development Association (ERDA), Vadodara",
+      scope: "Temperature-Rise Limits Verification on Busbars & 4 Outgoing Feeders",
+      image: "/IMG/CERT_ERDA_BUSBAR_VERIFICATION.png",
+      alt: "ERDA Electrical Test Report Busbar and Feeder Temperature Rise Limits"
+    }
+  };
+
+  let activeTriggerBtn = null;
+
+  function showCertSecurityNotice(msg) {
+    let toast = document.getElementById("cert-security-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "cert-security-toast";
+      toast.className = "cert-security-toast";
+      toast.setAttribute("role", "alert");
+      toast.setAttribute("aria-live", "assertive");
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg><span>" + (msg || "Secure Document: Downloading, reproduction, and printing are disabled.") + "</span>";
+    toast.classList.add("is-visible");
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => {
+      toast.classList.remove("is-visible");
+    }, 3200);
+  }
+
+  function openViewer(certId, triggerBtn) {
+    if (!modal) return;
+    const cert = certMap[certId];
+    if (!cert) return;
+
+    activeTriggerBtn = triggerBtn || document.activeElement;
+
+    if (modalTitle) modalTitle.textContent = cert.title;
+    if (modalBadge) {
+      modalBadge.textContent = cert.badge;
+      modalBadge.className = "cert-modal-badge " + (cert.badgeClass || "");
+    }
+    if (modalNum) modalNum.innerHTML = "<strong>Document / Report:</strong> " + cert.certNumber;
+    if (modalAuth) modalAuth.innerHTML = "<strong>Authority:</strong> " + cert.authority;
+    if (modalScope) modalScope.innerHTML = "<strong>Scope:</strong> " + cert.scope;
+
+    if (modalImg) {
+      modalImg.src = cert.image;
+      modalImg.alt = cert.alt || cert.title;
+    }
+
+    modal.hidden = false;
+    document.body.classList.add("cert-modal-open");
+
+    const closeBtn = modal.querySelector(".cert-modal-close-btn");
+    closeBtn?.focus();
+  }
+
+  function closeViewer() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove("cert-modal-open");
+    if (modalImg) modalImg.src = "";
+    if (activeTriggerBtn && typeof activeTriggerBtn.focus === "function") {
+      activeTriggerBtn.focus();
+    }
+  }
+
+  // Bind trigger buttons
+  document.querySelectorAll("[data-cert-open]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const certId = btn.getAttribute("data-cert-open");
+      openViewer(certId, btn);
+    });
+  });
+
+  // Bind close triggers
+  document.querySelectorAll("[data-cert-close]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      closeViewer();
+    });
+  });
+
+  // Keyboard navigation & security shortcuts
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal && !modal.hidden) {
+      e.preventDefault();
+      closeViewer();
+      return;
+    }
+
+    const isCtrlOrCmd = e.ctrlKey || e.metaKey;
+    if (isCtrlOrCmd) {
+      const key = (e.key || "").toLowerCase();
+      if (key === "p" || key === "s") {
+        const isModalOpen = modal && !modal.hidden;
+        const activeEl = document.activeElement;
+        const isCertFocused = activeEl && (activeEl.closest(".cert-card") || activeEl.closest(".cert-section") || activeEl.closest(".cert-modal"));
+        if (isModalOpen || isCertFocused) {
+          e.preventDefault();
+          e.stopPropagation();
+          showCertSecurityNotice("Printing and saving of verified engineering certificates is strictly prohibited.");
+          return false;
+        }
+      }
+    }
+  });
+
+  // Prevent Right-Click Context Menu on all certificate elements
+  document.querySelectorAll(".cert-card, .cert-thumb-wrap, .cert-modal, .cert-modal-viewport, .cert-shield, .cert-modal-shield").forEach((el) => {
+    el.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      showCertSecurityNotice("Right-click menu and image saving are disabled for certified credentials.");
+      return false;
+    });
+  });
+
+  // Prevent Drag and Drop of certificate images
+  document.querySelectorAll(".cert-img, .cert-modal-img, .cert-thumb-wrap, .cert-modal-viewport").forEach((el) => {
+    el.addEventListener("dragstart", (e) => {
+      e.preventDefault();
+      return false;
+    });
+  });
+
+  // Print Subsystem Interceptor: Strip certificate images before print renderer captures DOM
+  window.addEventListener("beforeprint", () => {
+    document.querySelectorAll(".cert-modal-img, .cert-img").forEach((img) => {
+      img.dataset.origSrc = img.src;
+      img.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60'%3E%3Ctext y='30' font-size='14' fill='%23900' font-family='sans-serif' font-weight='bold'%3EPRINTING PROHIBITED%3C/text%3E%3C/svg%3E";
+    });
+  });
+
+  window.addEventListener("afterprint", () => {
+    document.querySelectorAll(".cert-modal-img, .cert-img").forEach((img) => {
+      if (img.dataset.origSrc) {
+        img.src = img.dataset.origSrc;
+        delete img.dataset.origSrc;
+      }
+    });
+  });
+})();
+
 
 

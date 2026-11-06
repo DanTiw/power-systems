@@ -685,8 +685,7 @@ export const certificateData = [
     issueDate: "17-04-2026",
     expiryDate: "16-04-2029",
     image: "/IMG/CERT_ISO_9001_2015.png",
-    alt: "Power Metal Works ISO 9001:2015 Certificate of Registration 26MEQY80 for LT Panels, PCC, MCC, APFC and Busduct manufacturing",
-    downloadName: "Power-Metal-Works-ISO-9001-2015-Certificate-26MEQY80.png"
+    alt: "Power Metal Works ISO 9001:2015 Certificate of Registration 26MEQY80 for LT Panels, PCC, MCC, APFC and Busduct manufacturing"
   },
   {
     id: "erda-solar-3600a-test-report",
@@ -702,8 +701,7 @@ export const certificateData = [
     issueDate: "05-10-2026",
     expiryDate: "",
     image: "/IMG/CERT_ERDA_TEST_REPORT_3600A.png",
-    alt: "ERDA Electrical Test Report RP-2627-024341 Temperature-Rise Verification for 800V 3600A Solar LT Panel per IEC 61439-1 and 2",
-    downloadName: "Power-Metal-Works-ERDA-Test-Report-RP-2627-024341-3600A.png"
+    alt: "ERDA Electrical Test Report RP-2627-024341 Temperature-Rise Verification for 800V 3600A Solar LT Panel per IEC 61439-1 and 2"
   },
   {
     id: "erda-solar-3600a-certificate",
@@ -719,8 +717,7 @@ export const certificateData = [
     issueDate: "24-09-2026",
     expiryDate: "",
     image: "/IMG/CERT_ERDA_CERTIFICATE_3600A.png",
-    alt: "ERDA Electrical Test Report Certificate RP-2627-022777 for 3600A 800V Solar Panel per IEC 61439-1 and 2",
-    downloadName: "Power-Metal-Works-ERDA-Certificate-RP-2627-022777-3600A.png"
+    alt: "ERDA Electrical Test Report Certificate RP-2627-022777 for 3600A 800V Solar Panel per IEC 61439-1 and 2"
   },
   {
     id: "erda-busbar-feeder-test",
@@ -736,8 +733,7 @@ export const certificateData = [
     issueDate: "September 2026",
     expiryDate: "",
     image: "/IMG/CERT_ERDA_BUSBAR_VERIFICATION.png",
-    alt: "ERDA Electrical Test Report Busbar and Feeder Temperature Rise Limits Verification under IEC 61439-1 and 2",
-    downloadName: "Power-Metal-Works-ERDA-Busbar-Verification-RP-2627-022777.png"
+    alt: "ERDA Electrical Test Report Busbar and Feeder Temperature Rise Limits Verification under IEC 61439-1 and 2"
   }
 ];
 
@@ -749,13 +745,14 @@ function certCard(cert) {
     + "<span class=\"cert-std-pill\">" + escapeHtml(cert.standard) + "</span>"
     + "</div>"
     + "<div class=\"cert-thumb-wrap\">"
-    + "<a href=\"" + cert.image + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cert-thumb-link\" aria-label=\"View high-resolution original " + escapeHtml(cert.title) + "\">"
-    + "<img src=\"" + cert.image + "\" alt=\"" + escapeHtml(cert.alt) + "\" class=\"cert-img\" width=\"480\" height=\"340\" loading=\"lazy\" />"
+    + "<button type=\"button\" class=\"cert-thumb-btn\" data-cert-open=\"" + escapeHtml(cert.id) + "\" aria-label=\"View official " + escapeHtml(cert.title) + " (view-only)\">"
+    + "<div class=\"cert-shield\" aria-hidden=\"true\"></div>"
+    + "<img src=\"" + cert.image + "\" alt=\"" + escapeHtml(cert.alt) + "\" class=\"cert-img\" width=\"480\" height=\"340\" loading=\"lazy\" draggable=\"false\" oncontextmenu=\"return false;\" ondragstart=\"return false;\" />"
     + "<span class=\"cert-zoom-overlay\" aria-hidden=\"true\">"
-    + "<svg class=\"cert-zoom-icon\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7\"/></svg>"
-    + "<span>View Original Document ↗</span>"
+    + "<svg class=\"cert-zoom-icon\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"M21 21l-4.35-4.35M11 8v6M8 11h6\"/></svg>"
+    + "<span>View Certificate (Protected)</span>"
     + "</span>"
-    + "</a>"
+    + "</button>"
     + "</div>"
     + "<div class=\"cert-body\">"
     + "<h3 class=\"cert-title\">" + escapeHtml(cert.title) + "</h3>"
@@ -766,14 +763,12 @@ function certCard(cert) {
     + "<div class=\"cert-meta-item\"><dt>Accreditation:</dt><dd>" + escapeHtml(cert.accreditation) + "</dd></div>"
     + "<div class=\"cert-meta-item cert-meta-scope\"><dt>Verified Scope / Rating:</dt><dd>" + escapeHtml(cert.scope) + "</dd></div>"
     + "</dl>"
+    + "<div class=\"cert-security-badge\"><svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg><span>Secure Document · View-Only · Download/Print Restricted</span></div>"
     + "<div class=\"cert-actions\">"
-    + "<a href=\"" + cert.image + "\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"button button-outline cert-btn-view\">"
-    + "<span>View Certificate</span> <span aria-hidden=\"true\">↗</span>"
-    + "</a>"
-    + "<a href=\"" + cert.image + "\" download=\"" + escapeHtml(cert.downloadName) + "\" class=\"button button-subtle cert-btn-dl\" title=\"Download official " + escapeHtml(cert.title) + "\">"
-    + "<svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3\"/></svg>"
-    + "<span>Download</span>"
-    + "</a>"
+    + "<button type=\"button\" class=\"button button-outline cert-btn-view\" data-cert-open=\"" + escapeHtml(cert.id) + "\">"
+    + "<svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4M12 8h.01\"/></svg>"
+    + "<span>View Certificate</span>"
+    + "</button>"
     + "</div>"
     + "</div>"
     + "</article>";
@@ -787,6 +782,46 @@ function renderCertificatesSection(options = {}) {
   const leadText = isInner
     ? "Power Metal Works operations conform to ISO 9001:2015 quality standards and IEC 61439-1 & 2 type-test requirements. All 4 independent accredited test reports and certificates are published below for technical evaluation and project tender compliance."
     : "Independent, NABL-accredited laboratory test reports and ISO 9001:2015 quality management certifications validating our electrical assemblies, busbar temperature-rise limits, and manufacturing compliance.";
+
+  const modalHtml = "<div class=\"cert-modal\" id=\"cert-viewer-modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"cert-modal-title\" hidden>"
+    + "<div class=\"cert-modal-backdrop\" data-cert-close></div>"
+    + "<div class=\"cert-modal-dialog\">"
+    + "<div class=\"cert-modal-header\">"
+    + "<div class=\"cert-modal-title-group\">"
+    + "<span class=\"cert-modal-badge\" id=\"cert-modal-badge\">ISO 9001:2015</span>"
+    + "<h3 id=\"cert-modal-title\" class=\"cert-modal-title\">Certificate Document</h3>"
+    + "<span class=\"cert-modal-security-pill\">"
+    + "<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>"
+    + "CONFIDENTIAL · SECURE VIEW-ONLY ACCESS (DOWNLOAD &amp; PRINT DISABLED)"
+    + "</span>"
+    + "</div>"
+    + "<button type=\"button\" class=\"cert-modal-close-btn\" data-cert-close aria-label=\"Close Certificate Viewer\">"
+    + "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M18 6L6 18M6 6l12 12\"/></svg>"
+    + "</button>"
+    + "</div>"
+    + "<div class=\"cert-modal-viewport\" oncontextmenu=\"return false;\" ondragstart=\"return false;\">"
+    + "<div class=\"cert-modal-watermark\" aria-hidden=\"true\">"
+    + "<span>POWER METAL WORKS · VERIFIED AUDIT COPY · DO NOT REPRODUCE OR PRINT</span>"
+    + "</div>"
+    + "<div class=\"cert-modal-shield\" aria-hidden=\"true\"></div>"
+    + "<img src=\"\" alt=\"\" id=\"cert-modal-img\" class=\"cert-modal-img\" draggable=\"false\" oncontextmenu=\"return false;\" ondragstart=\"return false;\" />"
+    + "</div>"
+    + "<div class=\"cert-modal-footer\">"
+    + "<div class=\"cert-modal-meta\">"
+    + "<span id=\"cert-modal-number\"></span>"
+    + "<span id=\"cert-modal-authority\"></span>"
+    + "<span id=\"cert-modal-scope\"></span>"
+    + "</div>"
+    + "<div class=\"cert-modal-footer-actions\">"
+    + "<span class=\"cert-modal-footer-note\">Official credential preview. Direct saving, printing, and reproduction are disabled.</span>"
+    + "<button type=\"button\" class=\"button button-dark cert-modal-btn-close\" data-cert-close>"
+    + "<span>Close Viewer</span>"
+    + "</button>"
+    + "</div>"
+    + "</div>"
+    + "</div>"
+    + "</div>"
+    + "<div class=\"cert-print-forbidden-notice\" aria-hidden=\"true\">POWER METAL WORKS CERTIFICATIONS — SECURE VIEW-ONLY DOCUMENT. PRINTING AND REPRODUCTION ARE STRICTLY PROHIBITED.</div>";
 
   return "<section class=\"section-block cert-section\" id=\"" + sectionId + "\" aria-labelledby=\"cert-heading-" + (isInner ? "inner" : "home") + "\">"
     + "<div class=\"container\">"
@@ -808,9 +843,10 @@ function renderCertificatesSection(options = {}) {
     + "</div>"
     + "<div class=\"cert-footer-note\">"
     + "<span class=\"note-mark\">i</span>"
-    + "<p>All certificates reflect official testing performed at NABL-accredited test facilities (ERDA Vadodara) and EGAC-accredited ISO management systems (MMS). Official document numbers can be verified directly with the issuing authorities for tender submissions.</p>"
+    + "<p>All certificates reflect official testing performed at NABL-accredited test facilities (ERDA Vadodara) and EGAC-accredited ISO management systems (MMS). Official document numbers can be verified directly with the issuing authorities for tender submissions. Digital downloading, printing, and extraction are disabled.</p>"
     + "</div>"
     + "</div>"
+    + modalHtml
     + "</section>";
 }
 
