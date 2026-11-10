@@ -6,6 +6,7 @@ node_modules/
 !.env.example
 *.log
 logs/
+/IMG/WhatsApp-2.26.43.27.dmg
 .codex-logs/
 out/
 coverage/
