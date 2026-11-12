@@ -1,6 +1,28 @@
+import { Space_Grotesk, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import { siteOrigin } from "../site-origin.js";
 import "../../public-site.css";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+  display: "swap"
+});
+
+const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap"
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-mono",
+  display: "swap"
+});
 
 export const metadata = {
   metadataBase: new URL(siteOrigin),
@@ -15,7 +37,7 @@ export const viewport = { themeColor: "#0b1d22" };
 
 export default function PublicLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${spaceGrotesk.variable} ${ibmPlexSans.variable} ${jetbrainsMono.variable}`}>
       <body className="public-site">
         {children}
         <Script src="/site-interactions.js" strategy="lazyOnload" />

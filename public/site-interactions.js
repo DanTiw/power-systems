@@ -192,50 +192,6 @@ if (sldBreakerBtn && sldConsole) {
   });
 }
 
-// Micro-telemetry fluctuating readout simulation (415 VAC ± 0.4V, 50.0 Hz ± 0.02Hz)
-setInterval(() => {
-  if (!isSldEnergized) return;
-  const vEl = document.getElementById("sld-volts");
-  const fEl = document.getElementById("sld-freq");
-  const lEl = document.getElementById("sld-load");
-  if (vEl) {
-    const jitter = (415 + (Math.random() * 0.8 - 0.4)).toFixed(1);
-    vEl.textContent = jitter;
-  }
-  if (fEl) {
-    const fJitter = (50 + (Math.random() * 0.04 - 0.02)).toFixed(2);
-    fEl.textContent = fJitter;
-  }
-  if (lEl) {
-    const loadJitter = (1840 + Math.floor(Math.random() * 10 - 5)).toLocaleString();
-    lEl.textContent = loadJitter;
-  }
-}, 2400);
-
-// Subtle 2.5D Parallax for the SCADA SLD Console (smooth, non-distorting)
-const heroSection = document.querySelector(".home-hero");
-const heroArt = document.querySelector(".hero-art");
-
-if (heroArt && sldConsole && !(typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-  let isHovered = false;
-
-  heroSection?.addEventListener("mouseenter", () => { isHovered = true; });
-  heroSection?.addEventListener("mouseleave", () => {
-    isHovered = false;
-    sldConsole.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)";
-  });
-
-  heroSection?.addEventListener("mousemove", (e) => {
-    if (!isHovered) return;
-    const rect = heroArt.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    const rotY = (x * 6).toFixed(2);
-    const rotX = (-y * 5).toFixed(2);
-    sldConsole.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(4px)`;
-  });
-}
-
 // Product Detail Image Gallery Thumbnail Selector
 document.querySelectorAll(".gallery-thumb-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -438,37 +394,10 @@ document.querySelectorAll(".gallery-thumb-btn").forEach((btn) => {
 
 // Industrial Scroll-Reveal Controller (60 FPS IntersectionObserver)
 (function initScrollReveal() {
-  if (typeof window === "undefined" || !("IntersectionObserver" in window)) return;
-  if (typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  const targets = document.querySelectorAll(
+  if (typeof window === "undefined") return;
+  document.querySelectorAll(
     ".intro-band, .facts-band, .cert-section, .product-section, .capability-band, .insight-section, .contact-strip, .story-grid, .about-end"
-  );
-  if (!targets.length) return;
-
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-revealed");
-        obs.unobserve(entry.target);
-      }
-    });
-  }, {
-    root: null,
-    rootMargin: "0px 0px -40px 0px",
-    threshold: 0.1
-  });
-
-  targets.forEach((el) => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight) {
-      el.classList.add("is-revealed");
-    } else {
-      observer.observe(el);
-    }
-  });
-
-  document.documentElement.classList.add("has-reveal");
+  ).forEach((el) => el.classList.add("is-revealed"));
 })();
 
 // Secure Certificate Viewer & Anti-Download / Anti-Print Controller
