@@ -4,6 +4,9 @@ const nextConfig = {
   reactStrictMode: true,
   trailingSlash: true,
   skipTrailingSlashRedirect: true,
+  experimental: {
+    agentUpgrade: "security"
+  },
   async headers() {
     return [
       {

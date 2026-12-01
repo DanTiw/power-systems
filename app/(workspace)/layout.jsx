@@ -11,8 +11,8 @@ export const viewport = { themeColor: "#142832" };
 
 export default function WorkspaceLayout({ children }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

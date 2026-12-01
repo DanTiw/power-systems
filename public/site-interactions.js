@@ -192,22 +192,130 @@ if (sldBreakerBtn && sldConsole) {
   });
 }
 
-// Product Detail Image Gallery Thumbnail Selector
-document.querySelectorAll(".gallery-thumb-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const fullSrc = btn.getAttribute("data-full-src");
-    const mainImg = document.getElementById("main-product-img");
-    if (mainImg && fullSrc) {
-      mainImg.src = fullSrc;
-      btn.closest(".gallery-thumbs")?.querySelectorAll(".gallery-thumb-btn").forEach((b) => {
-        b.classList.remove("is-active");
-        b.removeAttribute("aria-current");
+// Product Detail Image Gallery Slider & Catalog Card Sliders
+(function initProductSliders() {
+  if (typeof document === "undefined") return;
+
+  // Detail page gallery (.product-gallery with Prev/Next arrows, keyboard, counter & thumbnails)
+  document.querySelectorAll(".product-gallery").forEach((gallery) => {
+    const mainImg = gallery.querySelector("#main-product-img");
+    const thumbs = Array.from(gallery.querySelectorAll(".gallery-thumb-btn"));
+    const prevBtn = gallery.querySelector(".gallery-nav-prev");
+    const nextBtn = gallery.querySelector(".gallery-nav-next");
+    const counter = gallery.querySelector(".gallery-counter");
+    let slides = [];
+    try {
+      slides = JSON.parse(gallery.getAttribute("data-slides") || "[]");
+    } catch {
+      slides = thumbs.map((b) => b.getAttribute("data-full-src")).filter(Boolean);
+    }
+    if (!slides.length && thumbs.length) {
+      slides = thumbs.map((b) => b.getAttribute("data-full-src")).filter(Boolean);
+    }
+
+    function setSlide(idx) {
+      if (!slides.length || !mainImg) return;
+      const total = slides.length;
+      const target = ((idx % total) + total) % total;
+      gallery.setAttribute("data-slide-index", String(target));
+      mainImg.src = slides[target];
+      if (counter) counter.textContent = (target + 1) + " / " + total;
+      thumbs.forEach((b, bi) => {
+        const active = bi === target;
+        b.classList.toggle("is-active", active);
+        if (active) b.setAttribute("aria-current", "true");
+        else b.removeAttribute("aria-current");
       });
-      btn.classList.add("is-active");
-      btn.setAttribute("aria-current", "true");
+    }
+
+    thumbs.forEach((btn, idx) => {
+      btn.addEventListener("click", () => {
+        const attrIdx = btn.getAttribute("data-slide-index");
+        setSlide(attrIdx !== null ? Number(attrIdx) : idx);
+      });
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        setSlide(Number(gallery.getAttribute("data-slide-index") || 0) - 1);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        setSlide(Number(gallery.getAttribute("data-slide-index") || 0) + 1);
+      });
+    }
+    if (slides.length > 1) {
+      gallery.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          setSlide(Number(gallery.getAttribute("data-slide-index") || 0) - 1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          setSlide(Number(gallery.getAttribute("data-slide-index") || 0) + 1);
+        }
+      });
     }
   });
-});
+
+  // Catalog card inline multi-image slider
+  document.querySelectorAll(".card-image[data-slides]").forEach((box) => {
+    const img = box.querySelector(".card-slide-img");
+    const prevBtn = box.querySelector(".card-slider-prev");
+    const nextBtn = box.querySelector(".card-slider-next");
+    const counter = box.querySelector(".card-slider-counter");
+    const dots = Array.from(box.querySelectorAll(".card-slider-dot"));
+    let slides = [];
+    try {
+      slides = JSON.parse(box.getAttribute("data-slides") || "[]");
+    } catch {
+      slides = [];
+    }
+    if (slides.length < 2 || !img) return;
+
+    function setCardSlide(idx) {
+      const total = slides.length;
+      const target = ((idx % total) + total) % total;
+      box.setAttribute("data-slide-index", String(target));
+      img.src = slides[target];
+      if (counter) counter.textContent = (target + 1) + " / " + total;
+      dots.forEach((d, di) => d.classList.toggle("is-active", di === target));
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setCardSlide(Number(box.getAttribute("data-slide-index") || 0) - 1);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setCardSlide(Number(box.getAttribute("data-slide-index") || 0) + 1);
+      });
+    }
+    dots.forEach((dot, idx) => {
+      dot.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setCardSlide(idx);
+      });
+    });
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setCardSlide(Number(box.getAttribute("data-slide-index") || 0) - 1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setCardSlide(Number(box.getAttribute("data-slide-index") || 0) + 1);
+      }
+    });
+  });
+})();
 
 // Sales Enquiry Form Interactive Controller
 (function initSalesEnquiryForm() {
@@ -423,35 +531,25 @@ document.querySelectorAll(".gallery-thumb-btn").forEach((btn) => {
       image: "/IMG/CERT_ISO_9001_2015.png",
       alt: "Power Metal Works ISO 9001:2015 Certificate of Registration 26MEQY80"
     },
-    "erda-solar-3600a-test-report": {
-      title: "ERDA Electrical Type Test Certificate — 3600A Solar LT Panel",
+    "erda-temp-rise-3600a": {
+      title: "ERDA Temperature-Rise Test Report — 3600A Solar Panel",
+      badge: "IEC 61439-1/2: 2020",
+      badgeClass: "cert-badge-erda",
+      certNumber: "RP-2627-022777 (ULR-NABLT0726GJ188032600000652)",
+      authority: "Electrical Research and Development Association (ERDA), Vadodara",
+      scope: "Temperature-Rise Limits (Cl. 10.10) & Complete Assembly Verification (Cl. 10.10.2.3.5) on 800 V, 3600 A Solar Panel",
+      image: "/IMG/CERT_ERDA_TEMP_RISE_3600A.png",
+      alt: "ERDA Electrical Test Report RP-2627-022777 Temperature-Rise Verification for 800 V 3600 A Solar Panel"
+    },
+    "erda-short-circuit-3600a": {
+      title: "ERDA Short-Circuit Withstand Test Report — 3600A Solar Panel",
       badge: "IEC 61439-1/2: 2020",
       badgeClass: "cert-badge-erda",
       certNumber: "RP-2627-024341 (ULR-NABLT0726GJ188032600001269)",
-      authority: "ERDA Vadodara (NABL Accredited Test Facility)",
-      scope: "Temperature-Rise Limits (Cl. 10.10) on 800V AC, 3600A Solar LT Panel",
-      image: "/IMG/CERT_ERDA_TEST_REPORT_3600A.png",
-      alt: "ERDA Electrical Test Report RP-2627-024341 Temperature-Rise Verification"
-    },
-    "erda-solar-3600a-certificate": {
-      title: "ERDA Electrical Test Certificate — 3600A Solar LT Switchgear",
-      badge: "ERDA Test Certificate",
-      badgeClass: "cert-badge-erda",
-      certNumber: "RP-2627-022777 (ULR-NABL T0726GJ188032600000652)",
-      authority: "ERDA Vadodara (50 Years of Testing Excellence)",
-      scope: "Design Verification of 3600A Solar Panel (800V, 3600A Incomer with Outgoings)",
-      image: "/IMG/CERT_ERDA_CERTIFICATE_3600A.png",
-      alt: "ERDA Electrical Test Report Certificate RP-2627-022777"
-    },
-    "erda-busbar-feeder-test": {
-      title: "ERDA Electrical Test Report — Busbar & Feeder Temperature-Rise",
-      badge: "ERDA / ISO 14001 Verified",
-      badgeClass: "cert-badge-erda",
-      certNumber: "RP-2627-022777 (Busbar/Feeder)",
       authority: "Electrical Research and Development Association (ERDA), Vadodara",
-      scope: "Temperature-Rise Limits Verification on Busbars & 4 Outgoing Feeders",
-      image: "/IMG/CERT_ERDA_BUSBAR_VERIFICATION.png",
-      alt: "ERDA Electrical Test Report Busbar and Feeder Temperature Rise Limits"
+      scope: "Short-Circuit Withstand Strength Test on Main/Vertical Busbars (Cl. 10.11.5.3.3) & Protective Circuit (Cl. 10.5.3.5 & 10.11.5.6) on 800 V AC, 3600 A Solar LT Panel",
+      image: "/IMG/CERT_ERDA_SHORT_CIRCUIT_3600A.png",
+      alt: "ERDA Electrical Test Report RP-2627-024341 Short-Circuit Withstand Strength Verification for 800 V AC 3600 A Solar LT Panel"
     }
   };
 
