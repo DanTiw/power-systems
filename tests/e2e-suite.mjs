@@ -612,15 +612,15 @@ harness.test("T1.F7.5", "F7: Zero hardcoded inline border or padding styles in w
   }
 });
 
-// --- Feature F8: Public Site 33 Routes Token Unification ---
-harness.test("T1.F8.1", "F8: getPublicPaths() returns exactly 33 unique canonical route paths", () => {
+// --- Feature F8: Public Site 37 Routes Token Unification ---
+harness.test("T1.F8.1", "F8: getPublicPaths() returns exactly 37 unique canonical route paths", () => {
   const paths = publicSiteModule.getPublicPaths();
   if (!Array.isArray(paths)) throw new Error("getPublicPaths() did not return an array");
-  if (paths.length !== 33) {
-    throw new Error(`getPublicPaths() returned ${paths.length} paths; expected exactly 33`);
+  if (paths.length !== 37) {
+    throw new Error(`getPublicPaths() returned ${paths.length} paths; expected exactly 37`);
   }
   const unique = new Set(paths);
-  if (unique.size !== 33) throw new Error(`getPublicPaths() contains duplicates (${unique.size} unique)`);
+  if (unique.size !== 37) throw new Error(`getPublicPaths() contains duplicates (${unique.size} unique)`);
 });
 
 harness.test("T1.F8.2", "F8: All 11 static marketing pages render successfully with valid HTML", () => {
@@ -641,14 +641,16 @@ harness.test("T1.F8.2", "F8: All 11 static marketing pages render successfully w
   }
 });
 
-harness.test("T1.F8.3", "F8: All 11 product datasheet pages render with specification panel", () => {
+harness.test("T1.F8.3", "F8: All 15 product datasheet pages render with specification panel", () => {
   const productPaths = [
     "/products/mcc-panels-manufacturer/", "/products/power-control-centre/",
     "/products/automatic-mains-failure-panel/", "/products/automatic-power-factor-correction/",
     "/products/variable-frequency-drive-panels/", "/products/string-combiner-box/",
     "/products/string-monitoring-box-manufacturer-in-india/", "/products/disconnect-box/",
     "/products/dc-distribution-board/", "/products/ac-distribution-board/",
-    "/products/low-voltage-panel/"
+    "/products/low-voltage-panel/", "/products/distribution-panel/",
+    "/products/main-lt-panel/", "/products/solar-power-panel/",
+    "/products/thyristor-based-apfc-panel/"
   ];
   for (const p of productPaths) {
     const res = publicSiteModule.renderPublicRequest(p);
@@ -720,14 +722,14 @@ harness.test("T1.F8.7", "F8: Unknown path returns 404 status with custom branded
   }
 });
 
-harness.test("T1.F8.8", "F8: Public XML sitemap renders valid <urlset> with all 33 paths", () => {
+harness.test("T1.F8.8", "F8: Public XML sitemap renders valid <urlset> with all 37 paths", () => {
   const sitemap = publicSiteModule.renderSitemap();
   if (!sitemap.startsWith("<?xml") || !sitemap.includes("<urlset")) {
     throw new Error("renderSitemap() did not return valid XML urlset");
   }
   const urlCount = (sitemap.match(/<loc>/g) || []).length;
-  if (urlCount !== 33) {
-    throw new Error(`renderSitemap() contains ${urlCount} URLs, expected exactly 33`);
+  if (urlCount !== 37) {
+    throw new Error(`renderSitemap() contains ${urlCount} URLs, expected exactly 37`);
   }
 });
 
@@ -1079,19 +1081,19 @@ harness.test("T2.STOR.12", "STOR: Number formatting handles string numeric input
 });
 
 // --- Search, Filter & Sorting Extremes (12 tests) ---
-harness.test("T2.SRCH.1", "SRCH: Public catalog search with empty string returns all 11 products", () => {
+harness.test("T2.SRCH.1", "SRCH: Public catalog search with empty string returns all 15 products", () => {
   const page = renderPublicUrl("/products/?q=");
   const countMatch = page.body.match(/<p class="result-count"[^>]*>(\d+)\s+of\s+(\d+)/);
-  if (!countMatch || countMatch[1] !== "11") {
-    throw new Error(`Empty query search returned ${countMatch ? countMatch[1] : 0} products, expected 11`);
+  if (!countMatch || countMatch[1] !== "15") {
+    throw new Error(`Empty query search returned ${countMatch ? countMatch[1] : 0} products, expected 15`);
   }
 });
 
-harness.test("T2.SRCH.2", "SRCH: Public catalog search with whitespace only returns all 11 products", () => {
+harness.test("T2.SRCH.2", "SRCH: Public catalog search with whitespace only returns all 15 products", () => {
   const page = renderPublicUrl("/products/?q=   ");
   const countMatch = page.body.match(/<p class="result-count"[^>]*>(\d+)\s+of\s+(\d+)/);
-  if (!countMatch || countMatch[1] !== "11") {
-    throw new Error(`Whitespace search returned ${countMatch ? countMatch[1] : 0} products, expected 11`);
+  if (!countMatch || countMatch[1] !== "15") {
+    throw new Error(`Whitespace search returned ${countMatch ? countMatch[1] : 0} products, expected 15`);
   }
 });
 

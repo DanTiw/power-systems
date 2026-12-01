@@ -381,13 +381,13 @@ assertTest('Mobile Resilience', 'Mobile header inner gap is reduced to <= 12px a
 // ============================================================================
 console.log('\n--- SUITE 7: Routing Integrity & Privacy Hermeticity Across 27 Public Routes ---');
 
-assertTest('Routing Integrity', 'getPublicPaths() returns exactly 33 unique canonical paths', () => {
+assertTest('Routing Integrity', 'getPublicPaths() returns exactly 37 unique canonical paths', () => {
   const paths = publicSiteModule.getPublicPaths();
-  if (!Array.isArray(paths) || paths.length !== 33) {
-    throw new Error(`getPublicPaths() returned ${paths?.length} paths, expected 33`);
+  if (!Array.isArray(paths) || paths.length !== 37) {
+    throw new Error(`getPublicPaths() returned ${paths?.length} paths, expected 37`);
   }
   const set = new Set(paths);
-  if (set.size !== 33) throw new Error(`getPublicPaths() contains duplicate entries (${set.size} unique)`);
+  if (set.size !== 37) throw new Error(`getPublicPaths() contains duplicate entries (${set.size} unique)`);
 });
 
 assertTest('Routing Integrity', 'All canonical routes render HTML 200 with semantic main landmark', () => {
@@ -492,11 +492,11 @@ assertTest('Syntax Validation', 'npm run check validates all 5 application entry
   }
 });
 
-assertTest('Production Build', 'npm run build compiles cleanly and generates 33 static routes with 0 errors', () => {
+assertTest('Production Build', 'npm run build compiles cleanly and generates 37 static routes with 0 errors', () => {
   try {
     const out = execSync('npm run build', { cwd: ROOT_DIR, stdio: 'pipe' }).toString();
-    if (!out.includes('33/33') && !out.includes('Compiled successfully')) {
-      throw new Error(`npm run build did not indicate 33 static pages compiled successfully: ${out.slice(0, 300)}`);
+    if (!out.includes('37/37') && !out.includes('Compiled successfully')) {
+      throw new Error(`npm run build did not indicate 37 static pages compiled successfully: ${out.slice(0, 300)}`);
     }
   } catch (err) {
     throw new Error(`npm run build failed: ${err.stderr?.toString() || err.message}`);
