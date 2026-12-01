@@ -37,8 +37,8 @@ export const viewport = { themeColor: "#0b1d22" };
 
 export default function PublicLayout({ children }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${ibmPlexSans.variable} ${jetbrainsMono.variable}`}>
-      <body className="public-site">
+    <html lang="en" className={`${spaceGrotesk.variable} ${ibmPlexSans.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      <body className="public-site" suppressHydrationWarning>
         {children}
         <Script src="/site-interactions.js" strategy="lazyOnload" />
       </body>

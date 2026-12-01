@@ -423,35 +423,25 @@ document.querySelectorAll(".gallery-thumb-btn").forEach((btn) => {
       image: "/IMG/CERT_ISO_9001_2015.png",
       alt: "Power Metal Works ISO 9001:2015 Certificate of Registration 26MEQY80"
     },
-    "erda-solar-3600a-test-report": {
-      title: "ERDA Electrical Type Test Certificate — 3600A Solar LT Panel",
+    "erda-temp-rise-3600a": {
+      title: "ERDA Temperature-Rise Test Report — 3600A Solar Panel",
+      badge: "IEC 61439-1/2: 2020",
+      badgeClass: "cert-badge-erda",
+      certNumber: "RP-2627-022777 (ULR-NABLT0726GJ188032600000652)",
+      authority: "Electrical Research and Development Association (ERDA), Vadodara",
+      scope: "Temperature-Rise Limits (Cl. 10.10) & Complete Assembly Verification (Cl. 10.10.2.3.5) on 800 V, 3600 A Solar Panel",
+      image: "/IMG/CERT_ERDA_TEMP_RISE_3600A.png",
+      alt: "ERDA Electrical Test Report RP-2627-022777 Temperature-Rise Verification for 800 V 3600 A Solar Panel"
+    },
+    "erda-short-circuit-3600a": {
+      title: "ERDA Short-Circuit Withstand Test Report — 3600A Solar Panel",
       badge: "IEC 61439-1/2: 2020",
       badgeClass: "cert-badge-erda",
       certNumber: "RP-2627-024341 (ULR-NABLT0726GJ188032600001269)",
-      authority: "ERDA Vadodara (NABL Accredited Test Facility)",
-      scope: "Temperature-Rise Limits (Cl. 10.10) on 800V AC, 3600A Solar LT Panel",
-      image: "/IMG/CERT_ERDA_TEST_REPORT_3600A.png",
-      alt: "ERDA Electrical Test Report RP-2627-024341 Temperature-Rise Verification"
-    },
-    "erda-solar-3600a-certificate": {
-      title: "ERDA Electrical Test Certificate — 3600A Solar LT Switchgear",
-      badge: "ERDA Test Certificate",
-      badgeClass: "cert-badge-erda",
-      certNumber: "RP-2627-022777 (ULR-NABL T0726GJ188032600000652)",
-      authority: "ERDA Vadodara (50 Years of Testing Excellence)",
-      scope: "Design Verification of 3600A Solar Panel (800V, 3600A Incomer with Outgoings)",
-      image: "/IMG/CERT_ERDA_CERTIFICATE_3600A.png",
-      alt: "ERDA Electrical Test Report Certificate RP-2627-022777"
-    },
-    "erda-busbar-feeder-test": {
-      title: "ERDA Electrical Test Report — Busbar & Feeder Temperature-Rise",
-      badge: "ERDA / ISO 14001 Verified",
-      badgeClass: "cert-badge-erda",
-      certNumber: "RP-2627-022777 (Busbar/Feeder)",
       authority: "Electrical Research and Development Association (ERDA), Vadodara",
-      scope: "Temperature-Rise Limits Verification on Busbars & 4 Outgoing Feeders",
-      image: "/IMG/CERT_ERDA_BUSBAR_VERIFICATION.png",
-      alt: "ERDA Electrical Test Report Busbar and Feeder Temperature Rise Limits"
+      scope: "Short-Circuit Withstand Strength Test on Main/Vertical Busbars (Cl. 10.11.5.3.3) & Protective Circuit (Cl. 10.5.3.5 & 10.11.5.6) on 800 V AC, 3600 A Solar LT Panel",
+      image: "/IMG/CERT_ERDA_SHORT_CIRCUIT_3600A.png",
+      alt: "ERDA Electrical Test Report RP-2627-024341 Short-Circuit Withstand Strength Verification for 800 V AC 3600 A Solar LT Panel"
     }
   };
 

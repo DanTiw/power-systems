@@ -687,52 +687,36 @@ export const certificateData = [
     alt: "Power Metal Works ISO 9001:2015 Certificate of Registration 26MEQY80 for LT Panels, PCC, MCC, APFC and Busduct manufacturing"
   },
   {
-    id: "erda-solar-3600a-test-report",
+    id: "erda-temp-rise-3600a",
     badge: "ERDA / NABL Type-Tested",
     badgeType: "erda",
-    title: "ERDA Electrical Type Test Certificate — 3600A Solar LT Panel",
+    title: "ERDA Temperature-Rise Test Report — 3600A Solar Panel",
+    standard: "IEC 61439-1: 2020 & IEC 61439-2: 2020",
+    certNumber: "RP-2627-022777",
+    ulrNumber: "ULR-NABLT0726GJ188032600000652",
+    authority: "Electrical Research and Development Association (ERDA), Vadodara",
+    accreditation: "NABL Accredited Testing Laboratory (TC 4062096) · ilac-MRA",
+    scope: "Temperature-Rise Limits (Cl. 10.10) & Complete Assembly Verification (Cl. 10.10.2.3.5) on 800 V, 3600 A, 50 Hz 3-Phase Solar Panel with 400 A & 250 A MCCB Feeders, Horizontal & Vertical Busbars",
+    issueDate: "24-09-2026",
+    expiryDate: "",
+    image: "/IMG/CERT_ERDA_TEMP_RISE_3600A.png",
+    alt: "ERDA Electrical Test Report RP-2627-022777 Temperature-Rise Verification for 800 V 3600 A Solar Panel per IEC 61439-1 and 2"
+  },
+  {
+    id: "erda-short-circuit-3600a",
+    badge: "ERDA / NABL Type-Tested",
+    badgeType: "erda",
+    title: "ERDA Short-Circuit Withstand Test Report — 3600A Solar Panel",
     standard: "IEC 61439-1: 2020 & IEC 61439-2: 2020",
     certNumber: "RP-2627-024341",
     ulrNumber: "ULR-NABLT0726GJ188032600001269",
     authority: "Electrical Research and Development Association (ERDA), Vadodara",
-    accreditation: "NABL Accredited Testing Laboratory (TC-5389) · ilac-MRA",
-    scope: "Temperature-Rise Limits (Cl. 10.10) & Verification of Complete Assembly (Cl. 10.10.2.3.5) on 800V AC, 3600A Solar LT Panel (Ui 1000V, 50 Hz)",
+    accreditation: "NABL Accredited Testing Laboratory (TC 4062178) · ilac-MRA",
+    scope: "Short-Circuit Withstand Strength Test on Main & Vertical Busbars (Cl. 10.11.5.3.3) and Protective Circuit (Cl. 10.5.3.5 & 10.11.5.6) on 800 V AC (Ui 1000 V), 3600 A, 50 Hz 3-Phase Solar LT Panel",
     issueDate: "05-10-2026",
     expiryDate: "",
-    image: "/IMG/CERT_ERDA_TEST_REPORT_3600A.png",
-    alt: "ERDA Electrical Test Report RP-2627-024341 Temperature-Rise Verification for 800V 3600A Solar LT Panel per IEC 61439-1 and 2"
-  },
-  {
-    id: "erda-solar-3600a-certificate",
-    badge: "ERDA Test Certificate",
-    badgeType: "erda",
-    title: "ERDA Electrical Test Certificate — 3600A Solar LT Switchgear",
-    standard: "IEC 61439-1: 2020 & IEC 61439-2: 2020",
-    certNumber: "RP-2627-022777",
-    ulrNumber: "ULR-NABL T0726GJ188032600000652",
-    authority: "ERDA Vadodara (50 Years of Testing Excellence)",
-    accreditation: "NABL Accredited Testing Laboratory · ilac-MRA Recognized",
-    scope: "Design Verification of 3600A Solar Panel (800V, 3600A Incomer, Type 101/26-27, with 400A & 250A Outgoings) conforming to IEC 61439-1/2:2020",
-    issueDate: "24-09-2026",
-    expiryDate: "",
-    image: "/IMG/CERT_ERDA_CERTIFICATE_3600A.png",
-    alt: "ERDA Electrical Test Report Certificate RP-2627-022777 for 3600A 800V Solar Panel per IEC 61439-1 and 2"
-  },
-  {
-    id: "erda-busbar-feeder-test",
-    badge: "ERDA / ISO 14001 Lab Verified",
-    badgeType: "erda",
-    title: "ERDA Electrical Test Report — Busbar & Feeder Temperature-Rise",
-    standard: "IEC 61439-1: 2020 & IEC 61439-2: 2020 (Clause 10.10)",
-    certNumber: "RP-2627-022777 (Busbar/Feeder)",
-    ulrNumber: "ULR-NABLT0726GJ188032600000652",
-    authority: "Electrical Research and Development Association (ERDA), Vadodara",
-    accreditation: "ISO 14001:2015 Certified & NABL Accredited High-Voltage Test Facility",
-    scope: "Temperature-Rise Limits Verification on Horizontal & Vertical Electrolytic Copper Busbars with 4 Outgoing Feeders (400A & 250A MCCBs) under 10°C–40°C Ambient",
-    issueDate: "September 2026",
-    expiryDate: "",
-    image: "/IMG/CERT_ERDA_BUSBAR_VERIFICATION.png",
-    alt: "ERDA Electrical Test Report Busbar and Feeder Temperature Rise Limits Verification under IEC 61439-1 and 2"
+    image: "/IMG/CERT_ERDA_SHORT_CIRCUIT_3600A.png",
+    alt: "ERDA Electrical Test Report RP-2627-024341 Short-Circuit Withstand Strength Verification for 800 V AC 3600 A Solar LT Panel per IEC 61439-1 and 2"
   }
 ];
 
@@ -746,7 +730,7 @@ function certCard(cert) {
     + "<div class=\"cert-thumb-wrap\">"
     + "<button type=\"button\" class=\"cert-thumb-btn\" data-cert-open=\"" + escapeHtml(cert.id) + "\" aria-label=\"View official " + escapeHtml(cert.title) + " (view-only)\">"
     + "<div class=\"cert-shield\" aria-hidden=\"true\"></div>"
-    + "<img src=\"" + cert.image + "\" alt=\"" + escapeHtml(cert.alt) + "\" class=\"cert-img\" width=\"480\" height=\"340\" loading=\"lazy\" draggable=\"false\" oncontextmenu=\"return false;\" ondragstart=\"return false;\" />"
+    + "<img src=\"" + cert.image + "\" alt=\"" + escapeHtml(cert.alt) + "\" class=\"cert-img\" width=\"480\" height=\"640\" loading=\"lazy\" draggable=\"false\" oncontextmenu=\"return false;\" ondragstart=\"return false;\" />"
     + "<span class=\"cert-zoom-overlay\" aria-hidden=\"true\">"
     + "<svg class=\"cert-zoom-icon\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"M21 21l-4.35-4.35M11 8v6M8 11h6\"/></svg>"
     + "<span>View Certificate (Protected)</span>"
@@ -777,8 +761,8 @@ function renderCertificatesSection(options = {}) {
   const sectionId = "certifications-quality";
   const headingText = "Certifications & Quality Assurance";
   const leadText = isInner
-    ? "Power Metal Works operations conform to ISO 9001:2015 quality standards and IEC 61439-1 & 2 type-test requirements. All 4 independent accredited test reports and certificates are published below for technical evaluation and project tender compliance."
-    : "Independent, NABL-accredited laboratory test reports and ISO 9001:2015 quality management certifications validating our electrical assemblies, busbar temperature-rise limits, and manufacturing compliance.";
+    ? "Power Metal Works operations conform to ISO 9001:2015 quality standards and IEC 61439-1 & 2 type-test requirements. Our accredited ISO certificate and independent ERDA temperature-rise and short-circuit test reports are published below for technical evaluation and project tender compliance."
+    : "Independent, NABL-accredited laboratory test reports and ISO 9001:2015 quality management certifications validating our electrical assemblies for temperature-rise limits, short-circuit withstand strength, and manufacturing compliance.";
 
   const modalHtml = "<div class=\"cert-modal\" id=\"cert-viewer-modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"cert-modal-title\" hidden>"
     + "<div class=\"cert-modal-backdrop\" data-cert-close></div>"
@@ -829,7 +813,7 @@ function renderCertificatesSection(options = {}) {
     + "<div class=\"cert-trust-badges\" aria-label=\"Key certification credentials\">"
     + "<div class=\"cert-trust-badge\"><span class=\"cert-trust-num\">ISO 9001:2015</span><span class=\"cert-trust-lbl\">Cert No. 26MEQY80</span></div>"
     + "<div class=\"cert-trust-badge\"><span class=\"cert-trust-num\">3600 A / 800 V</span><span class=\"cert-trust-lbl\">ERDA Type-Tested</span></div>"
-    + "<div class=\"cert-trust-badge\"><span class=\"cert-trust-num\">IEC 61439-1 &amp; 2</span><span class=\"cert-trust-lbl\">Temp-Rise Verified</span></div>"
+    + "<div class=\"cert-trust-badge\"><span class=\"cert-trust-num\">IEC 61439-1 &amp; 2</span><span class=\"cert-trust-lbl\">Temp-Rise &amp; Short-Circuit</span></div>"
     + "<div class=\"cert-trust-badge\"><span class=\"cert-trust-num\">NABL / IAF / EGAC</span><span class=\"cert-trust-lbl\">Accredited Testing &amp; QMS</span></div>"
     + "</div>"
     + "</div>"
@@ -941,12 +925,12 @@ function renderContact() {
     + "<div class=\"form-row-2\">"
     + "<div class=\"form-group\">"
     + "<label for=\"fullName\">Full Name <span class=\"required-indicator\" aria-hidden=\"true\">*</span></label>"
-    + "<input type=\"text\" id=\"fullName\" name=\"fullName\" required placeholder=\"e.g. Rajesh Sharma\" autocomplete=\"name\" />"
+    + "<input type=\"text\" id=\"fullName\" name=\"fullName\" required placeholder=\"Rahul Varude\" autocomplete=\"name\" />"
     + "<span class=\"field-error\" id=\"fullName-error\" role=\"alert\"></span>"
     + "</div>"
     + "<div class=\"form-group\">"
     + "<label for=\"companyName\">Company Name <span class=\"required-indicator\" aria-hidden=\"true\">*</span></label>"
-    + "<input type=\"text\" id=\"companyName\" name=\"companyName\" required placeholder=\"e.g. Acme Infra & Power Ltd.\" autocomplete=\"organization\" />"
+    + "<input type=\"text\" id=\"companyName\" name=\"companyName\" required placeholder=\"Power Metal Works\" autocomplete=\"organization\" />"
     + "<span class=\"field-error\" id=\"companyName-error\" role=\"alert\"></span>"
     + "</div>"
     + "</div>"
