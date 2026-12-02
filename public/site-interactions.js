@@ -196,13 +196,24 @@ if (sldBreakerBtn && sldConsole) {
 (function initProductSliders() {
   if (typeof document === "undefined") return;
 
-  // Detail page gallery (.product-gallery with Prev/Next arrows, keyboard, counter & thumbnails)
+  // Detail page gallery (.product-gallery with Prev/Next arrows, keyboard, counter, thumbnails & full-view lightbox)
   document.querySelectorAll(".product-gallery").forEach((gallery) => {
     const mainImg = gallery.querySelector("#main-product-img");
     const thumbs = Array.from(gallery.querySelectorAll(".gallery-thumb-btn"));
     const prevBtn = gallery.querySelector(".gallery-nav-prev");
     const nextBtn = gallery.querySelector(".gallery-nav-next");
     const counter = gallery.querySelector(".gallery-counter");
+    const lightboxOpenBtn = gallery.querySelector("#product-lightbox-open");
+    const lightbox = document.getElementById("product-lightbox-modal");
+    const lightboxImg = document.getElementById("product-lightbox-img");
+    const lightboxCounter = document.getElementById("product-lightbox-counter");
+    const lightboxCaption = document.getElementById("product-lightbox-caption");
+    const lightboxThumbs = lightbox ? Array.from(lightbox.querySelectorAll(".lightbox-thumb-btn")) : [];
+    const lightboxPrev = lightbox ? lightbox.querySelector(".lightbox-nav-prev") : null;
+    const lightboxNext = lightbox ? lightbox.querySelector(".lightbox-nav-next") : null;
+    const productShortTitle = gallery.getAttribute("data-product-title") || "Product";
+    let returnFocusEl = null;
+
     let slides = [];
     try {
       slides = JSON.parse(gallery.getAttribute("data-slides") || "[]");
@@ -212,6 +223,18 @@ if (sldBreakerBtn && sldConsole) {
     if (!slides.length && thumbs.length) {
       slides = thumbs.map((b) => b.getAttribute("data-full-src")).filter(Boolean);
     }
+    if (!slides.length && mainImg?.getAttribute("src")) {
+      slides = [mainImg.getAttribute("src")];
+    }
+
+    function syncThumbButtons(list, target) {
+      list.forEach((b, bi) => {
+        const active = bi === target;
+        b.classList.toggle("is-active", active);
+        if (active) b.setAttribute("aria-current", "true");
+        else b.removeAttribute("aria-current");
+      });
+    }
 
     function setSlide(idx) {
       if (!slides.length || !mainImg) return;
@@ -220,12 +243,35 @@ if (sldBreakerBtn && sldConsole) {
       gallery.setAttribute("data-slide-index", String(target));
       mainImg.src = slides[target];
       if (counter) counter.textContent = (target + 1) + " / " + total;
-      thumbs.forEach((b, bi) => {
-        const active = bi === target;
-        b.classList.toggle("is-active", active);
-        if (active) b.setAttribute("aria-current", "true");
-        else b.removeAttribute("aria-current");
-      });
+      syncThumbButtons(thumbs, target);
+
+      if (lightboxImg) {
+        lightboxImg.src = slides[target];
+        lightboxImg.alt = productShortTitle + (total > 1 ? " — photo " + (target + 1) + " of " + total : " full view");
+      }
+      if (lightboxCounter) lightboxCounter.textContent = (target + 1) + " / " + total;
+      if (lightboxCaption) {
+        lightboxCaption.textContent = (total > 1 ? "Photo " + (target + 1) + " of " + total : "Full assembly view") + " · " + productShortTitle;
+      }
+      syncThumbButtons(lightboxThumbs, target);
+    }
+
+    function openLightbox(triggerEl) {
+      if (!lightbox || !slides.length) return;
+      returnFocusEl = triggerEl || document.activeElement;
+      setSlide(Number(gallery.getAttribute("data-slide-index") || 0));
+      lightbox.hidden = false;
+      document.body.classList.add("cert-modal-open");
+      lightbox.querySelector(".product-lightbox-close-btn")?.focus();
+    }
+
+    function closeLightbox(restoreFocus = true) {
+      if (!lightbox || lightbox.hidden) return;
+      lightbox.hidden = true;
+      document.body.classList.remove("cert-modal-open");
+      if (restoreFocus && returnFocusEl && typeof returnFocusEl.focus === "function") {
+        returnFocusEl.focus();
+      }
     }
 
     thumbs.forEach((btn, idx) => {
@@ -253,6 +299,68 @@ if (sldBreakerBtn && sldConsole) {
           e.preventDefault();
           setSlide(Number(gallery.getAttribute("data-slide-index") || 0) - 1);
         } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          setSlide(Number(gallery.getAttribute("data-slide-index") || 0) + 1);
+        }
+      });
+    }
+
+    if (lightboxOpenBtn) {
+      lightboxOpenBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        openLightbox(lightboxOpenBtn);
+      });
+    }
+
+    if (lightbox) {
+      lightbox.querySelectorAll("[data-lightbox-close]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          closeLightbox(true);
+        });
+      });
+
+      const specLink = lightbox.querySelector("[data-lightbox-spec]");
+      if (specLink) {
+        specLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          closeLightbox(false);
+          const schedule = document.getElementById("technical-schedule");
+          if (schedule) {
+            schedule.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      }
+
+      lightboxThumbs.forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          const attrIdx = btn.getAttribute("data-slide-index");
+          setSlide(attrIdx !== null ? Number(attrIdx) : idx);
+        });
+      });
+
+      if (lightboxPrev) {
+        lightboxPrev.addEventListener("click", (e) => {
+          e.preventDefault();
+          setSlide(Number(gallery.getAttribute("data-slide-index") || 0) - 1);
+        });
+      }
+      if (lightboxNext) {
+        lightboxNext.addEventListener("click", (e) => {
+          e.preventDefault();
+          setSlide(Number(gallery.getAttribute("data-slide-index") || 0) + 1);
+        });
+      }
+
+      window.addEventListener("keydown", (e) => {
+        if (lightbox.hidden) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeLightbox(true);
+        } else if (slides.length > 1 && e.key === "ArrowLeft") {
+          e.preventDefault();
+          setSlide(Number(gallery.getAttribute("data-slide-index") || 0) - 1);
+        } else if (slides.length > 1 && e.key === "ArrowRight") {
           e.preventDefault();
           setSlide(Number(gallery.getAttribute("data-slide-index") || 0) + 1);
         }
