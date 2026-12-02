@@ -6,8 +6,14 @@ const productData = [
     images: ["/IMG/MCC-Panel.png"],
     summary: "Centralized motor control switchboards with Form 4B compartmentalization, Type 2 starter coordination per IEC 60947-4-1, and intelligent iMCC telemetry.",
     overview: [
-      "Power Metal Works motor control centre (MCC) panels provide centralized, compartmentalized motor management, operational control, and electrical protection across heavy industrial continuous-process facilities. Fully engineered and design-verified in compliance with IEC 61439-1 & 2 standards and IS/IEC 60947-4-1, each assembly houses dedicated functional starter feeders—including Direct-On-Line (DOL), Star-Delta, Soft Starter, and Variable Frequency Drive (VFD) modules—arranged in withdrawable or fixed chassis within Form 3b or Form 4b enclosures.",
-      "Engineered with 99.9% IACS high-conductivity electrolytic copper busbars braced for short-circuit ratings up to 50 kA / 1s (50 kA rms for 1 second), our MCC panels eliminate cascading fault propagation and ensure maximum personnel safety per IEC TR 61641 internal arc guidelines. Intelligent MCC (iMCC) architecture incorporates microprocessor-based motor protection relays (MPRs) and native industrial fieldbuses (Modbus RTU, Profinet, EtherNet/IP) for real-time thermal capacity tracking, predictive diagnostic alarms, and seamless DCS integration."
+      "Power Metal Works Motor Control Centre (MCC) panels provide centralized control, monitoring, and protection for industrial motor feeders in continuous-process facilities.",
+      "Built to IEC 61439-1 & 2 and IS/IEC 60947-4-1, each cubicle integrates withdrawable or fixed starter modules inside safety-segregated enclosures."
+    ],
+    overviewPoints: [
+      "Starter topologies: Supports Direct-On-Line (DOL), Star-Delta, Soft Starter, and Variable Frequency Drive (VFD) feeders.",
+      "Fault protection: 99.9% IACS copper busbars braced up to 50 kA / 1s in Form 3b or Form 4b compartments.",
+      "Internal arc safety: Grounded metallic barriers limit fault propagation across adjacent starter drawers per IEC TR 61641.",
+      "Smart iMCC telemetry: Microprocessor motor relays support Modbus RTU, Profinet, and EtherNet/IP for DCS monitoring."
     ],
     features: [
       "Form 4B compartmental segregation: Continuous grounded metallic barriers segregate busbars, individual functional starter units, and cable termination spaces per IEC 61439-2, isolating potential internal arc faults.",
@@ -18,7 +24,7 @@ const productData = [
       "Thermostatically controlled ventilation: Aerodynamically engineered louvers with washable IP54 dust filters and forced-air exhaust blowers ensure internal drawer temperatures remain within IEC rise limits."
     ],
     specs: [
-      ["Standard Compliance", "IEC 61439-1/2, IEC 60947-4-1, IEC TR 61641, IS 8623, CPRI Tested"],
+      ["Standard Compliance", "IEC 61439-1/2, IEC 60947-4-1, IEC TR 61641, IS 8623, ERDA Type-Tested"],
       ["Rated Operational Voltage (Ue)", "415 V AC · 3-Phase · 50 Hz (Insulation rated up to 690 V AC)"],
       ["Rated Insulation Voltage (Ui)", "1000 V AC / 8 kV Impulse Withstand (Uimp)"],
       ["Rated Current Capacity (In)", "Up to 3200 A (Main Busbars) / Feeders up to 800 A"],
@@ -42,8 +48,14 @@ const productData = [
     images: ["/IMG/PCC_PANEL.jpeg"],
     summary: "Heavy-duty main low-tension switchboards with draw-out Air Circuit Breakers up to 6300 A and 65 kA fault withstand for primary substation power distribution.",
     overview: [
-      "Power Metal Works power control centre (PCC) panels serve as the primary low-tension (LT) switchgear backbone in industrial production complexes, utility substations, and critical infrastructure facilities. Positioned directly on the low-voltage secondary side of distribution transformers or high-capacity captive generator sets, our PCC switchboards manage bulk power intake, bus-coupling, and downstream feeder distribution up to 6300 A.",
-      "Engineered in accordance with IEC 61439-1 & 2, IS 8623-1, and IEC 60947-2 standards, each PCC incorporates draw-out 3-pole or 4-pole Air Circuit Breakers (ACBs) with microprocessor-based Electronic Trip Units (ETUs) capable of withstanding short-circuit fault levels up to 65 kA for 1 second (143 kA peak). Featuring 99.9% IACS electrolytic copper busbars braced against dynamic magnetic forces and Form 4B internal compartmental segregation, our PCC switchboards ensure continuous operational uptime, selective fault isolation, and uncompromising operator safety."
+      "Power Metal Works Power Control Centre (PCC) panels form the main low-tension (LT) switchgear backbone for industrial plants, substations, and large facilities.",
+      "Positioned directly downstream of distribution transformers or captive generators, PCC switchboards manage bulk incoming power, bus coupling, and high-capacity feeders up to 6300 A."
+    ],
+    overviewPoints: [
+      "Draw-out Air Circuit Breakers: 3-pole and 4-pole ACBs fitted with programmable Electronic Trip Units (ETUs) for LSIG protection.",
+      "High fault withstand: Engineered per IEC 61439-1 & 2 and IEC 60947-2 up to 65 kA for 1 second (143 kA peak).",
+      "Heavy copper busbars: 99.9% IACS electrolytic copper busbars braced against dynamic magnetic fault forces.",
+      "Compartmental safety: Form 4B metallic segregation separates busbar chambers, breaker bays, and cable alleys for safer servicing."
     ],
     features: [
       "Draw-out Air Circuit Breaker integration: Houses high-breaking-capacity 3-pole and 4-pole ACBs featuring microprocessor Electronic Trip Units (ETUs) with adjustable LSIG protection curves.",
@@ -54,7 +66,7 @@ const productData = [
       "Motorized transfer & bus-tie automation: Auto Transfer Schemes (ATS) with electrical and mechanical interlocks manage dual-transformer or grid-to-captive generation synchronization."
     ],
     specs: [
-      ["Standard Compliance", "IEC 61439-1/2, IS 8623-1, IEC 60947-2, CPRI / ERDA Tested"],
+      ["Standard Compliance", "IEC 61439-1/2, IS 8623-1, IEC 60947-2, ERDA Tested"],
       ["Rated Operational Voltage (Ue)", "415 V AC · 3-Phase · 4-Wire · 50 Hz (Insulation rated up to 690 V AC)"],
       ["Rated Insulation Voltage (Ui)", "1000 V AC / 8 kV Impulse Withstand (Uimp)"],
       ["Rated Current Rating (In)", "800 A to 6300 A (Main Horizontal & Vertical Busbars)"],
@@ -78,8 +90,14 @@ const productData = [
     images: ["/IMG/AMF_PANEL.jpg", "/IMG/PRODUCT_AMF_ATS_PANEL.jpg"],
     summary: "Intelligent auto-changeover switchboards with Class PC/CB transfer switching and dual interlocks for fail-safe grid-to-generator backup power transfer.",
     overview: [
-      "Power Metal Works automatic mains failure (AMF) panels provide automated, uninterrupted backup power management by continuously monitoring utility grid voltage, frequency, and phase sequence, immediately transferring critical facility loads to standby diesel generator (DG) sets during grid failure. Engineered to IEC 61439-1 & 2 and IEC 60947-6-1 (Transfer Switching Equipment) standards, our panels initiate automated multi-attempt engine cranking upon detecting undervoltage, overvoltage, phase loss, or brownout conditions.",
-      "Equipped with Class PC or Class CB transfer switches and dual-layer electrical and mechanical walking-beam interlocks between contactors or motorized circuit breakers, the system strictly prevents unsynchronized parallel connection or accidental back-feeding into the utility grid. Upon grid restoration and stabilization, the panel executes an automated re-transfer to mains power and runs the generator through a timed, unloaded cool-down cycle, preserving equipment life and ensuring continuous facility uptime."
+      "Power Metal Works Automatic Mains Failure (AMF) panels monitor incoming utility supply continuously and switch critical loads automatically to standby diesel generators during power outages.",
+      "Engineered to IEC 61439-1 & 2 and IEC 60947-6-1, the panel handles automatic cranking, interlocked changeover switching, and safe mains restoration without manual intervention."
+    ],
+    overviewPoints: [
+      "Continuous grid sensing: Detects undervoltage, overvoltage, phase loss, or frequency drift and triggers automated DG cranking.",
+      "Dual safety interlocks: Class PC/CB switching with both mechanical walking-beam and electrical coil interlocks prevents back-feeding.",
+      "Automated re-transfer: Restores mains supply smoothly once grid voltage stabilizes and runs an unloaded DG cool-down cycle.",
+      "Built-in starter charging: Integrated 12 V / 24 V float-boost SMPS charger keeps generator starter batteries ready."
     ],
     features: [
       "Class PC / Class CB transfer switching: Built per IEC 60947-6-1 utilizing high-speed motorized changeover switches, motorized MCCBs, or draw-out ACBs with arc-extinguishing chutes.",
@@ -114,8 +132,14 @@ const productData = [
     images: ["/IMG/APFC_PANEL.png"],
     summary: "Microprocessor-staged capacitor banks with 7% or 14% detuned harmonic filtering reactors that maintain power factor near unity without harmonic resonance.",
     overview: [
-      "Power Metal Works automatic power factor correction (APFC) panels provide automated, dynamic reactive power compensation to maintain electrical system power factor consistently between 0.98 and 0.99 lag. In industrial installations where inductive electrical machinery—such as induction motors, transformers, and arc welding equipment—causes lagging reactive power (kVAR), our APFC panels eliminate low power factor utility billing surcharges, minimize apparent power (kVA) demand charges, and reduce line I²R distribution losses.",
-      "Engineered in compliance with IEC 61439-1 & 2, IEC 61921 (Power Capacitors), and IEC 60831-1 & 2, our panels incorporate copper-wound series detuned reactors (7% or 14%) paired with heavy-duty self-healing capacitors rated for 440 V to 525 V to withstand reactor voltage boost ($V_c = U_e / [1 - p]$). This detuned architecture shifts the resonant frequency below the 5th harmonic (189 Hz), preventing destructive harmonic resonance, capacitor overheating, and premature component degradation."
+      "Power Metal Works Automatic Power Factor Correction (APFC) panels maintain facility power factor steadily between 0.98 and 0.99 lag across changing inductive loads.",
+      "By compensating reactive power (kVAR) from motors, transformers, and welders automatically, APFC panels cut utility penalties, kVA demand charges, and cable heating losses."
+    ],
+    overviewPoints: [
+      "Detuned harmonic filtering: 7% (189 Hz) or 14% (134 Hz) copper-wound series reactors block harmonic resonance and capacitor overload.",
+      "Overvoltage-rated capacitors: Self-healing 440 V–525 V MKP cells accommodate reactor boost without premature aging.",
+      "Intelligent step staging: Microprocessor controller equalizes switching cycles across banks per IEC 61921 and IEC 60831-1/2.",
+      "Built-in thermal safeguards: Embedded reactor temperature probes and fast discharge resistors protect equipment and personnel."
     ],
     features: [
       "7% (189 Hz) & 14% (134 Hz) copper detuned reactors: Low-loss series reactors suppress harmonic amplification and prevent resonance between capacitors and supply transformers.",
@@ -150,8 +174,14 @@ const productData = [
     images: ["/IMG/PRODUCT_VFD_OUTER.jpg", "/IMG/PRODUCT_VFD_DISPLAY_WINDOW.jpg", "/IMG/PRODUCT_VFD_INNER_DRIVES.jpg", "/IMG/VFD_panel.jpg"],
     summary: "Precision motor speed control enclosures with integrated AC line chokes, motor-side dV/dt filters, and bypass circuitry for dynamic industrial process loads.",
     overview: [
-      "Power Metal Works variable frequency drive (VFD) panels deliver high-precision AC induction motor speed control, soft ramp-up acceleration, and substantial energy savings across demanding process industries, centrifugal pumps, and mechanical blowers. By modulating motor operating frequency and voltage directly to real-time process demand, our VFD panels reduce mechanical fatigue on drive couplings and gearboxes while reducing electrical starting peak currents by up to 80%.",
-      "Engineered in compliance with IEC 61439-1 & 2, IEC 61800-2, IEC 61800-3 (EMC), and IEC 61800-5-1 standards, our panels incorporate 3% to 5% AC input line chokes and RFI filters to mitigate harmonic distortion, as well as motor-side dV/dt filters to protect motor winding insulation on extended cable runs. For continuous-process applications, panels feature mechanically and electrically interlocked bypass contactors (DOL or Star-Delta) to ensure uninterrupted plant operation during drive servicing."
+      "Power Metal Works Variable Frequency Drive (VFD) panels control AC motor speed accurately to match live process flow across pumps, fans, blowers, and conveyors.",
+      "Soft ramp-up acceleration cuts electrical starting surges by up to 80% while lowering mechanical stress on shafts, belts, and gearboxes."
+    ],
+    overviewPoints: [
+      "Harmonic suppression: Built-in 3%–5% AC input line chokes and EMC/RFI filtering protect upstream transformers per IEC 61800-3.",
+      "Motor winding protection: Integrated dV/dt output filters clamp high-frequency voltage spikes on cable runs over 50 m.",
+      "Continuous process bypass: Mechanically and electrically interlocked DOL or Star-Delta bypass keeps plant loads running during maintenance.",
+      "Active thermal airflow: Filtered intake louvers and forced cooling channels keep drive heatsinks within operating temperature."
     ],
     features: [
       "Integrated AC input line chokes (reactors): 3% or 5% impedance line reactors mitigate 5th and 7th harmonics, suppress supply line transients, and protect drive input rectifiers.",
@@ -182,183 +212,45 @@ const productData = [
     ]
   },
   {
-    path: "/products/string-combiner-box/", title: "String combiner box", shortTitle: "String combiner box", family: "Solar electrical", mark: "SCB",
-    images: ["/IMG/SCB_PANEL.jpg"],
-    summary: "Weatherproof 1500 V DC photovoltaic combiner enclosures bundling solar array strings with Class gPV fuse protection, Type 1+2 surge suppression, and Class II insulation.",
+    path: "/products/distribution-box/", title: "Distribution box [AC + DC]", shortTitle: "Distribution box [AC + DC]", family: "Distribution and protection", mark: "AC+DC",
+    images: ["/IMG/ACC_PANEL.png", "/IMG/DCDB_PANEL.jpg"],
+    summary: "Unified AC & DC power distribution enclosures combining ACDB (up to 800 V AC / 2500 A) and DCDB (up to 1500 V DC / 1600 A) switchgear with surge protection and telemetry.",
     overview: [
-      "Power Metal Works string combiner boxes (SCB) consolidate multiple high-voltage direct-current (DC) photovoltaic (PV) module strings into centralized, protected DC output feeds routed to utility solar central inverters. Engineered to withstand aggressive outdoor environmental conditions at operating voltages up to 1500 V DC, our SCB assemblies provide vital string-level overcurrent protection, transient surge suppression, and localized maintenance disconnection.",
-      "Built in compliance with IEC 61439-2 (Annex DD/EE for PV Assemblies), IEC 62109-1, and IEC 60269-6, each string input is protected on both positive and negative poles by finger-safe touch-proof fuse holders and 1500 V DC gPV cartridge fuses. Heavy-duty Type 1+2 DC surge protection devices (SPDs) protect internal electronics against direct and indirect lightning surges, while UV-resistant IP65/IP66 glass-reinforced polyester (FRP) enclosures with hydrophobic pressure equalization valves eliminate condensation during diurnal temperature cycling."
+      "Power Metal Works Distribution Boxes [AC + DC] unify alternating-current (ACDB) and direct-current (DCDB) power collection and circuit protection for solar plants and hybrid systems.",
+      "Engineered to IEC 61439-1 & 2, IEC 60947-2, and IEC 61643-11/-31, enclosures support 415 V–800 V AC (up to 2500 A) and 1000 V–1500 V DC (up to 1600 A)."
+    ],
+    overviewPoints: [
+      "AC Distribution (ACDB): Consolidates 415 V, 690 V, and 800 V AC string inverter feeds with MCCB/ACB protection and Class 0.2S metering.",
+      "DC Distribution (DCDB): Combines up to 1500 V DC array feeds using arc-chute DC MCCBs, rotary isolators, and strict + / - polarity barriers.",
+      "Dual AC & DC surge suppression: Includes Type 2 AC SPDs (40 kA) and Type 1+2 DC arresters (50 kA) with remote trip/health contacts.",
+      "Weatherproof outdoor duty: 2.0 mm CRCA or stainless enclosures with sloped rain canopy, UV powder coat, and IP54 / IP65 seals."
     ],
     features: [
-      "1500 V DC utility-grade architecture: Engineered specifically for high-voltage utility solar farms, minimizing balance-of-plant cabling costs and transmission line losses.",
-      "Dual-pole Class gPV fuse protection: Touch-safe fuse holders with 15 A to 32 A 1500 V DC gPV cartridge fuses on both positive and negative poles per IEC 60269-6.",
-      "High-capacity DC load-break disconnect switch: Heavy-duty rotary switch disconnector rated up to 500 A at 1500 V DC under DC-PV2 utilization category with padlockable handle.",
-      "Type 1+2 DC surge protection: Certified to IEC 61643-31 with high-energy MOV technology, thermal disconnection flags, and remote alarm signaling contacts.",
-      "Class II double-insulated weatherproof enclosure: IP65 / IP66 and IK09 impact-resistant UV-stabilized polycarbonate or glass-reinforced polyester (FRP).",
-      "Hydrophobic pressure equalization breather valve: Integrated membrane vent equalizes internal pressure and prevents condensation buildup under extreme thermal cycling."
+      "Unified AC + DC distribution execution: Available in dedicated or integrated ACDB (415 V–800 V AC) and DCDB (up to 1500 V DC) switchboard configurations.",
+      "High-breaking-capacity AC & DC breakers: Uses microprocessor ACBs/MCCBs on AC feeders and magnetic blowout arc-chute 1500 V DC MCCBs on DC strings.",
+      "Polarity segregation & phase barriers: Physically isolates positive/negative DC poles and color-coded R/Y/B AC busbars to eliminate internal flashover risk.",
+      "Class 0.2S / 0.5S energy & shunt telemetry: Tracks AC kWh yield, THD, and DC current inputs over isolated RS485 Modbus RTU links.",
+      "Integrated AC & DC surge protection: Certified Type 2 AC SPDs (IEC 61643-11) and Type 1+2 DC SPDs (IEC 61643-31) with alarm signaling.",
+      "Weatherproof outdoor canopy enclosure: Fabricated in 2.0 mm 7-tank treated CRCA steel with rain hood and IP65 continuous polyurethane gaskets."
     ],
     specs: [
-      ["Standard Compliance", "IEC 61439-2 (Annex DD/EE), IEC 62109-1, IEC 60269-6 (gPV), IEC 61643-31 (SPDs), IEC 60947-3"],
-      ["Maximum System Voltage (Voc)", "Up to 1500 V DC (1000 V DC configurations available)"],
-      ["Number of String Inputs", "8, 12, 16, 24, or 32 String Inputs (Configurable)"],
-      ["String Fuse Rating", "15 A to 32 A · 1500 V DC · 10x85 mm or 14x85 mm Class gPV Fuses"],
-      ["Main DC Disconnector Switch", "Rotary Load-Break Switch 250 A to 630 A · 1500 V DC (Category DC-PV2)"],
-      ["Surge Protective Device (SPD)", "Type 1+2 or Type 2 DC SPD · Up to 1500 V DC · Imax 40 kA (IEC 61643-31)"],
-      ["Protection Class & Ingress", "Protection Class II (Double Insulated) · IP65 / IP66 Weatherproof · IK09 / IK10"],
-      ["Enclosure Material Options", "UV-Resistant Glass-Reinforced Polyester (FRP), Polycarbonate, or Powder-Coated SS304"],
-      ["Terminations", "Tool-Free Sunclix / MC4 Connectors or Cable Glands (Input) / High-Current Lugs (Output)"],
-      ["Operating Ambient Temperature", "-25 °C to +60 °C with Hydrophobic Pressure Equalization Breather Valve"]
+      ["Standard Compliance", "IEC 61439-1/2, IEC 60947-2 (AC & Annex P DC), IEC 61643-11 / -31"],
+      ["AC Rated Voltage & Current", "415 V / 690 V / 800 V AC · 100 A to 2500 A (Ui 1000 V AC)"],
+      ["DC Rated Voltage & Current", "1000 V / 1500 V DC · 100 A to 1600 A"],
+      ["Short-Circuit Capacity", "25 kA to 50 kA rms (1s AC / 1500 V DC Fault Interruption)"],
+      ["Primary Switching Devices", "Microprocessor ACBs / MCCBs (AC) & 1500 V DC MCCBs / Isolators (DC)"],
+      ["Surge Protective Devices", "Type 2 AC SPD (Imax 40 kA) & Type 1+2 DC SPD (Imax 50 kA)"],
+      ["Busbar & Polarity Design", "99.9% IACS Tin/Copper Busbars with R/Y/B & + / - Segregated Barriers"],
+      ["Metering & Telemetry", "Class 0.2S / 0.5S AC Meter & DC Shunt Monitoring (RS485 Modbus)"],
+      ["Degree of Ingress Protection", "IP54 (Indoor Inverter Room) / IP65 Weatherproof Outdoor Canopy"],
+      ["Enclosure Construction", "2.0 mm CRCA Steel, 7-Tank Pre-Treated & UV Powder Coated (RAL 7035)"]
     ],
     applications: [
-      "Utility-scale ground-mounted solar photovoltaic power generation plants",
-      "Commercial and industrial (C&I) multi-megawatt rooftop solar arrays",
-      "Single-axis and dual-axis solar tracking decentralized array architectures",
-      "Floating solar photovoltaic (FPV) projects requiring sealed IP66 corrosion protection",
-      "High-power bifacial solar module installations handling elevated string currents"
-    ]
-  },
-  {
-    path: "/products/string-monitoring-box-manufacturer-in-india/", title: "String monitoring box", shortTitle: "String monitoring box", family: "Solar electrical", mark: "SMB",
-    images: ["/IMG/SMB_PANEL.jpg"],
-    summary: "Smart 1500 V DC solar combiner enclosures with non-intrusive Hall-effect current sensors and isolated RS485 Modbus telemetry for string-level SCADA diagnostics.",
-    overview: [
-      "Power Metal Works string monitoring boxes (SMB) integrate complete 1500 V DC photovoltaic string protection with high-precision, real-time string electrical telemetry. Equipped with non-intrusive Hall-effect current transducers on every individual PV string channel, our SMBs measure string currents, DC busbar voltage, enclosure internal temperature, SPD health status, and DC disconnector position with Class 0.5% measurement accuracy.",
-      "This granular telemetry is transmitted via a 2.5 kV galvanically isolated RS485 Modbus RTU interface directly to plant SCADA systems and solar dataloggers, enabling operations and maintenance (O&M) teams to immediately identify underperforming strings, module microcracks, array shading, soiling, and blown fuses. Powered by an integrated wide-input DC/DC converter operating directly from the PV array (300 V to 1500 V DC), our SMBs optimize plant Performance Ratio (PR) and maximize asset yield."
-    ],
-    features: [
-      "Non-intrusive Hall-effect current sensing: High-accuracy (Class 0.5%) Hall transducers provide galvanic isolation and generate zero thermal power dissipation inside the combiner box.",
-      "Comprehensive telemetry acquisition: Continuously measures string currents (I1 to In), array bus voltage, internal enclosure temperature, and SPD health contact state.",
-      "Optically isolated RS485 Modbus RTU: 2.5 kV galvanically isolated RS485 port eliminates ground-loop interference across long field communication distances to SCADA dataloggers.",
-      "Automated string fault diagnostics: Immediately flags underperforming strings, module mismatch, diode failure, soiling, shading, and blown fuses to plant control rooms.",
-      "Autonomous internal power supply: Operates directly from the 300 V to 1500 V DC PV string busbar via an integrated wide-input DC/DC power supply module.",
-      "Complete 1500 V DC protection suite: Integrates finger-safe gPV fuses on positive and negative poles, 1500 V DC load-break switch, and Type 1+2 DC SPDs in an IP65/IP66 enclosure."
-    ],
-    specs: [
-      ["Standard Compliance", "IEC 61439-2, IEC 62109-1, IEC 61010-1 (Measurement Safety), IEC 61326-1 (EMC)"],
-      ["Maximum System Voltage (Voc)", "Up to 1500 V DC (1000 V DC configurations available)"],
-      ["Monitoring Channels", "8, 12, 16, 24, or 32 String Current Channels + Bus Voltage + Temperature"],
-      ["Measurement Accuracy", "Class 0.5% (Current Transducers) / Class 0.5% (Bus Voltage)"],
-      ["Communication Protocol", "RS485 Modbus RTU (Half-Duplex, 2.5 kV Galvanic Isolation, 9600 to 115200 bps)"],
-      ["Internal Auxiliary Power", "Wide-Range Self-Powered DC/DC Converter (300 V to 1500 V DC)"],
-      ["Overcurrent Protection", "15 A to 32 A 1500 V DC Class gPV Fuses on Positive & Negative Poles"],
-      ["Enclosure Ingress & Impact", "IP65 / IP66 Outdoor Weatherproof · IK08 / IK10 Impact Resistant · UV-Stabilized FRP"],
-      ["Surge Protection (SPD)", "Type 1+2 or Type 2 DC SPD · 1500 V DC with Digital Auxiliary Health Contact"],
-      ["Operating Ambient Temperature", "-25 °C to +65 °C with Pressure Equalizing Breather Valve"]
-    ],
-    applications: [
-      "Utility-scale IPP solar projects with centralized SCADA monitoring & yield analytics",
-      "Performance-monitored commercial and industrial (C&I) rooftop solar plants",
-      "High-efficiency bifacial and TOPCon solar module installations with tracking systems",
-      "Solar power plants requiring automated O&M predictive fault diagnostics",
-      "Large-scale solar assets operating under strict availability and performance ratio guarantees"
-    ]
-  },
-  {
-    path: "/products/disconnect-box/", title: "Disconnect box", shortTitle: "Disconnect box", family: "Distribution and protection", mark: "ISO",
-    images: ["/IMG/DISCONNECT_BOX.jpg"],
-    summary: "Padlockable heavy-duty rotary isolation switchgear providing safe, visible circuit disconnection with AC-23A and DC-PV2 ratings for maintenance lockout.",
-    overview: [
-      "Power Metal Works disconnect boxes (safety isolator switches) deliver dependable, visible physical circuit isolation for industrial machinery, solar photovoltaic arrays, and critical electrical distribution systems. Engineered in accordance with IEC 60947-1 & 3 and IS/IEC 60947-3 standards, these enclosures feature high-endurance rotary switch mechanisms rated for AC-23A (heavy inductive motor load switching) and DC-21B / DC-PV2 (photovoltaic DC load breaking) up to 1500 V DC and 1000 V AC.",
-      "Featuring door-interlocked padlockable handles in the OFF position, our disconnect boxes guarantee that maintenance crews can safely lock out equipment in strict compliance with OSHA 1910.147 Lockout/Tagout (LOTO) protocols to prevent accidental re-energization during servicing. Built in compact powder-coated CRCA, UV-stabilized polycarbonate, or stainless steel enclosures rated up to IP65/IP66, Power Metal Works disconnect switches provide fail-safe isolation in demanding environments."
-    ],
-    features: [
-      "Triple-padlock LOTO compliance: Ergonomic rotary handle allows up to 3 padlocks in the OFF position, strictly preventing unauthorized or accidental power restoration per OSHA 1910.147.",
-      "Positive break contact indication: Direct mechanical coupling ensures the external handle position unequivocally reflects the actual open state of internal contacts per IEC 60947-3.",
-      "Door mechanical safety interlock: Enclosure door cannot be opened while switch is ON, and switch cannot be turned ON with door open; includes defeater screw for authorized inspection.",
-      "Severe-duty utilization categories: Certified for AC-23A (frequent motor load breaking) and DC-PV2 (frequent high-voltage DC solar string isolation under load).",
-      "High short-circuit withstand: Rated short-time withstand current (Icw) up to 25 kA / 1s with conditional short-circuit breaking capacity up to 50 kA with upstream fuse coordination.",
-      "Integrated early-break auxiliary contacts: Built-in 1NO+1NC auxiliary contacts signal remote control systems or trip upstream breakers prior to main power pole separation."
-    ],
-    specs: [
-      ["Standard Compliance", "IEC 60947-1, IEC 60947-3, IS/IEC 60947-3, CE / RoHS Certified"],
-      ["Rated Operational Voltage (Ue)", "Up to 1000 V AC (50/60 Hz) / Up to 1500 V DC"],
-      ["Rated Operational Current (Ie)", "32 A to 800 A (Standard Frame Sizes: 32A, 63A, 100A, 160A, 250A, 400A, 630A, 800A)"],
-      ["Utilization Categories", "AC-23A (Frequent Motor Load Switching) / DC-PV2 / DC-21B (Photovoltaic)"],
-      ["Short-Circuit Withstand (Icw)", "Up to 25 kA rms for 1 second / Conditional Peak up to 50 kA"],
-      ["Pole Configurations", "3-Pole, 4-Pole (AC) / 2-Pole, 4-Pole (DC Bi-directional)"],
-      ["Lockout / Tagout (LOTO)", "Padlockable Handle in OFF Position (Accommodates 3 Padlocks with 6-8mm Shanks)"],
-      ["Degree of Ingress Protection", "IP65 / IP66 (Waterproof & Dust-Tight Gasketed Seal)"],
-      ["Enclosure Material Options", "UV-Resistant Polycarbonate, 1.6 mm Powder-Coated CRCA Steel, or SS316 Stainless Steel"],
-      ["Mechanical Interlock Features", "Internal Door Defeater with Forced Disconnection Safety Mechanism"]
-    ],
-    applications: [
-      "Solar PV central and string inverter DC & AC isolation points",
-      "Industrial machinery and production conveyor localized safety lockout points",
-      "HVAC chillers, cooling towers, and rooftop fan motor disconnects",
-      "Hazardous industrial maintenance zones requiring strict OSHA LOTO compliance",
-      "Battery energy storage system (BESS) DC feeder isolation"
-    ]
-  },
-  {
-    path: "/products/dc-distribution-board/", title: "DC distribution board", shortTitle: "DC distribution board", family: "Distribution and protection", mark: "DC",
-    images: ["/IMG/DCDB_PANEL.jpg"],
-    summary: "High-capacity DC power collection switchboards with 1500 V DC MCCB protection, Type 1+2 surge suppression, and positive/negative polarity segregation for solar farms.",
-    overview: [
-      "Power Metal Works DC distribution boards (DCDB) provide centralized DC power consolidation, string isolation, and heavy-duty overcurrent protection between multiple string combiner boxes and central solar inverters or battery energy storage systems (BESS). Operating at voltages up to 1500 V DC with current capacities up to 1600 A, our DCDB assemblies house high-breaking-capacity DC Molded Case Circuit Breakers (MCCBs) or load-break switch disconnectors capable of extinguishing high-energy DC arcs.",
-      "Built in strict accordance with IEC 61439-1 & 2, IEC 60947-2 (Annex P for DC circuit breakers), IEC 61643-31, and MNRE technical guidelines, our DCDBs feature complete physical segregation between positive and negative poles to prevent phase-to-phase DC flashovers. Equipped with Type 1+2 DC surge protection devices (SPDs), tin-plated electrolytic copper busbars, and robust outdoor weatherproof canopy enclosures, Power Metal Works DCDB panels ensure maximum power collection efficiency, personnel safety, and long-term asset protection for large-scale renewable projects."
-    ],
-    features: [
-      "High-breaking-capacity 1500 V DC MCCBs: Equipped with certified DC circuit breakers featuring magnetic blowout coils and arc chutes to interrupt prospective DC short-circuits safely.",
-      "Polarity segregation & flashover prevention: Positive and negative busbars and terminations are segregated by continuous insulating barriers to prevent phase-to-phase DC flashovers.",
-      "Type 1+2 high-energy DC surge protection: Certified to IEC 61643-31, diverting lightning transients and high-voltage grid reflections away from sensitive inverter inputs.",
-      "Tin-plated electrolytic copper busbars: High-conductivity copper busbars with heat-shrinkable insulation sleeves engineered for low thermal rise and minimal electrical resistance.",
-      "Outdoor canopy weatherproof enclosure: Fabricated from 2.0 mm CRCA or stainless steel with sloped protective canopy, continuous polyurethane gaskets, and IP65 protection.",
-      "Telemetry and monitoring readiness: Provision for shunt current measurement and potential-free contacts for remote breaker trip status and SPD health alerting."
-    ],
-    specs: [
-      ["Standard Compliance", "IEC 61439-1 & 2, IEC 60947-2 (Annex P for DC Breakers), IEC 61643-31 (DC SPDs), MNRE Guidelines"],
-      ["Rated Operational Voltage (Ue)", "Up to 1500 V DC (1000 V DC configurations available)"],
-      ["Rated Current Capacity (In)", "100 A to 1600 A DC (Main Busbars)"],
-      ["Short-Circuit Breaking Capacity (Icu)", "25 kA to 50 kA DC at 1500 V DC"],
-      ["Incomer / Feeder Switchgear", "1500 V DC MCCBs / High-Capacity Switch Disconnectors with Arc Blowout Chutes"],
-      ["Surge Protective Device (SPD)", "Type 1+2 DC Surge Arrester (Imax 50 kA / Up < 4.5 kV, IEC 61643-31)"],
-      ["Busbar System", "Tin-Plated Electrolytic Grade Copper (E91E / 99.9% IACS), Heat-Shrink Insulated"],
-      ["Degree of Ingress Protection", "IP54 (Indoor Substation) / IP65 (Outdoor Canopy Enclosure)"],
-      ["Enclosure Material & Coating", "2.0 mm CRCA Sheet Steel, 7-Tank Pre-Treatment, UV-Resistant Powder Coating (RAL 7035)"],
-      ["Grounding Architecture", "Dual Earth Studs with Internal Copper Grounding Bus Linked to Plant Grid"]
-    ],
-    applications: [
-      "Utility-scale ground-mounted solar PV central inverter stations",
-      "Battery Energy Storage Systems (BESS) DC power collection and dispatch",
-      "Industrial DC microgrids and captive DC distribution networks",
-      "Electric vehicle (EV) megawatt charging substation DC busboards",
-      "Telecom central power plants and DC traction substation distribution"
-    ]
-  },
-  {
-    path: "/products/ac-distribution-board/", title: "AC distribution board", shortTitle: "AC distribution board", family: "Distribution and protection", mark: "AC",
-    images: ["/IMG/ACC_PANEL.png"],
-    summary: "Multi-inverter AC power collection switchboards with MCCB/ACB protection, Class 0.2S revenue metering, and surge suppression for 415 V, 690 V, and 800 V solar substations.",
-    overview: [
-      "Power Metal Works AC distribution boards (ACDB) consolidate three-phase low-voltage alternating current output feeds from multiple string solar inverters or decentralized generation units, routing bulk power safely to step-up transformer yards or internal load centres. Engineered in accordance with IEC 61439-1 & 2 standards for voltages up to 1000 V AC and currents up to 2500 A, our ACDB panels incorporate high-breaking-capacity MCCBs or ACBs with microprocessor trip units for overcurrent, short-circuit, and anti-islanding protection.",
-      "Designed to support modern high-efficiency 800 V AC utility string inverter architectures as well as standard 415 V and 690 V commercial installations, each panel features Class 0.2S / 0.5S digital energy metering for DISCOM audit compliance, Type 2 surge protective devices, and insulated electrolytic copper busbars. Power Metal Works ACDB panels guarantee optimal power dispatch, low transmission losses, and robust operational reliability in outdoor and substation environments."
-    ],
-    features: [
-      "Multi-inverter input consolidation: Groups decentralized string inverter AC outputs (415V, 690V, or 800V AC) into a coordinated transformer evacuation feed.",
-      "800 V AC rated switchgear capability: Engineered for modern utility string inverters operating at 800 V AC, reducing cable sizes and transmission losses.",
-      "Class 0.2S / 0.5S digital energy metering: Multi-function energy meters monitor kWh yield, active/reactive power, harmonics (THD), and provide RS485 Modbus telemetry for utility audits.",
-      "Anti-islanding trip coordination: Incomer and feeder breakers equipped with shunt trips and under-voltage releases interfacing with grid protection relays.",
-      "Type 2 AC surge protection: Certified to IEC 61643-11 with high-discharge MOVs, thermal disconnectors, and remote health signaling.",
-      "Weatherproof outdoor canopy construction: Built with 2.0 mm CRCA steel, sun canopy, lift-off hinges, and IP65 polyurethane continuous foam gaskets for outdoor yard mounting."
-    ],
-    specs: [
-      ["Standard Compliance", "IEC 61439-1/2, IS/IEC 60947-2, IEC 61643-11 (AC SPDs), IS 8623"],
-      ["Rated Operational Voltage (Ue)", "415 V / 690 V / 800 V AC · 3-Phase · 50/60 Hz (Rated Insulation Ui 1000 V AC)"],
-      ["Rated Current Capacity (In)", "100 A to 2500 A (Main Horizontal Busbars)"],
-      ["Short-Circuit Withstand (Icw)", "Up to 50 kA rms for 1 second / 105 kA Peak"],
-      ["Incomer & Outgoing Switchgear", "Microprocessor MCCBs or Air Circuit Breakers (ACB) with Shunt Trip & Auxiliary Contacts"],
-      ["Surge Protection (SPD)", "Type 2 AC Surge Protective Device · In 20 kA / Imax 40 kA per Phase (IEC 61643-11)"],
-      ["Energy & Power Quality Metering", "Class 0.2S / Class 0.5S Multifunction Meter with RS485 Modbus RTU"],
-      ["Degree of Ingress Protection", "IP54 (Indoor Inverter Room) / IP65 Weatherproof (Outdoor Transformer Yard)"],
-      ["Busbar System", "Electrolytic Grade Copper (99.9% IACS), Color-Coded Heat-Shrink Sleeved, Phase Isolated"],
-      ["Enclosure Construction", "2.0 mm CRCA Steel with 7-Tank Pre-Treatment & Powder Coating (RAL 7035 / RAL 7032)"]
-    ],
-    applications: [
-      "Commercial and industrial (C&I) rooftop solar multi-inverter installations",
-      "Utility-scale solar farms utilizing decentralized 800V AC string inverters",
-      "Solar power evacuation balance-of-plant (BOP) transformer yards",
-      "Captive cogeneration and diesel-solar hybrid distribution switchboards",
-      "Institutional and infrastructure low-voltage AC collection grids"
+      "Utility-scale 800 V AC string-inverter and 1500 V DC solar photovoltaic stations",
+      "Commercial and industrial (C&I) rooftop solar ACDB + DCDB collection blocks",
+      "Battery Energy Storage Systems (BESS) & hybrid microgrid power distribution",
+      "EV megawatt charging hubs and captive solar-diesel industrial substations",
+      "Balance-of-plant outdoor transformer yard AC & DC feeder protection"
     ]
   },
   {
@@ -366,8 +258,14 @@ const productData = [
     images: ["/IMG/LV_PANEL.png"],
     summary: "Custom-engineered switchgear assemblies unifying PCC, MCC, and APFC sections up to 6300 A with full IEC 61439 design verification per project single-line diagrams.",
     overview: [
-      "Power Metal Works low-voltage (LV) power panels and switchgear assemblies represent fully custom-engineered power distribution solutions built to project-specific single-line diagrams (SLD). Unifying main power control (PCC), motor management (MCC), reactive power correction (APFC), and automated backup changeover (AMF) into integrated multi-cubicle switchboards, our LV panels serve as the primary electrical nerve centre for heavy industrial plants, utility substations, and infrastructure projects.",
-      "Manufactured and design-verified in strict compliance with IEC 61439-1 & 2 and IS 8623 standards, each assembly undergoes extensive routine and type verification tests—including temperature rise limits (Clause 10.10), dielectric withstand (Clause 10.9), and short-circuit withstand (Clause 10.11) up to 65 kA / 1s. Featuring Form 3b and Form 4b internal compartmental separation and premium copper busbars, Power Metal Works LV panels deliver optimal efficiency, operational safety, and long-term serviceability."
+      "Power Metal Works Low-Voltage (LV) power switchboards are custom-built to your project single-line diagram (SLD) as a single integrated electrical lineup.",
+      "Assemblies unify incoming PCC protection, MCC starter modules, APFC capacitor stages, and AMF changeover sections into coordinated multi-cubicle panels."
+    ],
+    overviewPoints: [
+      "Full IEC 61439 verification: Covers temperature rise (Cl. 10.10), dielectric withstand (Cl. 10.9), and short-circuit tests (Cl. 10.11).",
+      "Up to 6300 A / 65 kA: Copper busbar systems braced for 143 kA peak dynamic fault forces across 415 V / 690 V AC.",
+      "Form 3b or Form 4b safety: Rigid grounded partitions separate busbars, functional cubicles, and termination bays.",
+      "SCADA & metering integration: Built-in multi-function meters, trip relays, and Modbus/Ethernet telemetry out of the box."
     ],
     features: [
       "Integrated multi-cubicle switchgear architecture: Combines PCC incomers, MCC motor feeders, APFC capacitor stages, and distribution circuits into a unified switchboard suite.",
@@ -378,7 +276,7 @@ const productData = [
       "Smart electrical telemetry & SCADA readiness: Integrated multi-function meters, energy loggers, and smart protection relays transmit complete power telemetry via Modbus/Ethernet."
     ],
     specs: [
-      ["Standard Compliance", "IEC 61439-1/2 (Design-Verified Assemblies), IS 8623-1, IEC TR 61641, CPRI / ERDA Tested"],
+      ["Standard Compliance", "IEC 61439-1/2 (Design-Verified Assemblies), IS 8623-1, IEC TR 61641, ERDA Tested"],
       ["Rated Operational Voltage (Ue)", "415 V / 690 V AC · 3-Phase · 4-Wire · 50/60 Hz"],
       ["Rated Insulation Voltage (Ui)", "1000 V AC / 8 kV Impulse Withstand (Uimp)"],
       ["Rated Current Capacity (In)", "100 A to 6300 A (Main Horizontal & Vertical Busbars)"],
@@ -402,8 +300,14 @@ const productData = [
     images: ["/IMG/PRODUCT_DISTRIBUTION_PANEL.jpg"],
     summary: "Multi-bay power distribution switchboards with a main Air Circuit Breaker incomer, partitioned cable alleys, and rotary-interlocked MCCB outgoing feeders.",
     overview: [
-      "Power Metal Works power distribution panels (PDB) distribute bulk low-voltage AC power from main switchrooms to process floor feeders, sub-distribution boards, and utility load zones across industrial facilities. Each multi-cubicle lineup integrates a heavy-duty Air Circuit Breaker or high-capacity incomer section feeding organized columns of Molded Case Circuit Breaker (MCCB) outgoings.",
-      "Engineered to IEC 61439-1 & 2 and IS 8623 standards, assemblies feature rotary padlockable operating handles, continuous grounded partitions separating vertical busbar risers and cable alleys, laminated phase identification labels, and front-accessible louver-ventilated wiring compartments."
+      "Power Metal Works Power Distribution Panels (PDB) route low-voltage AC power safely from main switchrooms to shop-floor sub-mains, production machinery, and utility feeders.",
+      "Each multi-bay lineup pairs a main Air Circuit Breaker or high-rating incomer with neat vertical banks of rotary-handle MCCB outgoing feeders."
+    ],
+    overviewPoints: [
+      "Door-interlocked rotary MCCBs: Prevent door opening when energized and accept maintenance padlocks in the OFF position.",
+      "Dedicated cable alleys: Partitioned wiring zones and bolted removable gland plates simplify heavy multi-core cable termination.",
+      "Clear feeder labeling: Engraved feeder tags, phase coding, and ventilated front wiring covers speed up inspection and audits.",
+      "IEC 61439 & IS 8623 compliant: Engineered for 250 A to 3200 A main buses with IP42 / IP54 7-tank powder-coated steel enclosures."
     ],
     features: [
       "Multi-bay modular feeder architecture: Combines main incoming ACB bay with high-density vertical columns of fixed and rotary-handle MCCB outgoing feeders.",
@@ -438,8 +342,14 @@ const productData = [
     images: ["/IMG/PRODUCT_MAIN_LT_OUTER.jpg", "/IMG/PRODUCT_MAIN_LT_INNER.jpg"],
     summary: "High-capacity Main Low-Tension (LT) Air Circuit Breaker switchboard lineups with multi-run R/Y/B busbar risers for transformer secondary distribution.",
     overview: [
-      "Power Metal Works Main LT panels are engineered as the primary transformer secondary receiving and bulk bus-distribution switchboards for manufacturing works, solar pooling substations, and commercial complexes. Housing front-accessible draw-out Air Circuit Breakers (ACBs) across dual-tier or multi-cubicle suites, our Main LT lineups manage incoming power, bus-section coupling, and high-current outgoing mains.",
-      "Inside every cubicle, multi-parallel electrolytic copper or aluminum R/Y/B busbar stacks rest on high-strength insulating cleats braced against dynamic fault forces. Continuous inter-cubicle busbar alleys, door-mounted microprocessor metering, and Form 4b internal segregation deliver dependable power continuity and safe isolated maintenance."
+      "Power Metal Works Main LT Panels act as primary transformer secondary receiving and bulk bus-distribution switchboards for plants, substations, and large campuses.",
+      "Dual-tier draw-out Air Circuit Breaker (ACB) bays manage high-current incomers, bus couplers, and critical plant feeder trunks cleanly up to 6300 A."
+    ],
+    overviewPoints: [
+      "Multi-parallel R/Y/B risers: Multiple bars per phase minimize skin-effect losses and keep continuous bus temperatures low.",
+      "65 kA dynamic fault bracing: FRP/SMC insulating cleats lock busbars tightly against severe short-circuit mechanical stresses.",
+      "Form 4b metallic compartmentalization: Physically separates ACB compartments, horizontal main bus trunks, and rear cable chambers.",
+      "Front-access serviceability: Bolted louvered covers and flush digital metering allow live thermography and routine torque checks."
     ],
     features: [
       "Dual-tier draw-out ACB switchboard bays: Integrates high-breaking-capacity 3P/4P ACBs with digital ammeters, indicator lamps, and door-mounted trip telemetry.",
@@ -474,8 +384,14 @@ const productData = [
     images: ["/IMG/PRODUCT_SOLAR_POWER_PANEL.jpg"],
     summary: "Heavy-duty 800 V AC / 3600 A to 4000 A Solar LT Power Panels with louvered canopy enclosures and segregated multi-bar risers for utility solar evacuation.",
     overview: [
-      "Power Metal Works Solar Power Panels are high-current AC pooling and evacuation switchboards engineered specifically for multi-megawatt 800 V AC and 415 V AC solar PV power plants. Designed to consolidate string inverter outputs cleanly before step-up inverter duty transformers, the multi-cubicle design handles up to 3600 A–4000 A continuous current with generous internal clearances and thermal management.",
-      "Validated against IEC 61439-1 & 2 temperature-rise and short-circuit withstand procedures at ERDA Vadodara up to 3600 A / 800 V AC, the enclosure combines weatherproof rain canopies, filtered intake/exhaust louvers, compartmentalized MCCB/ACB feeders, and rigid vertical multi-bar risers engineered for demanding outdoor substation duty."
+      "Power Metal Works Solar Power Panels consolidate high-capacity AC outputs from multiple utility solar string inverters before step-up inverter-duty transformers.",
+      "Validated up to 3600 A at 800 V AC per IEC 61439-1 & 2 at ERDA Vadodara, these multi-bay assemblies deliver dependable continuous power evacuation."
+    ],
+    overviewPoints: [
+      "ERDA type-tested base design: Verified for IEC 61439-1 & 2 temperature-rise (Cl. 10.10) and short-circuit limits (Cl. 10.11).",
+      "Weatherproof outdoor canopy: Sloped rain hoods, IP54/IP55 gasketing, and filtered intake/exhaust louvers protect against dust and heat.",
+      "Modular feeder & ACB layout: Combines 3600 A / 4000 A incomers with dedicated 250 A–630 A rotary MCCB inverter feeders.",
+      "Segregated multi-bar busbars: Heavy horizontal and vertical risers accept cable entry or external flange-coupled bus ducts."
     ],
     features: [
       "ERDA-verified 800 V AC high-current architecture: Built around IEC 61439-1/2 temperature-rise (Cl. 10.10) and short-circuit (Cl. 10.11) test designs up to 3600 A–4000 A.",
@@ -510,8 +426,14 @@ const productData = [
     images: ["/IMG/PRODUCT_APFC_THYRISTOR_OUTER.jpg", "/IMG/PRODUCT_APFC_THYRISTOR_INNER.jpg"],
     summary: "Real-Time Power Factor Correction (RTPFC) switchboards using solid-state zero-cross Thyristor Switching Modules (TSM) for transient-free dynamic reactive compensation.",
     overview: [
-      "Power Metal Works Thyristor-Based APFC Panels (Real-Time Power Factor Correction / RTPFC) replace mechanical electromechanical contactors with solid-state Thyristor Switching Modules (TSM) to switch capacitor banks dynamically within 20 milliseconds at voltage zero-crossing. This eliminates switching inrush currents, prevents contact arcing, and keeps power factor tightly regulated near unity even on rapidly cycling industrial machinery.",
-      "Inside the twin-door steel enclosure, a vertical color-coded R/Y/B busbar chamber powered through a padlockable rotary incomer feeds individual MCF-protected TSM thyristor heatsink racks cleanly arranged beside top exhaust cooling, front true-RMS metering, a microprocessor APFC controller, and per-step status indication."
+      "Power Metal Works Thyristor-Based APFC Panels (RTPFC) replace slower mechanical contactors with solid-state Thyristor Switching Modules (TSM) for rapid power factor correction.",
+      "By switching capacitor steps cleanly at voltage zero-crossing within 20 milliseconds, RTPFC panels eliminate inrush current spikes and stabilize rapidly fluctuating loads."
+    ],
+    overviewPoints: [
+      "Transient-free < 20 ms switching: Zero-cross triggering avoids contactor arcing, voltage dips, and capacitor cell fatigue.",
+      "Dedicated vertical R/Y/B bus bay: Padlockable rotary isolator feeds heat-shrink sleeved vertical risers and MCB branch circuits cleanly.",
+      "Finned TSM thermal cooling: Extruded aluminum heatsink modules paired with top louvered forced exhaust maintain cool operation.",
+      "Front metering & APFC control: Door-mounted digital true-RMS metering, phase lamps, and microprocessor step indicators."
     ],
     features: [
       "Sub-cycle zero-cross thyristor switching: Solid-state TSM modules switch capacitor steps in < 20 ms at zero voltage difference, eliminating switching transients and inrush spikes.",
@@ -539,6 +461,48 @@ const productData = [
       "Wind/solar hybrid microgrids and facilities sensitive to voltage flicker",
       "Data centres, medical imaging suites, and CNC shops needing transient-free PF correction",
       "High-duty-cycle steel rolling mills, elevators, and batch compressor plants"
+    ]
+  },
+  {
+    path: "/products/bus-duct/", title: "Bus duct", shortTitle: "Bus duct", family: "Low-voltage power", mark: "BD",
+    images: ["/IMG/PRODUCT_BUS_DUCT_INSTALL.jpg", "/IMG/PRODUCT_BUS_DUCT_MODULAR.jpg"],
+    summary: "Metal-enclosed air-insulated busbar trunking systems interconnecting distribution transformers, DG sets, and LT switchboards with flexible expansion links.",
+    overview: [
+      "Power Metal Works Bus Duct (busbar trunking) systems carry high-amperage low-voltage power from distribution transformers or DG sets directly into PCC and Main LT switchboards.",
+      "Built to IEC 61439-1 & 6 and IS 8623-2 up to 6300 A, metal-enclosed bus ducts replace congested multi-run trench cabling with compact modular overhead trunking."
+    ],
+    overviewPoints: [
+      "High-ampacity multi-run bars: Electrolytic copper or EC aluminum conductors color-coded in R / Y / B / Black flame-retardant sleeves.",
+      "Flexible expansion joints: Braided copper links absorb transformer thermal expansion and mechanical vibration at terminals.",
+      "Modular site-ready geometry: Prefabricated straight spans, L-bends, Z-offsets, and wall flange collars speed up site erection.",
+      "Indoor & outdoor protection: IP54/IP55/IP65 gasketed enclosures with SMC/DMC 65 kA fault supports and breather seals."
+    ],
+    features: [
+      "High-ampacity multi-run conductors: Engineered from 800 A to 6300 A using tin/silver-plated electrolytic copper or EC-grade aluminum busbars with generous air clearances.",
+      "Custom modular route geometry: Factory-fabricated straight trunking lengths, vertical/horizontal L-bends, offsets, and wall-flange adapters bolted for rapid site erection.",
+      "Flexible transformer terminal joints: Laminated/braided flexible copper expansion links prevent mechanical vibration stress on transformer bushings and ACB incoming stubs.",
+      "High dynamic fault bracing: SMC / DMC epoxy composite supports hold prospective short-circuit forces up to 65 kA / 1s (143 kA peak) without busbar deflection.",
+      "Weatherproof IP55 / IP65 outdoor option: Sloped rain canopies, continuous vulcanized gaskets, inspection covers, drain plugs, and thermostatic anti-condensation heaters.",
+      "Phase & joint accessibility: Color-coded flame-retardant sleeving (R/Y/B/Black) with bolted inspection covers for periodic torque verification and thermography."
+    ],
+    specs: [
+      ["Standard Compliance", "IEC 61439-1 & 6 (Busbar Trunking Systems), IS 8623-2, IP54 / IP55 / IP65"],
+      ["Rated Operational Voltage (Ue)", "415 V / 690 V / 800 V AC · 3-Phase · 4-Wire (50/60 Hz)"],
+      ["Rated Current Capacity (In)", "800 A to 6300 A Continuous Trunking Rating (EC Aluminum / E91E Copper)"],
+      ["Short-Circuit Withstand (Icw)", "Up to 65 kA rms for 1 second / 143 kA Peak (DMC/SMC Braced Supports)"],
+      ["Conductor Configuration", "3-Phase + 100% / 50% Neutral + External / Integral Earth Busbar"],
+      ["Busbar Insulation & Marking", "Heat-Shrink Flame-Retardant Sleeves (R / Y / B / Black) with Epoxy Supports"],
+      ["Enclosure Construction", "2.0 mm / 2.5 mm CRCA Steel, GI, or Non-Magnetic Aluminum (RAL 7035)"],
+      ["Degree of Ingress Protection", "IP54 Indoor / IP55 & IP65 Outdoor Weathertight with Gasketed Flanges"],
+      ["Transformer & Panel Interface", "Flexible Braided Copper Expansion Links, Wall Collars & Breathers"],
+      ["Modular Route Geometries", "Straight Feeders, Horizontal/Vertical L-Bends, Z-Offsets & Phase Transposition Boxes"]
+    ],
+    applications: [
+      "Distribution transformer secondary LV bushing to Main PCC switchboard interconnections",
+      "DG set synchronized canopy outlets routed to indoor AMF / synchronizing switchboards",
+      "Solar central/string inverter substation LV trunking to step-up transformer yards",
+      "Industrial plant high-amperage bus-risers and inter-building substation links",
+      "Data centres, commercial towers, and metro infrastructure high-capacity LT feeders"
     ]
   }
 ];
@@ -726,8 +690,17 @@ const aliases = new Map([
   ["/low-voltage-panel", "/products/low-voltage-panel/"],
   ["/low-voltage-panel/", "/products/low-voltage-panel/"],
   ["/products/motor-control-centre/", "/products/mcc-panels-manufacturer/"],
-  ["/products/string-combiner-box", "/products/string-combiner-box/"],
-  ["/products/string-monitoring-box/", "/products/string-monitoring-box-manufacturer-in-india/"]
+  ["/products/string-combiner-box", "/products/"],
+  ["/products/string-combiner-box/", "/products/"],
+  ["/products/string-monitoring-box/", "/products/"],
+  ["/products/string-monitoring-box-manufacturer-in-india", "/products/"],
+  ["/products/string-monitoring-box-manufacturer-in-india/", "/products/"],
+  ["/products/disconnect-box", "/products/"],
+  ["/products/disconnect-box/", "/products/"],
+  ["/products/dc-distribution-board", "/products/distribution-box/"],
+  ["/products/dc-distribution-board/", "/products/distribution-box/"],
+  ["/products/ac-distribution-board", "/products/distribution-box/"],
+  ["/products/ac-distribution-board/", "/products/distribution-box/"]
 ]);
 
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
@@ -766,7 +739,7 @@ function header(activePath) {
     const isCurrent = activePath === href || (activePath.startsWith("/products/") && href === "/products/") || (activePath.startsWith("/electrical-panel/") && href === "/electrical-panels-blog/");
     return "<a href=\"" + href + "\"" + (isCurrent ? " aria-current=\"page\"" : "") + ">" + label + "</a>";
   }).join("");
-  return "<a class=\"skip-link\" href=\"#main\">Skip to main content</a><div class=\"site-shell\"><div class=\"utility-bar\"><div class=\"container utility-inner\"><span class=\"utility-branding\"><span class=\"status-beacon\" aria-hidden=\"true\"><i class=\"beacon-core\"></i></span><span class=\"utility-pride-badge\">INDUSTRIAL SYSTEMS</span><strong>Power Metal Works</strong><span class=\"utility-separator\">/</span><span>IS / IEC 61439 · CPRI &amp; ERDA Tested</span></span><a class=\"utility-workspace-link\" href=\"/workspace/\">Warehouse demo</a></div></div><header class=\"site-header\"><div class=\"container header-inner\"><a class=\"wordmark\" href=\"/\" aria-label=\"Power Metal Works home\"><img class=\"brand-logo\" src=\"/IMG/LOGO.png\" alt=\"Power Metal Works Logo\" width=\"38\" height=\"38\" /><span class=\"brand-name\">Power Metal Works<span class=\"wordmark-dot\">.</span></span></a><button class=\"menu-toggle\" type=\"button\" aria-label=\"Open navigation\" aria-expanded=\"false\" aria-controls=\"site-nav\"><span class=\"menu-bar\"></span><span class=\"menu-bar\"></span></button><nav class=\"site-nav\" id=\"site-nav\" aria-label=\"Main navigation\">" + links + "</nav></div></header>";
+  return "<a class=\"skip-link\" href=\"#main\">Skip to main content</a><div class=\"site-shell\"><div class=\"utility-bar\"><div class=\"container utility-inner\"><span class=\"utility-branding\"><span class=\"status-beacon\" aria-hidden=\"true\"><i class=\"beacon-core\"></i></span><span class=\"utility-pride-badge\">INDUSTRIAL SYSTEMS</span><strong>Power Metal Works</strong><span class=\"utility-separator\">/</span><span>IS / IEC 61439 · ERDA Tested</span></span><a class=\"utility-workspace-link\" href=\"/workspace/\">Warehouse demo</a></div></div><header class=\"site-header\"><div class=\"container header-inner\"><a class=\"wordmark\" href=\"/\" aria-label=\"Power Metal Works home\"><img class=\"brand-logo\" src=\"/IMG/LOGO.png\" alt=\"Power Metal Works Logo\" width=\"38\" height=\"38\" /><span class=\"brand-name\">Power Metal Works<span class=\"wordmark-dot\">.</span></span></a><button class=\"menu-toggle\" type=\"button\" aria-label=\"Open navigation\" aria-expanded=\"false\" aria-controls=\"site-nav\"><span class=\"menu-bar\"></span><span class=\"menu-bar\"></span></button><nav class=\"site-nav\" id=\"site-nav\" aria-label=\"Main navigation\">" + links + "</nav></div></header>";
 }
 
 function footer() {
@@ -780,15 +753,12 @@ const productImageMap = {
   MCC: ["/IMG/MCC-Panel.png"],
   PCC: ["/IMG/PCC_PANEL.jpeg"],
   VFD: ["/IMG/PRODUCT_VFD_OUTER.jpg", "/IMG/PRODUCT_VFD_DISPLAY_WINDOW.jpg", "/IMG/PRODUCT_VFD_INNER_DRIVES.jpg", "/IMG/VFD_panel.jpg"],
-  AC: ["/IMG/ACC_PANEL.png"],
-  SCB: ["/IMG/SCB_PANEL.jpg"],
-  SMB: ["/IMG/SMB_PANEL.jpg"],
-  ISO: ["/IMG/DISCONNECT_BOX.jpg"],
-  DC: ["/IMG/DCDB_PANEL.jpg"],
+  "AC+DC": ["/IMG/ACC_PANEL.png", "/IMG/DCDB_PANEL.jpg"],
   PDB: ["/IMG/PRODUCT_DISTRIBUTION_PANEL.jpg"],
   MLT: ["/IMG/PRODUCT_MAIN_LT_OUTER.jpg", "/IMG/PRODUCT_MAIN_LT_INNER.jpg"],
   SPP: ["/IMG/PRODUCT_SOLAR_POWER_PANEL.jpg"],
-  RTPFC: ["/IMG/PRODUCT_APFC_THYRISTOR_OUTER.jpg", "/IMG/PRODUCT_APFC_THYRISTOR_INNER.jpg"]
+  RTPFC: ["/IMG/PRODUCT_APFC_THYRISTOR_OUTER.jpg", "/IMG/PRODUCT_APFC_THYRISTOR_INNER.jpg"],
+  BD: ["/IMG/PRODUCT_BUS_DUCT_INSTALL.jpg", "/IMG/PRODUCT_BUS_DUCT_MODULAR.jpg"]
 };
 
 function cardLink(path, title, description, eyebrow, mark, specs = [], images = []) {
@@ -989,8 +959,8 @@ function renderCertificatesSection(options = {}) {
 }
 
 function renderHome() {
-  const featureProducts = [productData[10], productData[0], productData[1], productData[2], productData[3], productData[4]];
-  return "<main id=\"main\"><section class=\"home-hero\"><div class=\"container hero-grid\"><div class=\"hero-copy\"><h1>Low-voltage switchgear and power control panels.</h1><p class=\"hero-lead\">Type-tested low-voltage switchgear, solar balance-of-plant distribution, and motor control centres engineered for EPC contractors, solar developers, and industrial utilities.</p><div class=\"hero-actions\"><a class=\"button button-accent\" href=\"/products/\">Explore solutions</a><a class=\"button button-outline\" href=\"/about-vanguard-power-systems/\">About Power Metal Works</a></div><p class=\"hero-location\"><span class=\"location-line\"></span>ISO 9001:2015 (Cert No. 26MEQY80) · IEC 61439-1 &amp; 2</p></div><div class=\"hero-art\"><figure class=\"hero-hardware-frame\"><div class=\"hero-hardware-media\"><img src=\"/IMG/PCC_PANEL.jpeg\" alt=\"Power Control Centre multi-compartment low-voltage switchgear assembly\" width=\"640\" height=\"440\" /></div><figcaption class=\"hero-hardware-caption\"><div><strong>6300 A Power Control Centre &amp; LT Switchgear</strong><span>ERDA 3600 A / 800 V Temperature-Rise Verified · Form 4B</span></div><a href=\"/products/power-control-centre/\">Specifications</a></figcaption></figure></div></div><div class=\"container hero-bottom\"><span>LOW VOLTAGE (LT)</span><span>SOLAR BALANCE-OF-PLANT</span><span>DISTRIBUTION AND PROTECTION</span><span>SPEC: IEC 61439</span><span class=\"hero-bottom-note\">Industrial Systems Division · Switchgear Engineering &amp; Works</span></div></section><section class=\"intro-band\"><div class=\"container intro-band-grid intro-with-sld\"><div class=\"intro-copy-col\"><h2>Custom switchgear built to project single-line diagrams.</h2><p>Power Metal Works designs and manufactures electrical power distribution systems and control panels for industrial, commercial, infrastructure, and renewable energy projects.</p><p class=\"intro-secondary\">Every assembly is engineered around approved load schedules, prospective fault levels (up to 65 kA), and compartmentalized Form 3B or Form 4B maintenance clearance.</p><a class=\"text-link\" href=\"/about-vanguard-power-systems/\">About Power Metal Works</a></div><div class=\"intro-sld-col\"><div class=\"sld-console\" role=\"region\" aria-label=\"Power Metal Works 415V LT Switchgear Single-Line Diagram Simulator\"><div class=\"sld-header\"><div class=\"sld-header-brand\"><span class=\"sld-brand-tag\">Single-Line Architecture</span><span class=\"sld-title\">415 V LT SWITCHGEAR REFERENCE</span></div><div class=\"sld-status-pill\"><span class=\"status-beacon\" aria-hidden=\"true\"><i class=\"beacon-core\"></i></span><span class=\"sld-status-text\">SYSTEM NORMAL · 50.0 Hz</span></div></div><div class=\"sld-kpi-row\"><div class=\"sld-kpi-item\"><span class=\"kpi-label\">LINE VOLTAGE</span><div class=\"kpi-value-wrap\"><span class=\"kpi-val\" id=\"sld-volts\">415.2</span><span class=\"kpi-unit\">VAC</span></div></div><div class=\"sld-kpi-item\"><span class=\"kpi-label\">GRID FREQ</span><div class=\"kpi-value-wrap\"><span class=\"kpi-val\" id=\"sld-freq\">50.00</span><span class=\"kpi-unit\">Hz</span></div></div><div class=\"sld-kpi-item\"><span class=\"kpi-label\">ACTIVE LOAD</span><div class=\"kpi-value-wrap\"><span class=\"kpi-val\" id=\"sld-load\">1,840</span><span class=\"kpi-unit\">kVA</span></div></div><div class=\"sld-kpi-item\"><span class=\"kpi-label\">POWER FACTOR</span><div class=\"kpi-value-wrap\"><span class=\"kpi-val\" id=\"sld-pf\">0.99</span><span class=\"kpi-unit\">LAG</span></div></div></div><div class=\"sld-schematic-wrap\"><svg class=\"sld-svg\" viewBox=\"0 0 440 160\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"rgba(0, 210, 190, 0.08)\" stroke-width=\"1\" stroke-dasharray=\"3 3\"><line x1=\"10\" y1=\"42\" x2=\"430\" y2=\"42\" /><line x1=\"10\" y1=\"88\" x2=\"430\" y2=\"88\" /><line x1=\"10\" y1=\"134\" x2=\"430\" y2=\"134\" /><line x1=\"110\" y1=\"10\" x2=\"110\" y2=\"150\" /><line x1=\"220\" y1=\"10\" x2=\"220\" y2=\"150\" /><line x1=\"330\" y1=\"10\" x2=\"330\" y2=\"150\" /></g><path d=\"M 55 12 L 55 48 L 105 48\" stroke=\"#00d2be\" stroke-width=\"2\" /><rect x=\"28\" y=\"16\" width=\"54\" height=\"26\" rx=\"3\" fill=\"#071518\" stroke=\"#00d2be\" stroke-width=\"1.5\" /><text x=\"55\" y=\"27\" fill=\"#8faea0\" font-family=\"monospace\" font-size=\"7\" font-weight=\"bold\" text-anchor=\"middle\">INCOMER</text><text x=\"55\" y=\"37\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"8\" font-weight=\"bold\" text-anchor=\"middle\" id=\"svg-acb-text\">3200A ACB</text><line x1=\"105\" y1=\"44\" x2=\"425\" y2=\"44\" stroke=\"#ef4444\" stroke-width=\"2\" /><line x1=\"105\" y1=\"44\" x2=\"425\" y2=\"44\" stroke=\"#ffffff\" stroke-width=\"1.2\" stroke-dasharray=\"10 30\" class=\"busbar-vector-pulse pulse-r\" /><line x1=\"105\" y1=\"50\" x2=\"425\" y2=\"50\" stroke=\"#f59e0b\" stroke-width=\"2\" /><line x1=\"105\" y1=\"50\" x2=\"425\" y2=\"50\" stroke=\"#ffffff\" stroke-width=\"1.2\" stroke-dasharray=\"10 30\" class=\"busbar-vector-pulse pulse-y\" /><line x1=\"105\" y1=\"56\" x2=\"425\" y2=\"56\" stroke=\"#38bdf8\" stroke-width=\"2\" /><line x1=\"105\" y1=\"56\" x2=\"425\" y2=\"56\" stroke=\"#ffffff\" stroke-width=\"1.2\" stroke-dasharray=\"10 30\" class=\"busbar-vector-pulse pulse-b\" /><text x=\"430\" y=\"47\" fill=\"#ef4444\" font-family=\"monospace\" font-size=\"7\" font-weight=\"bold\">R</text><text x=\"430\" y=\"53\" fill=\"#f59e0b\" font-family=\"monospace\" font-size=\"7\" font-weight=\"bold\">Y</text><text x=\"430\" y=\"59\" fill=\"#38bdf8\" font-family=\"monospace\" font-size=\"7\" font-weight=\"bold\">B</text><path d=\"M 155 56 L 155 90\" stroke=\"#f59e0b\" stroke-width=\"1.6\" /><circle cx=\"155\" cy=\"56\" r=\"2.5\" fill=\"#f59e0b\" /><rect x=\"130\" y=\"90\" width=\"50\" height=\"42\" rx=\"3\" fill=\"#071518\" stroke=\"#e07a1e\" stroke-width=\"1\" /><text x=\"155\" y=\"102\" fill=\"#f7a84e\" font-family=\"monospace\" font-size=\"6.5\" font-weight=\"bold\" text-anchor=\"middle\">SOLAR BoP</text><text x=\"155\" y=\"115\" fill=\"#faf8f4\" font-family=\"monospace\" font-size=\"8.5\" font-weight=\"bold\" text-anchor=\"middle\">800 kW</text><text x=\"155\" y=\"126\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"6.5\" text-anchor=\"middle\">● SYNC ON</text><path d=\"M 235 56 L 235 90\" stroke=\"#00d2be\" stroke-width=\"1.6\" /><circle cx=\"235\" cy=\"56\" r=\"2.5\" fill=\"#00d2be\" /><rect x=\"210\" y=\"90\" width=\"50\" height=\"42\" rx=\"3\" fill=\"#071518\" stroke=\"#00d2be\" stroke-width=\"1\" /><text x=\"235\" y=\"102\" fill=\"#64f4cf\" font-family=\"monospace\" font-size=\"6.5\" font-weight=\"bold\" text-anchor=\"middle\">MCC FEEDER</text><text x=\"235\" y=\"115\" fill=\"#faf8f4\" font-family=\"monospace\" font-size=\"8.5\" font-weight=\"bold\" text-anchor=\"middle\">630 kW</text><text x=\"235\" y=\"126\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"6.5\" text-anchor=\"middle\">● 1280A LOAD</text><path d=\"M 315 56 L 315 90\" stroke=\"#b46a36\" stroke-width=\"1.6\" /><circle cx=\"315\" cy=\"56\" r=\"2.5\" fill=\"#b46a36\" /><rect x=\"290\" y=\"90\" width=\"50\" height=\"42\" rx=\"3\" fill=\"#071518\" stroke=\"#b46a36\" stroke-width=\"1\" /><text x=\"315\" y=\"102\" fill=\"#f7a84e\" font-family=\"monospace\" font-size=\"6.5\" font-weight=\"bold\" text-anchor=\"middle\">APFC BANK</text><text x=\"315\" y=\"115\" fill=\"#faf8f4\" font-family=\"monospace\" font-size=\"8.5\" font-weight=\"bold\" text-anchor=\"middle\">400 kVAr</text><text x=\"315\" y=\"126\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"6.5\" text-anchor=\"middle\">● PF 0.99</text><path d=\"M 390 56 L 390 90\" stroke=\"#38bdf8\" stroke-width=\"1.6\" /><circle cx=\"390\" cy=\"56\" r=\"2.5\" fill=\"#38bdf8\" /><rect x=\"365\" y=\"90\" width=\"50\" height=\"42\" rx=\"3\" fill=\"#071518\" stroke=\"#38bdf8\" stroke-width=\"1\" /><text x=\"390\" y=\"102\" fill=\"#93c5fd\" font-family=\"monospace\" font-size=\"6.5\" font-weight=\"bold\" text-anchor=\"middle\">PCC FEEDER</text><text x=\"390\" y=\"115\" fill=\"#faf8f4\" font-family=\"monospace\" font-size=\"8.5\" font-weight=\"bold\" text-anchor=\"middle\">1600 A</text><text x=\"390\" y=\"126\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"6.5\" text-anchor=\"middle\">● BALANCED</text></svg></div><div class=\"sld-telemetry-strip\"><div class=\"sld-scope-box\"><div class=\"sld-scope-head\"><span>50Hz 3-PHASE WAVEFORM</span><span class=\"sld-thd\">THD &lt; 1.8%</span></div><svg class=\"sld-waveform-svg\" viewBox=\"0 0 180 24\" preserveAspectRatio=\"none\"><path class=\"wave-r\" d=\"M0 12 Q22.5 1 45 12 T90 12 T135 12 T180 12\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"1.5\" /><path class=\"wave-y\" d=\"M0 12 Q22.5 23 45 12 T90 12 T135 12 T180 12\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"1.5\" /><path class=\"wave-b\" d=\"M0 12 Q22.5 7 45 12 T90 12 T135 12 T180 12\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"1.5\" /></svg></div><div class=\"sld-phase-volts\"><div class=\"phase-pill phase-r\"><span>R-N</span><strong id=\"volts-r\">240.2 V</strong></div><div class=\"phase-pill phase-y\"><span>Y-N</span><strong id=\"volts-y\">239.8 V</strong></div><div class=\"phase-pill phase-b\"><span>B-N</span><strong id=\"volts-b\">240.5 V</strong></div></div></div><div class=\"sld-footer\"><div class=\"sld-cert-tags\"><span>CPRI TESTED · 50 kA / 1s</span><span>IEC 61439-1/2</span><span>FORM 4B</span></div><button class=\"sld-breaker-btn is-energized\" type=\"button\" aria-pressed=\"true\" aria-label=\"Toggle Main Incomer ACB Breaker\"><span class=\"breaker-dot\"></span><span class=\"breaker-label\">INCOMER ACB: CLOSED</span></button></div></div><div class=\"sld-facility-pill\" aria-hidden=\"true\"><span class=\"pill-dot\"></span><span class=\"pill-text\"><strong>IEC 61439-1 &amp; 2</strong> · 415 V 3-Phase Distribution Architecture · CPRI &amp; ERDA Tested</span></div></div></div></section><section class=\"facts-band\"><div class=\"container facts-grid\"><div class=\"fact-card\"><strong>Integrated</strong><span>fabrication, busbar<br>and assembly works</span><small class=\"fact-tag\">FACILITY</small></div><div class=\"fact-card\"><strong>CPRI and ERDA</strong><span>type-tested<br>assemblies</span><small class=\"fact-tag\">TESTED</small></div><div class=\"fact-card\"><strong>Form 4B</strong><span>segregation<br>compliance</span><small class=\"fact-tag\">SAFETY</small></div><div class=\"fact-card\"><strong>In-house</strong><span>design, engineering<br>and busbar fabrication</span><small class=\"fact-tag\">ENGINEERING</small></div><div class=\"facts-summary\"><p>Published company facts<br><small>from Power Metal Works public materials</small></p></div></div></section>"
+  const featureProducts = [productByPath.get("/products/low-voltage-panel/"), productData[0], productData[1], productData[2], productData[3], productData[4]].filter(Boolean);
+  return "<main id=\"main\"><section class=\"home-hero\"><div class=\"container hero-grid\"><div class=\"hero-copy\"><h1>Low-voltage switchgear and power control panels.</h1><p class=\"hero-lead\">Type-tested low-voltage switchgear, solar balance-of-plant distribution, and motor control centres engineered for EPC contractors, solar developers, and industrial utilities.</p><div class=\"hero-actions\"><a class=\"button button-accent\" href=\"/products/\">Explore solutions</a><a class=\"button button-outline\" href=\"/about-vanguard-power-systems/\">About Power Metal Works</a></div><p class=\"hero-location\"><span class=\"location-line\"></span>ISO 9001:2015 (Cert No. 26MEQY80) · IEC 61439-1 &amp; 2</p></div><div class=\"hero-art\"><figure class=\"hero-hardware-frame\"><div class=\"hero-hardware-media\"><img src=\"/IMG/PCC_PANEL.jpeg\" alt=\"Power Control Centre multi-compartment low-voltage switchgear assembly\" width=\"640\" height=\"440\" /></div><figcaption class=\"hero-hardware-caption\"><div><strong>6300 A Power Control Centre &amp; LT Switchgear</strong><span>ERDA 3600 A / 800 V Temperature-Rise Verified · Form 4B</span></div><a href=\"/products/power-control-centre/\">Specifications</a></figcaption></figure></div></div><div class=\"container hero-bottom\"><span>LOW VOLTAGE (LT)</span><span>SOLAR BALANCE-OF-PLANT</span><span>DISTRIBUTION AND PROTECTION</span><span>SPEC: IEC 61439</span><span class=\"hero-bottom-note\">Industrial Systems Division · Switchgear Engineering &amp; Works</span></div></section><section class=\"intro-band\"><div class=\"container intro-band-grid intro-with-sld\"><div class=\"intro-copy-col\"><h2>Custom switchgear built to project single-line diagrams.</h2><p>Power Metal Works designs and manufactures electrical power distribution systems and control panels for industrial, commercial, infrastructure, and renewable energy projects.</p><p class=\"intro-secondary\">Every assembly is engineered around approved load schedules, prospective fault levels (up to 65 kA), and compartmentalized Form 3B or Form 4B maintenance clearance.</p><a class=\"text-link\" href=\"/about-vanguard-power-systems/\">About Power Metal Works</a></div><div class=\"intro-sld-col\"><div class=\"sld-console\" role=\"region\" aria-label=\"Power Metal Works 415V LT Switchgear Single-Line Diagram Simulator\"><div class=\"sld-header\"><div class=\"sld-header-brand\"><span class=\"sld-brand-tag\">Single-Line Architecture</span><span class=\"sld-title\">415 V LT SWITCHGEAR REFERENCE</span></div><div class=\"sld-status-pill\"><span class=\"status-beacon\" aria-hidden=\"true\"><i class=\"beacon-core\"></i></span><span class=\"sld-status-text\">SYSTEM NORMAL · 50.0 Hz</span></div></div><div class=\"sld-kpi-row\"><div class=\"sld-kpi-item\"><span class=\"kpi-label\">LINE VOLTAGE</span><div class=\"kpi-value-wrap\"><span class=\"kpi-val\" id=\"sld-volts\">415.2</span><span class=\"kpi-unit\">VAC</span></div></div><div class=\"sld-kpi-item\"><span class=\"kpi-label\">GRID FREQ</span><div class=\"kpi-value-wrap\"><span class=\"kpi-val\" id=\"sld-freq\">50.00</span><span class=\"kpi-unit\">Hz</span></div></div><div class=\"sld-kpi-item\"><span class=\"kpi-label\">ACTIVE LOAD</span><div class=\"kpi-value-wrap\"><span class=\"kpi-val\" id=\"sld-load\">1,840</span><span class=\"kpi-unit\">kVA</span></div></div><div class=\"sld-kpi-item\"><span class=\"kpi-label\">POWER FACTOR</span><div class=\"kpi-value-wrap\"><span class=\"kpi-val\" id=\"sld-pf\">0.99</span><span class=\"kpi-unit\">LAG</span></div></div></div><div class=\"sld-schematic-wrap\"><svg class=\"sld-svg\" viewBox=\"0 0 440 160\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"rgba(0, 210, 190, 0.08)\" stroke-width=\"1\" stroke-dasharray=\"3 3\"><line x1=\"10\" y1=\"42\" x2=\"430\" y2=\"42\" /><line x1=\"10\" y1=\"88\" x2=\"430\" y2=\"88\" /><line x1=\"10\" y1=\"134\" x2=\"430\" y2=\"134\" /><line x1=\"110\" y1=\"10\" x2=\"110\" y2=\"150\" /><line x1=\"220\" y1=\"10\" x2=\"220\" y2=\"150\" /><line x1=\"330\" y1=\"10\" x2=\"330\" y2=\"150\" /></g><path d=\"M 55 12 L 55 48 L 105 48\" stroke=\"#00d2be\" stroke-width=\"2\" /><rect x=\"28\" y=\"16\" width=\"54\" height=\"26\" rx=\"3\" fill=\"#071518\" stroke=\"#00d2be\" stroke-width=\"1.5\" /><text x=\"55\" y=\"27\" fill=\"#8faea0\" font-family=\"monospace\" font-size=\"7\" font-weight=\"bold\" text-anchor=\"middle\">INCOMER</text><text x=\"55\" y=\"37\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"8\" font-weight=\"bold\" text-anchor=\"middle\" id=\"svg-acb-text\">3200A ACB</text><line x1=\"105\" y1=\"44\" x2=\"425\" y2=\"44\" stroke=\"#ef4444\" stroke-width=\"2\" /><line x1=\"105\" y1=\"44\" x2=\"425\" y2=\"44\" stroke=\"#ffffff\" stroke-width=\"1.2\" stroke-dasharray=\"10 30\" class=\"busbar-vector-pulse pulse-r\" /><line x1=\"105\" y1=\"50\" x2=\"425\" y2=\"50\" stroke=\"#f59e0b\" stroke-width=\"2\" /><line x1=\"105\" y1=\"50\" x2=\"425\" y2=\"50\" stroke=\"#ffffff\" stroke-width=\"1.2\" stroke-dasharray=\"10 30\" class=\"busbar-vector-pulse pulse-y\" /><line x1=\"105\" y1=\"56\" x2=\"425\" y2=\"56\" stroke=\"#38bdf8\" stroke-width=\"2\" /><line x1=\"105\" y1=\"56\" x2=\"425\" y2=\"56\" stroke=\"#ffffff\" stroke-width=\"1.2\" stroke-dasharray=\"10 30\" class=\"busbar-vector-pulse pulse-b\" /><text x=\"430\" y=\"47\" fill=\"#ef4444\" font-family=\"monospace\" font-size=\"7\" font-weight=\"bold\">R</text><text x=\"430\" y=\"53\" fill=\"#f59e0b\" font-family=\"monospace\" font-size=\"7\" font-weight=\"bold\">Y</text><text x=\"430\" y=\"59\" fill=\"#38bdf8\" font-family=\"monospace\" font-size=\"7\" font-weight=\"bold\">B</text><path d=\"M 155 56 L 155 90\" stroke=\"#f59e0b\" stroke-width=\"1.6\" /><circle cx=\"155\" cy=\"56\" r=\"2.5\" fill=\"#f59e0b\" /><rect x=\"130\" y=\"90\" width=\"50\" height=\"42\" rx=\"3\" fill=\"#071518\" stroke=\"#e07a1e\" stroke-width=\"1\" /><text x=\"155\" y=\"102\" fill=\"#f7a84e\" font-family=\"monospace\" font-size=\"6.5\" font-weight=\"bold\" text-anchor=\"middle\">SOLAR BoP</text><text x=\"155\" y=\"115\" fill=\"#faf8f4\" font-family=\"monospace\" font-size=\"8.5\" font-weight=\"bold\" text-anchor=\"middle\">800 kW</text><text x=\"155\" y=\"126\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"6.5\" text-anchor=\"middle\">● SYNC ON</text><path d=\"M 235 56 L 235 90\" stroke=\"#00d2be\" stroke-width=\"1.6\" /><circle cx=\"235\" cy=\"56\" r=\"2.5\" fill=\"#00d2be\" /><rect x=\"210\" y=\"90\" width=\"50\" height=\"42\" rx=\"3\" fill=\"#071518\" stroke=\"#00d2be\" stroke-width=\"1\" /><text x=\"235\" y=\"102\" fill=\"#64f4cf\" font-family=\"monospace\" font-size=\"6.5\" font-weight=\"bold\" text-anchor=\"middle\">MCC FEEDER</text><text x=\"235\" y=\"115\" fill=\"#faf8f4\" font-family=\"monospace\" font-size=\"8.5\" font-weight=\"bold\" text-anchor=\"middle\">630 kW</text><text x=\"235\" y=\"126\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"6.5\" text-anchor=\"middle\">● 1280A LOAD</text><path d=\"M 315 56 L 315 90\" stroke=\"#b46a36\" stroke-width=\"1.6\" /><circle cx=\"315\" cy=\"56\" r=\"2.5\" fill=\"#b46a36\" /><rect x=\"290\" y=\"90\" width=\"50\" height=\"42\" rx=\"3\" fill=\"#071518\" stroke=\"#b46a36\" stroke-width=\"1\" /><text x=\"315\" y=\"102\" fill=\"#f7a84e\" font-family=\"monospace\" font-size=\"6.5\" font-weight=\"bold\" text-anchor=\"middle\">APFC BANK</text><text x=\"315\" y=\"115\" fill=\"#faf8f4\" font-family=\"monospace\" font-size=\"8.5\" font-weight=\"bold\" text-anchor=\"middle\">400 kVAr</text><text x=\"315\" y=\"126\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"6.5\" text-anchor=\"middle\">● PF 0.99</text><path d=\"M 390 56 L 390 90\" stroke=\"#38bdf8\" stroke-width=\"1.6\" /><circle cx=\"390\" cy=\"56\" r=\"2.5\" fill=\"#38bdf8\" /><rect x=\"365\" y=\"90\" width=\"50\" height=\"42\" rx=\"3\" fill=\"#071518\" stroke=\"#38bdf8\" stroke-width=\"1\" /><text x=\"390\" y=\"102\" fill=\"#93c5fd\" font-family=\"monospace\" font-size=\"6.5\" font-weight=\"bold\" text-anchor=\"middle\">PCC FEEDER</text><text x=\"390\" y=\"115\" fill=\"#faf8f4\" font-family=\"monospace\" font-size=\"8.5\" font-weight=\"bold\" text-anchor=\"middle\">1600 A</text><text x=\"390\" y=\"126\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"6.5\" text-anchor=\"middle\">● BALANCED</text></svg></div><div class=\"sld-telemetry-strip\"><div class=\"sld-scope-box\"><div class=\"sld-scope-head\"><span>50Hz 3-PHASE WAVEFORM</span><span class=\"sld-thd\">THD &lt; 1.8%</span></div><svg class=\"sld-waveform-svg\" viewBox=\"0 0 180 24\" preserveAspectRatio=\"none\"><path class=\"wave-r\" d=\"M0 12 Q22.5 1 45 12 T90 12 T135 12 T180 12\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"1.5\" /><path class=\"wave-y\" d=\"M0 12 Q22.5 23 45 12 T90 12 T135 12 T180 12\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"1.5\" /><path class=\"wave-b\" d=\"M0 12 Q22.5 7 45 12 T90 12 T135 12 T180 12\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"1.5\" /></svg></div><div class=\"sld-phase-volts\"><div class=\"phase-pill phase-r\"><span>R-N</span><strong id=\"volts-r\">240.2 V</strong></div><div class=\"phase-pill phase-y\"><span>Y-N</span><strong id=\"volts-y\">239.8 V</strong></div><div class=\"phase-pill phase-b\"><span>B-N</span><strong id=\"volts-b\">240.5 V</strong></div></div></div><div class=\"sld-footer\"><div class=\"sld-cert-tags\"><span>ERDA TESTED · 50 kA / 1s</span><span>IEC 61439-1/2</span><span>FORM 4B</span></div><button class=\"sld-breaker-btn is-energized\" type=\"button\" aria-pressed=\"true\" aria-label=\"Toggle Main Incomer ACB Breaker\"><span class=\"breaker-dot\"></span><span class=\"breaker-label\">INCOMER ACB: CLOSED</span></button></div></div><div class=\"sld-facility-pill\" aria-hidden=\"true\"><span class=\"pill-dot\"></span><span class=\"pill-text\"><strong>IEC 61439-1 &amp; 2</strong> · 415 V 3-Phase Distribution Architecture · ERDA Tested</span></div></div></div></section><section class=\"facts-band\"><div class=\"container facts-grid facts-grid-3\"><div class=\"fact-card\"><strong>Integrated</strong><span>fabrication, busbar<br>and assembly works</span><small class=\"fact-tag\">FACILITY</small></div><div class=\"fact-card\"><strong>ERDA Tested</strong><span>type-tested<br>assemblies</span><small class=\"fact-tag\">TESTED</small></div><div class=\"fact-card\"><strong>In-house</strong><span>design, engineering<br>and busbar fabrication</span><small class=\"fact-tag\">ENGINEERING</small></div><div class=\"facts-summary\"><p>Published company facts<br><small>from Power Metal Works public materials</small></p></div></div></section>"
   + renderCertificatesSection({ isInnerPage: false })
   + "<section class=\"section-block product-section\"><div class=\"container\"><div class=\"section-heading\"><div><h2>Low-voltage distribution and motor control assemblies.</h2></div><a class=\"text-link\" href=\"/products/\">All product families</a></div><div class=\"catalog-grid home-catalog\">" + featureProducts.map((product) => cardLink(product.path, product.shortTitle, product.summary, product.family, product.mark, product.specs, product.images)).join("") + "</div></div></section><section class=\"capability-band\"><div class=\"container capability-grid\"><figure class=\"capability-media\"><img src=\"/IMG/MCC-Panel.png\" alt=\"Motor Control Centre modular compartments and copper busbar routing\" width=\"560\" height=\"420\" loading=\"lazy\" /><figcaption>Motor Control Centre (MCC) · Draw-out &amp; Fixed Feeder Architecture</figcaption></figure><div class=\"capability-copy\"><h2>In-house fabrication, busbar processing, and testing.</h2><p>Power Metal Works' published capabilities span sheet-metal fabrication, electrolytic copper busbar processing, electrical testing, and application-specific design. Each project starts with its approved drawings and ends with a documented assembly ready for inspection.</p><a class=\"button button-accent\" href=\"/manufacturing-and-capabilities/\">Explore capabilities</a></div></div></section><section class=\"section-block insight-section\"><div class=\"container\"><div class=\"section-heading\"><div><h2>Engineering guidance for electrical installations.</h2></div><a class=\"text-link\" href=\"/electrical-panels-blog/\">All insights</a></div><div class=\"article-grid\">" + articles.slice(0, 3).map(articleCard).join("") + "</div></div></section><section class=\"contact-strip\"><div class=\"container contact-strip-inner\"><div><h2>Review project requirements with our engineering team.</h2></div><a class=\"button button-accent\" href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Talk to Power Metal Works</a></div></section></main>";
 }
@@ -1002,28 +972,39 @@ function renderProductsList(searchValue) {
   return "<main id=\"main\">" + pageIntro(staticPages["/products/"], "intro-sand") + "<section class=\"section-block\"><div class=\"container\"><div class=\"catalog-intro\"><p>Explore the product families in Power Metal Works' public catalog. Final ratings and configurations depend on the application and approved project specification.</p><form class=\"catalog-search\" action=\"/products/\" method=\"get\" role=\"search\"><label for=\"product-search\">Find a product</label><div><input id=\"product-search\" name=\"q\" type=\"search\" value=\"" + escapeHtml(searchValue) + "\" placeholder=\"Search by product or family...\" autocomplete=\"off\"><button class=\"button button-dark\" type=\"submit\">Search</button></div></form></div><p class=\"result-count\" aria-live=\"polite\">" + visible.length + " of " + productData.length + " product families</p><div class=\"catalog-grid catalog-grid-full\">" + (cards || "<div class=\"public-empty\"><h2>No matching product</h2><p>Try a different product name or browse the full range.</p><a class=\"text-link\" href=\"/products/\">Clear search</a></div>") + "</div><div class=\"catalog-note\"><span class=\"note-mark\">i</span><p>Specifications and options can change by project. Confirm the current technical schedule with Power Metal Works before procurement.</p></div></div></section></main>";
 }
 
-function renderProduct(product) {
-  const related = productData.filter((item) => item.path !== product.path && item.family === product.family).slice(0, 3);
-  const specs = product.specs.map(([label, value]) => "<div class=\"spec-row\"><dt>" + escapeHtml(label) + "</dt><dd>" + escapeHtml(value) + "</dd></div>").join("");
-  const features = product.features.map((item) => {
+function formatColonItems(items = []) {
+  return items.map((item) => {
     const colonIdx = item.indexOf(":");
     const content = colonIdx !== -1
       ? "<strong>" + escapeHtml(item.slice(0, colonIdx + 1)) + "</strong> " + escapeHtml(item.slice(colonIdx + 1).trim())
       : escapeHtml(item);
     return "<li><span>" + content + "</span></li>";
   }).join("");
+}
+
+function renderProduct(product) {
+  const related = productData.filter((item) => item.path !== product.path && item.family === product.family).slice(0, 3);
+  const specs = product.specs.map(([label, value]) => "<div class=\"spec-row\"><dt>" + escapeHtml(label) + "</dt><dd>" + escapeHtml(value) + "</dd></div>").join("");
+  const features = formatColonItems(product.features);
   const primaryRating = product.specs[0] ? product.specs[0][1] : "IEC 61439";
   const productImages = (product.images && product.images.length) ? product.images : (productImageMap[product.mark] || []);
   const overviewHtml = (Array.isArray(product.overview) ? product.overview : [product.overview])
     .map((para) => "<p>" + escapeHtml(para) + "</p>")
     .join("");
+  const overviewPointsHtml = (product.overviewPoints && product.overviewPoints.length)
+    ? "<div class=\"overview-highlights\"><h3>Design &amp; Engineering Highlights</h3><ul class=\"overview-points\">" + formatColonItems(product.overviewPoints) + "</ul></div>"
+    : "";
 
   const multi = productImages.length > 1;
   const galleryHtml = productImages.length ? (
     "<div class=\"product-art product-art-with-gallery\" role=\"region\" aria-label=\"" + escapeHtml(product.title) + " image gallery\">"
     + "<div class=\"product-art-hud\"><span class=\"hud-status-tag\">SPECIFICATION · " + escapeHtml(product.mark) + "</span><span class=\"hud-rating\">" + escapeHtml(primaryRating) + "</span></div>"
-    + "<div class=\"product-gallery\"" + (multi ? " data-slides=\"" + escapeHtml(JSON.stringify(productImages)) + "\" data-slide-index=\"0\" tabindex=\"0\"" : "") + ">"
-    + "<div class=\"gallery-main\"><img id=\"main-product-img\" src=\"" + productImages[0] + "\" alt=\"" + escapeHtml(product.title) + " switchgear assembly\" />"
+    + "<div class=\"product-gallery\" data-slides=\"" + escapeHtml(JSON.stringify(productImages)) + "\" data-slide-index=\"0\" data-product-title=\"" + escapeHtml(product.shortTitle) + "\"" + (multi ? " tabindex=\"0\"" : "") + ">"
+    + "<div class=\"gallery-main\">"
+    + "<button type=\"button\" class=\"gallery-zoom-trigger\" id=\"product-lightbox-open\" aria-label=\"View full-size photo of " + escapeHtml(product.title) + "\">"
+    + "<img id=\"main-product-img\" src=\"" + productImages[0] + "\" alt=\"" + escapeHtml(product.title) + " switchgear assembly\" />"
+    + "<span class=\"gallery-zoom-hint\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7\"/></svg><span>Zoom</span></span>"
+    + "</button>"
     + (multi ? "<span class=\"gallery-counter\" id=\"gallery-counter\" aria-live=\"polite\">1 / " + productImages.length + "</span><button type=\"button\" class=\"gallery-nav-btn gallery-nav-prev\" aria-label=\"Previous product photo\">&#8249;</button><button type=\"button\" class=\"gallery-nav-btn gallery-nav-next\" aria-label=\"Next product photo\">&#8250;</button>" : "")
     + "<span class=\"gallery-badge\" aria-hidden=\"true\">" + escapeHtml(product.mark) + " · FORM 4B</span></div>"
     + (multi ? "<div class=\"gallery-thumbs\" role=\"tablist\" aria-label=\"Product image gallery thumbnails\">" + productImages.map((img, i) => "<button type=\"button\" class=\"gallery-thumb-btn" + (i === 0 ? " is-active" : "") + "\" data-full-src=\"" + img + "\" data-slide-index=\"" + i + "\" aria-label=\"View image " + (i + 1) + " of " + escapeHtml(product.title) + "\"" + (i === 0 ? " aria-current=\"true\"" : "") + "><img src=\"" + img + "\" alt=\"\" loading=\"lazy\" /></button>").join("") + "</div>" : "")
@@ -1033,7 +1014,39 @@ function renderProduct(product) {
     "<div class=\"product-art\" aria-hidden=\"true\"><div class=\"product-art-hud\"><span class=\"hud-status-tag\">SPECIFICATION · " + escapeHtml(product.mark) + "</span><span class=\"hud-rating\">" + escapeHtml(primaryRating) + "</span></div><div class=\"product-art-line\"></div><div class=\"product-unit\"><div class=\"unit-top\"><span>Power Metal Works · " + escapeHtml(product.mark) + "</span><i class=\"unit-status-dot\"></i></div><div class=\"unit-face\"><div class=\"unit-screen\"><span class=\"screen-bar\"></span><b>" + escapeHtml(product.mark) + "</b></div><div class=\"unit-switches\"><i></i><i></i><i></i></div><div class=\"unit-vents\"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class=\"unit-circuit\"><span class=\"circuit-wire wire-main\"></span><span class=\"circuit-wire wire-branch\"></span><span class=\"circuit-node\"></span></div></div></div><span class=\"art-index\">Assembly Code · " + escapeHtml(product.mark) + "</span></div>"
   );
 
-  return "<main id=\"main\"><section class=\"product-hero\"><div class=\"container product-hero-grid\"><div class=\"product-copy\"><p class=\"product-family-crumbs\"><a href=\"/products/\">Products</a><span aria-hidden=\"true\">/</span>" + escapeHtml(product.family) + "</p><h1>" + escapeHtml(product.title) + "</h1><p class=\"product-lead\">" + escapeHtml(product.summary) + "</p><a class=\"button button-dark\" href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Discuss your application</a><p class=\"product-proof\">Project-specific configuration · Power Metal Works</p></div>" + galleryHtml + "</div></section><div class=\"container breadcrumb-row\"><a href=\"/\">Home</a><span aria-hidden=\"true\">/</span><a href=\"/products/\">Products</a><span aria-hidden=\"true\">/</span><span aria-current=\"page\">" + escapeHtml(product.shortTitle) + "</span></div><section class=\"section-block product-detail\"><div class=\"container product-detail-grid\"><div class=\"product-overview\"><h2>Engineering Purpose &amp; System Architecture</h2>" + overviewHtml + "<p class=\"catalog-note-inline\">The details on this page reflect Power Metal Works' captured public catalog. Confirm current specifications and available configurations with the engineering team.</p><div class=\"application-list\"><h3>Applications &amp; Use Cases</h3><ul>" + product.applications.map((item) => "<li>" + escapeHtml(item) + "</li>").join("") + "</ul></div></div><div class=\"product-spec-panel\"><div class=\"spec-panel-head\"><span>TECHNICAL SCHEDULE</span><span>" + escapeHtml(product.mark) + "</span></div><h2>Verified Specifications</h2><dl>" + specs + "</dl><p>Confirm all ratings against the approved project specification.</p></div><div class=\"feature-panel\"><h2>Key Features &amp; Benefits</h2><ul class=\"feature-list\">" + features + "</ul></div></div></section>" + (related.length ? "<section class=\"related-section\"><div class=\"container\"><div class=\"section-heading\"><div><h2>Explore related solutions.</h2></div><a class=\"text-link\" href=\"/products/\">View all products</a></div><div class=\"catalog-grid related-grid\">" + related.map((item) => cardLink(item.path, item.shortTitle, item.summary, item.family, item.mark, item.specs, item.images)).join("") + "</div></div></section>" : "") + "</main>";
+  const lightboxHtml = productImages.length ? (
+    "<div class=\"cert-modal product-lightbox\" id=\"product-lightbox-modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"product-lightbox-title\" hidden>"
+    + "<div class=\"cert-modal-backdrop\" data-lightbox-close></div>"
+    + "<div class=\"cert-modal-dialog product-lightbox-dialog\">"
+    + "<div class=\"cert-modal-header product-lightbox-header\">"
+    + "<div class=\"product-lightbox-title-group\">"
+    + "<span class=\"product-lightbox-badge\">" + escapeHtml(product.mark) + " · " + escapeHtml(product.family) + "</span>"
+    + "<h2 id=\"product-lightbox-title\" class=\"product-lightbox-title\">" + escapeHtml(product.title) + "</h2>"
+    + "</div>"
+    + "<div class=\"product-lightbox-header-actions\">"
+    + (multi ? "<span class=\"product-lightbox-counter\" id=\"product-lightbox-counter\" aria-live=\"polite\">1 / " + productImages.length + "</span>" : "")
+    + "<button type=\"button\" class=\"cert-modal-close-btn product-lightbox-close-btn\" data-lightbox-close aria-label=\"Close full product image viewer\">"
+    + "<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M18 6L6 18M6 6l12 12\"/></svg>"
+    + "</button>"
+    + "</div>"
+    + "</div>"
+    + "<div class=\"product-lightbox-viewport\">"
+    + "<img src=\"" + productImages[0] + "\" alt=\"" + escapeHtml(product.title) + " full view\" id=\"product-lightbox-img\" class=\"product-lightbox-img\" />"
+    + (multi ? "<button type=\"button\" class=\"gallery-nav-btn gallery-nav-prev lightbox-nav-prev\" aria-label=\"Previous product photo\">&#8249;</button><button type=\"button\" class=\"gallery-nav-btn gallery-nav-next lightbox-nav-next\" aria-label=\"Next product photo\">&#8250;</button>" : "")
+    + "</div>"
+    + (multi ? "<div class=\"product-lightbox-thumbs\" role=\"tablist\" aria-label=\"Full photo thumbnails\">" + productImages.map((img, i) => "<button type=\"button\" class=\"gallery-thumb-btn lightbox-thumb-btn" + (i === 0 ? " is-active" : "") + "\" data-slide-index=\"" + i + "\" aria-label=\"View full image " + (i + 1) + " of " + escapeHtml(product.title) + "\"" + (i === 0 ? " aria-current=\"true\"" : "") + "><img src=\"" + img + "\" alt=\"\" loading=\"lazy\" /></button>").join("") + "</div>" : "")
+    + "<div class=\"product-lightbox-footer\">"
+    + "<span class=\"product-lightbox-caption\" id=\"product-lightbox-caption\">" + (multi ? "Photo 1 of " + productImages.length : "Full assembly view") + " · " + escapeHtml(product.shortTitle) + "</span>"
+    + "<div class=\"product-lightbox-footer-actions\">"
+    + "<a href=\"#technical-schedule\" class=\"button product-lightbox-spec-btn\" data-lightbox-spec>View specifications</a>"
+    + "<button type=\"button\" class=\"button button-dark product-lightbox-done-btn\" data-lightbox-close>Close</button>"
+    + "</div>"
+    + "</div>"
+    + "</div>"
+    + "</div>"
+  ) : "";
+
+  return "<main id=\"main\"><section class=\"product-hero\"><div class=\"container product-hero-grid\"><div class=\"product-copy\"><p class=\"product-family-crumbs\"><a href=\"/products/\">Products</a><span aria-hidden=\"true\">/</span>" + escapeHtml(product.family) + "</p><h1>" + escapeHtml(product.title) + "</h1><p class=\"product-lead\">" + escapeHtml(product.summary) + "</p><a class=\"button button-dark\" href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Discuss your application</a><p class=\"product-proof\">Project-specific configuration · Power Metal Works</p></div>" + galleryHtml + "</div></section><div class=\"container breadcrumb-row\"><a href=\"/\">Home</a><span aria-hidden=\"true\">/</span><a href=\"/products/\">Products</a><span aria-hidden=\"true\">/</span><span aria-current=\"page\">" + escapeHtml(product.shortTitle) + "</span></div><section class=\"section-block product-detail\"><div class=\"container product-detail-grid\"><div class=\"product-overview\"><h2>Engineering Purpose &amp; System Architecture</h2>" + overviewHtml + overviewPointsHtml + "<p class=\"catalog-note-inline\">The details on this page reflect Power Metal Works' captured public catalog. Confirm current specifications and available configurations with the engineering team.</p><div class=\"application-list\"><h3>Applications &amp; Use Cases</h3><ul>" + product.applications.map((item) => "<li>" + escapeHtml(item) + "</li>").join("") + "</ul></div></div><div class=\"product-spec-panel\" id=\"technical-schedule\"><div class=\"spec-panel-head\"><span>TECHNICAL SCHEDULE</span><span>" + escapeHtml(product.mark) + "</span></div><h2>Verified Specifications</h2><dl>" + specs + "</dl><p>Confirm all ratings against the approved project specification.</p></div><div class=\"feature-panel\"><h2>Key Features &amp; Benefits</h2><ul class=\"feature-list\">" + features + "</ul></div></div></section>" + (related.length ? "<section class=\"related-section\"><div class=\"container\"><div class=\"section-heading\"><div><h2>Explore related solutions.</h2></div><a class=\"text-link\" href=\"/products/\">View all products</a></div><div class=\"catalog-grid related-grid\">" + related.map((item) => cardLink(item.path, item.shortTitle, item.summary, item.family, item.mark, item.specs, item.images)).join("") + "</div></div></section>" : "") + lightboxHtml + "</main>";
 }
 
 function renderArticlesList(category, title, description) {
@@ -1220,7 +1233,7 @@ function renderContact() {
     + "<h3 class=\"sales-scope-heading\">What our engineering team assists with</h3>"
     + "<ul class=\"sales-scope-list\">"
     + "<li><strong>Technical SLD Evaluation</strong><span>Review of system busbar kA fault withstand, incomer ACB sizing, and protection trip units.</span></li>"
-    + "<li><strong>Tender & Standard Compliance</strong><span>IEC 61439-1/2, IS 8623, CPRI/ERDA type testing, and Form 4B segregation validation.</span></li>"
+    + "<li><strong>Tender & Standard Compliance</strong><span>IEC 61439-1/2, IS 8623, ERDA type testing, and Form 4B segregation validation.</span></li>"
     + "<li><strong>Detailed Quotation & Dispatch Timelines</strong><span>Itemized switchgear pricing, approval drawings, and fabrication milestones.</span></li>"
     + "</ul>"
     + "</div>"
@@ -1238,9 +1251,9 @@ function renderCareers() {
 function renderFaqs() {
   const page = staticPages["/faqs/"];
   const items = [
-    ["How do I choose an electrical panel manufacturer for project tenders?", "Review proven experience with your voltage level, CPRI/ERDA type-test certificates, and Form 4B compartmentalization capabilities. Verify fabrication infrastructure, short-circuit withstand (kA), and DISCOM compliance. Share the single-line diagram and load schedule early for engineering alignment."],
-    ["What types of panels does Power Metal Works manufacture?", "Low-voltage power products include power control centres up to 6300 A and motor control centres up to 3200 A. The range also includes AMF changeover, APFC capacitor, and VFD panels. Solar equipment includes combiner and monitoring boxes up to 1500 V DC, AC and DC distribution boards, and disconnect boxes."],
-    ["Are panels compliant with IEC 61439 and applicable national standards (IS)?", "Yes, designs comply with IEC 61439-1/2 and applicable national standards (IS). Assemblies incorporate verified busbar clearances, dielectric withstand ratings, and CPRI and ERDA type-testing parameters."],
+    ["How do I choose an electrical panel manufacturer for project tenders?", "Review proven experience with your voltage level, ERDA type-test certificates, and Form 4B compartmentalization capabilities. Verify fabrication infrastructure, short-circuit withstand (kA), and DISCOM compliance. Share the single-line diagram and load schedule early for engineering alignment."],
+    ["What types of panels does Power Metal Works manufacture?", "Low-voltage power products include power control centres up to 6300 A, motor control centres up to 3200 A, and metal-enclosed bus ducts. The range also includes AMF changeover, APFC and thyristor-based APFC capacitor panels, main LT panels, distribution panels, and VFD panels. Solar equipment includes solar power panels and AC + DC distribution boxes."],
+    ["Are panels compliant with IEC 61439 and applicable national standards (IS)?", "Yes, designs comply with IEC 61439-1/2 and applicable national standards (IS). Assemblies incorporate verified busbar clearances, dielectric withstand ratings, and ERDA type-testing parameters."],
     ["Can panels be customized to project single line diagrams (SLD)?", "Every panel is tailored to the project single-line diagram. Design options include incomer ACB ratings, feeder counts, top or bottom cable entry, metering telemetry, and Form 3B or Form 4B internal segregation."],
     ["What is the significance of Form 4B segregation in LT panels?", "Form 4B provides complete physical separation between busbars, functional feeder units, and external cable terminations. This compartmentalization protects operating personnel and prevents short-circuit faults from propagating across adjacent sections."],
     ["What do solar ACDB and DCDB panels do?", "A DC Distribution Board (DCDB) collects string outputs from multiple SCBs with gPV fuse and surge protection up to 1500 V DC. An AC Distribution Board (ACDB) consolidates inverter feeds with MCCB/ACB protection and energy metering for transformer dispatch."],

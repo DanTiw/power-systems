@@ -4,8 +4,17 @@ const legacyRoutes = new Map([
   ["/low-voltage-panel", "/products/low-voltage-panel/"],
   ["/low-voltage-panel/", "/products/low-voltage-panel/"],
   ["/products/motor-control-centre/", "/products/mcc-panels-manufacturer/"],
-  ["/products/string-combiner-box", "/products/string-combiner-box/"],
-  ["/products/string-monitoring-box/", "/products/string-monitoring-box-manufacturer-in-india/"]
+  ["/products/string-combiner-box", "/products/"],
+  ["/products/string-combiner-box/", "/products/"],
+  ["/products/string-monitoring-box/", "/products/"],
+  ["/products/string-monitoring-box-manufacturer-in-india", "/products/"],
+  ["/products/string-monitoring-box-manufacturer-in-india/", "/products/"],
+  ["/products/disconnect-box", "/products/"],
+  ["/products/disconnect-box/", "/products/"],
+  ["/products/dc-distribution-board", "/products/distribution-box/"],
+  ["/products/dc-distribution-board/", "/products/distribution-box/"],
+  ["/products/ac-distribution-board", "/products/distribution-box/"],
+  ["/products/ac-distribution-board/", "/products/distribution-box/"]
 ]);
 
 export function proxy(request) {

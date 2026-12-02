@@ -381,13 +381,13 @@ assertTest('Mobile Resilience', 'Mobile header inner gap is reduced to <= 12px a
 // ============================================================================
 console.log('\n--- SUITE 7: Routing Integrity & Privacy Hermeticity Across 27 Public Routes ---');
 
-assertTest('Routing Integrity', 'getPublicPaths() returns exactly 37 unique canonical paths', () => {
+assertTest('Routing Integrity', 'getPublicPaths() returns exactly 34 unique canonical paths', () => {
   const paths = publicSiteModule.getPublicPaths();
-  if (!Array.isArray(paths) || paths.length !== 37) {
-    throw new Error(`getPublicPaths() returned ${paths?.length} paths, expected 37`);
+  if (!Array.isArray(paths) || paths.length !== 34) {
+    throw new Error(`getPublicPaths() returned ${paths?.length} paths, expected 34`);
   }
   const set = new Set(paths);
-  if (set.size !== 37) throw new Error(`getPublicPaths() contains duplicate entries (${set.size} unique)`);
+  if (set.size !== 34) throw new Error(`getPublicPaths() contains duplicate entries (${set.size} unique)`);
 });
 
 assertTest('Routing Integrity', 'All canonical routes render HTML 200 with semantic main landmark', () => {
@@ -403,13 +403,18 @@ assertTest('Routing Integrity', 'All canonical routes render HTML 200 with seman
   }
 });
 
-assertTest('Routing Integrity', '5 legacy aliases 301-redirect to canonical paths', () => {
+assertTest('Routing Integrity', 'Legacy aliases 301-redirect to canonical paths', () => {
   const aliases = [
     ['/low-voltage-panel', '/products/low-voltage-panel/'],
     ['/low-voltage-panel/', '/products/low-voltage-panel/'],
     ['/products/motor-control-centre/', '/products/mcc-panels-manufacturer/'],
-    ['/products/string-combiner-box', '/products/string-combiner-box/'],
-    ['/products/string-monitoring-box/', '/products/string-monitoring-box-manufacturer-in-india/']
+    ['/products/string-combiner-box', '/products/'],
+    ['/products/string-combiner-box/', '/products/'],
+    ['/products/string-monitoring-box/', '/products/'],
+    ['/products/string-monitoring-box-manufacturer-in-india/', '/products/'],
+    ['/products/disconnect-box/', '/products/'],
+    ['/products/dc-distribution-board/', '/products/distribution-box/'],
+    ['/products/ac-distribution-board/', '/products/distribution-box/']
   ];
   for (const [alias, target] of aliases) {
     const res = publicSiteModule.resolvePublicPath(alias);
@@ -492,11 +497,11 @@ assertTest('Syntax Validation', 'npm run check validates all 5 application entry
   }
 });
 
-assertTest('Production Build', 'npm run build compiles cleanly and generates 37 static routes with 0 errors', () => {
+assertTest('Production Build', 'npm run build compiles cleanly and generates 34 static routes with 0 errors', () => {
   try {
     const out = execSync('npm run build', { cwd: ROOT_DIR, stdio: 'pipe' }).toString();
-    if (!out.includes('37/37') && !out.includes('Compiled successfully')) {
-      throw new Error(`npm run build did not indicate 37 static pages compiled successfully: ${out.slice(0, 300)}`);
+    if (!out.includes('34/34') && !out.includes('Compiled successfully')) {
+      throw new Error(`npm run build did not indicate 34 static pages compiled successfully: ${out.slice(0, 300)}`);
     }
   } catch (err) {
     throw new Error(`npm run build failed: ${err.stderr?.toString() || err.message}`);

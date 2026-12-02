@@ -612,15 +612,15 @@ harness.test("T1.F7.5", "F7: Zero hardcoded inline border or padding styles in w
   }
 });
 
-// --- Feature F8: Public Site 37 Routes Token Unification ---
-harness.test("T1.F8.1", "F8: getPublicPaths() returns exactly 37 unique canonical route paths", () => {
+// --- Feature F8: Public Site 34 Routes Token Unification ---
+harness.test("T1.F8.1", "F8: getPublicPaths() returns exactly 34 unique canonical route paths", () => {
   const paths = publicSiteModule.getPublicPaths();
   if (!Array.isArray(paths)) throw new Error("getPublicPaths() did not return an array");
-  if (paths.length !== 37) {
-    throw new Error(`getPublicPaths() returned ${paths.length} paths; expected exactly 37`);
+  if (paths.length !== 34) {
+    throw new Error(`getPublicPaths() returned ${paths.length} paths; expected exactly 34`);
   }
   const unique = new Set(paths);
-  if (unique.size !== 37) throw new Error(`getPublicPaths() contains duplicates (${unique.size} unique)`);
+  if (unique.size !== 34) throw new Error(`getPublicPaths() contains duplicates (${unique.size} unique)`);
 });
 
 harness.test("T1.F8.2", "F8: All 11 static marketing pages render successfully with valid HTML", () => {
@@ -641,16 +641,15 @@ harness.test("T1.F8.2", "F8: All 11 static marketing pages render successfully w
   }
 });
 
-harness.test("T1.F8.3", "F8: All 15 product datasheet pages render with specification panel", () => {
+harness.test("T1.F8.3", "F8: All 12 product datasheet pages render with specification panel", () => {
   const productPaths = [
     "/products/mcc-panels-manufacturer/", "/products/power-control-centre/",
     "/products/automatic-mains-failure-panel/", "/products/automatic-power-factor-correction/",
-    "/products/variable-frequency-drive-panels/", "/products/string-combiner-box/",
-    "/products/string-monitoring-box-manufacturer-in-india/", "/products/disconnect-box/",
-    "/products/dc-distribution-board/", "/products/ac-distribution-board/",
+    "/products/variable-frequency-drive-panels/",
+    "/products/distribution-box/",
     "/products/low-voltage-panel/", "/products/distribution-panel/",
     "/products/main-lt-panel/", "/products/solar-power-panel/",
-    "/products/thyristor-based-apfc-panel/"
+    "/products/thyristor-based-apfc-panel/", "/products/bus-duct/"
   ];
   for (const p of productPaths) {
     const res = publicSiteModule.renderPublicRequest(p);
@@ -684,13 +683,18 @@ harness.test("T1.F8.4", "F8: All 11 engineering guide articles render with artic
   }
 });
 
-harness.test("T1.F8.5", "F8: 5 permanent aliases redirect to canonical paths with 301 status", () => {
+harness.test("T1.F8.5", "F8: Legacy aliases redirect to canonical paths with 301 status", () => {
   const aliases = [
     ["/low-voltage-panel", "/products/low-voltage-panel/"],
     ["/low-voltage-panel/", "/products/low-voltage-panel/"],
     ["/products/motor-control-centre/", "/products/mcc-panels-manufacturer/"],
-    ["/products/string-combiner-box", "/products/string-combiner-box/"],
-    ["/products/string-monitoring-box/", "/products/string-monitoring-box-manufacturer-in-india/"]
+    ["/products/string-combiner-box", "/products/"],
+    ["/products/string-combiner-box/", "/products/"],
+    ["/products/string-monitoring-box/", "/products/"],
+    ["/products/string-monitoring-box-manufacturer-in-india/", "/products/"],
+    ["/products/disconnect-box/", "/products/"],
+    ["/products/dc-distribution-board/", "/products/distribution-box/"],
+    ["/products/ac-distribution-board/", "/products/distribution-box/"]
   ];
   for (const [src, dest] of aliases) {
     const res = publicSiteModule.resolvePublicPath(src);
@@ -722,14 +726,14 @@ harness.test("T1.F8.7", "F8: Unknown path returns 404 status with custom branded
   }
 });
 
-harness.test("T1.F8.8", "F8: Public XML sitemap renders valid <urlset> with all 37 paths", () => {
+harness.test("T1.F8.8", "F8: Public XML sitemap renders valid <urlset> with all 34 paths", () => {
   const sitemap = publicSiteModule.renderSitemap();
   if (!sitemap.startsWith("<?xml") || !sitemap.includes("<urlset")) {
     throw new Error("renderSitemap() did not return valid XML urlset");
   }
   const urlCount = (sitemap.match(/<loc>/g) || []).length;
-  if (urlCount !== 37) {
-    throw new Error(`renderSitemap() contains ${urlCount} URLs, expected exactly 37`);
+  if (urlCount !== 34) {
+    throw new Error(`renderSitemap() contains ${urlCount} URLs, expected exactly 34`);
   }
 });
 
@@ -1081,19 +1085,19 @@ harness.test("T2.STOR.12", "STOR: Number formatting handles string numeric input
 });
 
 // --- Search, Filter & Sorting Extremes (12 tests) ---
-harness.test("T2.SRCH.1", "SRCH: Public catalog search with empty string returns all 15 products", () => {
+harness.test("T2.SRCH.1", "SRCH: Public catalog search with empty string returns all 12 products", () => {
   const page = renderPublicUrl("/products/?q=");
   const countMatch = page.body.match(/<p class="result-count"[^>]*>(\d+)\s+of\s+(\d+)/);
-  if (!countMatch || countMatch[1] !== "15") {
-    throw new Error(`Empty query search returned ${countMatch ? countMatch[1] : 0} products, expected 15`);
+  if (!countMatch || countMatch[1] !== "12") {
+    throw new Error(`Empty query search returned ${countMatch ? countMatch[1] : 0} products, expected 12`);
   }
 });
 
-harness.test("T2.SRCH.2", "SRCH: Public catalog search with whitespace only returns all 15 products", () => {
+harness.test("T2.SRCH.2", "SRCH: Public catalog search with whitespace only returns all 12 products", () => {
   const page = renderPublicUrl("/products/?q=   ");
   const countMatch = page.body.match(/<p class="result-count"[^>]*>(\d+)\s+of\s+(\d+)/);
-  if (!countMatch || countMatch[1] !== "15") {
-    throw new Error(`Whitespace search returned ${countMatch ? countMatch[1] : 0} products, expected 15`);
+  if (!countMatch || countMatch[1] !== "12") {
+    throw new Error(`Whitespace search returned ${countMatch ? countMatch[1] : 0} products, expected 12`);
   }
 });
 
@@ -1638,7 +1642,7 @@ harness.test("T4.SCN.1", "SCN 1: EPC Tender Engineer Switchgear Specification Fl
   // Step 4: User inspects MCC datasheet
   const mcc = publicSiteModule.renderPublicRequest("/products/mcc-panels-manufacturer/");
   if (!mcc.body.includes("Form 4B") || !mcc.body.includes("50 kA / 1s")) {
-    throw new Error("MCC datasheet missing CPRI type-tested specifications");
+    throw new Error("MCC datasheet missing ERDA type-tested specifications");
   }
 
   // Step 5: User follows CTA to Contact page
