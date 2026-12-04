@@ -797,5 +797,204 @@ if (sldBreakerBtn && sldConsole) {
   });
 })();
 
+// Hero Showcase Auto-Slider (Cycles through all 11 products smoothly inside hero-hardware-frame)
+(function initHeroShowcaseSlider() {
+  if (typeof document === "undefined" || typeof window === "undefined") return;
+  const frame = document.getElementById("hero-hardware-showcase");
+  const media = document.getElementById("hero-showcase-media");
+  const track = document.getElementById("hero-showcase-track");
+  if (!frame || !media || !track) return;
+
+  let metaList = [];
+  try {
+    metaList = JSON.parse(frame.getAttribute("data-hero-slides") || "[]");
+  } catch {
+    metaList = [];
+  }
+  const slides = Array.from(track.children);
+  const total = slides.length;
+  if (total < 2) return;
+
+  const prevBtn = document.getElementById("hero-showcase-prev");
+  const nextBtn = document.getElementById("hero-showcase-next");
+  const counterEl = document.getElementById("hero-showcase-counter");
+  const dotsWrap = document.getElementById("hero-showcase-dots");
+  const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll(".card-slider-dot")) : [];
+  const titleEl = document.getElementById("hero-showcase-title");
+  const specEl = document.getElementById("hero-showcase-spec");
+  const linkEl = document.getElementById("hero-showcase-link");
+
+  const AUTO_MS = 3600;
+  const prefersReducedMotion = Boolean(
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+
+  let currentIdx = 0;
+  let timer = null;
+  let hoverPaused = false;
+  let focusPaused = false;
+  let dragActive = false;
+  let startX = 0;
+  let startY = 0;
+  let deltaX = 0;
+  let lockAxis = null;
+
+  function canAutoPlay() {
+    return !prefersReducedMotion && !hoverPaused && !focusPaused && !dragActive && document.visibilityState !== "hidden";
+  }
+
+  function scheduleNext() {
+    if (timer) {
+      window.clearTimeout(timer);
+      timer = null;
+    }
+    if (!canAutoPlay()) return;
+    timer = window.setTimeout(() => {
+      goTo(currentIdx + 1);
+    }, AUTO_MS);
+  }
+
+  function goTo(idx) {
+    currentIdx = ((idx % total) + total) % total;
+    frame.setAttribute("data-slide-index", String(currentIdx));
+    track.style.transform = "translate3d(" + (-currentIdx * 100) + "%, 0, 0)";
+    if (counterEl) counterEl.textContent = (currentIdx + 1) + " / " + total;
+
+    slides.forEach((slide, si) => {
+      const img = slide.querySelector("img");
+      if (img) {
+        if (si === currentIdx) img.removeAttribute("aria-hidden");
+        else img.setAttribute("aria-hidden", "true");
+      }
+    });
+
+    dots.forEach((dot, di) => {
+      const active = di === currentIdx;
+      dot.classList.toggle("is-active", active);
+      if (active) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+
+    const item = metaList[currentIdx];
+    if (item) {
+      if (titleEl) titleEl.textContent = item.title;
+      if (specEl) specEl.textContent = item.subtitle;
+      if (linkEl) linkEl.setAttribute("href", item.path);
+    }
+
+    scheduleNext();
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      goTo(currentIdx - 1);
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      goTo(currentIdx + 1);
+    });
+  }
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const target = dot.getAttribute("data-slide-index");
+      goTo(target !== null ? Number(target) : idx);
+    });
+  });
+
+  media.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      goTo(currentIdx - 1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      goTo(currentIdx + 1);
+    }
+  });
+
+  frame.addEventListener("mouseenter", () => {
+    hoverPaused = true;
+    scheduleNext();
+  });
+  frame.addEventListener("mouseleave", () => {
+    hoverPaused = false;
+    scheduleNext();
+  });
+
+  frame.addEventListener("focusin", () => {
+    focusPaused = true;
+    scheduleNext();
+  });
+  frame.addEventListener("focusout", () => {
+    window.setTimeout(() => {
+      if (!frame.contains(document.activeElement)) {
+        focusPaused = false;
+        scheduleNext();
+      }
+    }, 0);
+  });
+
+  media.addEventListener("pointerdown", (e) => {
+    if (e.button && e.button !== 0) return;
+    if (e.target && e.target.closest("a, button")) return;
+    dragActive = true;
+    startX = e.pageX;
+    startY = e.pageY;
+    deltaX = 0;
+    lockAxis = null;
+    scheduleNext();
+  });
+
+  media.addEventListener("pointermove", (e) => {
+    if (!dragActive) return;
+    const dx = e.pageX - startX;
+    const dy = e.pageY - startY;
+    if (!lockAxis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+      lockAxis = Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+      if (lockAxis === "y") {
+        dragActive = false;
+        return;
+      }
+      track.classList.add("is-dragging");
+    }
+    if (lockAxis === "x") {
+      deltaX = dx;
+      const pct = (-currentIdx * 100) + ((dx / Math.max(media.offsetWidth, 1)) * 100);
+      track.style.transform = "translate3d(" + pct + "%, 0, 0)";
+    }
+  });
+
+  function endSwipe() {
+    if (!dragActive) return;
+    const wasX = lockAxis === "x";
+    const moved = deltaX;
+    dragActive = false;
+    lockAxis = null;
+    deltaX = 0;
+    track.classList.remove("is-dragging");
+    if (wasX && moved <= -40) {
+      goTo(currentIdx + 1);
+    } else if (wasX && moved >= 40) {
+      goTo(currentIdx - 1);
+    } else {
+      goTo(currentIdx);
+    }
+  }
+
+  media.addEventListener("pointerup", endSwipe);
+  media.addEventListener("pointercancel", endSwipe);
+
+  document.addEventListener("visibilitychange", scheduleNext);
+  scheduleNext();
+})();
+
+
 
 
