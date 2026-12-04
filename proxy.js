@@ -14,7 +14,13 @@ const legacyRoutes = new Map([
   ["/products/dc-distribution-board", "/products/distribution-box/"],
   ["/products/dc-distribution-board/", "/products/distribution-box/"],
   ["/products/ac-distribution-board", "/products/distribution-box/"],
-  ["/products/ac-distribution-board/", "/products/distribution-box/"]
+  ["/products/ac-distribution-board/", "/products/distribution-box/"],
+  ["/products/automatic-power-factor-correction", "/products/apfc-panel/"],
+  ["/products/automatic-power-factor-correction/", "/products/apfc-panel/"],
+  ["/products/thyristor-based-apfc-panel", "/products/apfc-panel/"],
+  ["/products/thyristor-based-apfc-panel/", "/products/apfc-panel/"],
+  ["/products/pdd-panel", "/products/pdb-panel/"],
+  ["/products/pdd-panel/", "/products/pdb-panel/"]
 ]);
 
 export function proxy(request) {

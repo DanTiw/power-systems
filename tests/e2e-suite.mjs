@@ -612,15 +612,15 @@ harness.test("T1.F7.5", "F7: Zero hardcoded inline border or padding styles in w
   }
 });
 
-// --- Feature F8: Public Site 34 Routes Token Unification ---
-harness.test("T1.F8.1", "F8: getPublicPaths() returns exactly 34 unique canonical route paths", () => {
+// --- Feature F8: Public Site 37 Routes Token Unification ---
+harness.test("T1.F8.1", "F8: getPublicPaths() returns exactly 37 unique canonical route paths", () => {
   const paths = publicSiteModule.getPublicPaths();
   if (!Array.isArray(paths)) throw new Error("getPublicPaths() did not return an array");
-  if (paths.length !== 34) {
-    throw new Error(`getPublicPaths() returned ${paths.length} paths; expected exactly 34`);
+  if (paths.length !== 37) {
+    throw new Error(`getPublicPaths() returned ${paths.length} paths; expected exactly 37`);
   }
   const unique = new Set(paths);
-  if (unique.size !== 34) throw new Error(`getPublicPaths() contains duplicates (${unique.size} unique)`);
+  if (unique.size !== 37) throw new Error(`getPublicPaths() contains duplicates (${unique.size} unique)`);
 });
 
 harness.test("T1.F8.2", "F8: All 11 static marketing pages render successfully with valid HTML", () => {
@@ -638,24 +638,62 @@ harness.test("T1.F8.2", "F8: All 11 static marketing pages render successfully w
     if (!res.body.includes("<main id=\"main\">") || !res.body.includes("</main>")) {
       throw new Error(`Static route ${p} missing <main id="main"> landmark`);
     }
+    if (p === "/") {
+      const topAndBottom = res.body.includes("catalog-view-all-top") && res.body.includes("catalog-view-all-bottom");
+      const btnCount = (res.body.match(/<span>View All Products<\/span>/g) || []).length;
+      if (!topAndBottom || btnCount !== 2 || !res.body.includes("catalog-footer-lead")) {
+        throw new Error("Home page missing top/bottom View All Products buttons or catalog-footer-lead");
+      }
+      if (!res.body.includes("button button-dark card-link") || !res.body.includes("<span>View Specification</span>")) {
+        throw new Error("Home page product cards missing styled View Specification button");
+      }
+      if (!res.body.includes("card-test-highlights") || !res.body.includes("RP-2627-022777") || !res.body.includes("RP-2627-024341")) {
+        throw new Error("Home page Solar power panel card missing Temperature-Rise / Short-Circuit test highlights");
+      }
+      if (!res.body.includes("hero-hardware-showcase") || !res.body.includes("hero-showcase-track")) {
+        throw new Error("Home page missing hero auto-slide product showcase");
+      }
+      const allProductSlugs = publicSiteModule.getPublicPaths().filter((slug) => slug.startsWith("/products/") && slug !== "/products/");
+      for (const slug of allProductSlugs) {
+        if (!res.body.includes(slug)) {
+          throw new Error(`Hero showcase missing slide for ${slug}`);
+        }
+      }
+    }
   }
 });
 
-harness.test("T1.F8.3", "F8: All 12 product datasheet pages render with specification panel", () => {
+harness.test("T1.F8.3", "F8: All 15 product datasheet pages render with specification panel", () => {
   const productPaths = [
     "/products/mcc-panels-manufacturer/", "/products/power-control-centre/",
-    "/products/automatic-mains-failure-panel/", "/products/automatic-power-factor-correction/",
+    "/products/automatic-mains-failure-panel/", "/products/apfc-panel/",
     "/products/variable-frequency-drive-panels/",
     "/products/distribution-box/",
     "/products/low-voltage-panel/", "/products/distribution-panel/",
     "/products/main-lt-panel/", "/products/solar-power-panel/",
-    "/products/thyristor-based-apfc-panel/", "/products/bus-duct/"
+    "/products/bus-duct/", "/products/lt-distribution-box/",
+    "/products/mini-pillar/", "/products/pdb-panel/",
+    "/products/plc-panel/"
   ];
   for (const p of productPaths) {
     const res = publicSiteModule.renderPublicRequest(p);
     if (!res || res.status !== 200) throw new Error(`Product route ${p} returned non-200`);
+    if (/AMF_PANEL\.jpg|MCC-Panel\.png|PCC_PANEL\.jpeg/.test(res.body)) {
+      throw new Error(`Product route ${p} still references deprecated image path`);
+    }
     if (!res.body.includes("product-spec-panel") && !res.body.includes("<dl>")) {
       throw new Error(`Product route ${p} missing technical specification panel`);
+    }
+    if (p === "/products/solar-power-panel/") {
+      const hasSolarTests = res.body.includes("Temperature-Rise Test")
+        && res.body.includes("Short-Circuit Test")
+        && res.body.includes("RP-2627-022777")
+        && res.body.includes("RP-2627-024341")
+        && res.body.includes("product-test-callout")
+        && res.body.includes("/#certifications-quality");
+      if (!hasSolarTests) {
+        throw new Error("Solar power panel missing explicit ERDA Temperature-Rise / Short-Circuit test highlights or certificate link");
+      }
     }
   }
 });
@@ -694,7 +732,13 @@ harness.test("T1.F8.5", "F8: Legacy aliases redirect to canonical paths with 301
     ["/products/string-monitoring-box-manufacturer-in-india/", "/products/"],
     ["/products/disconnect-box/", "/products/"],
     ["/products/dc-distribution-board/", "/products/distribution-box/"],
-    ["/products/ac-distribution-board/", "/products/distribution-box/"]
+    ["/products/ac-distribution-board/", "/products/distribution-box/"],
+    ["/products/automatic-power-factor-correction", "/products/apfc-panel/"],
+    ["/products/automatic-power-factor-correction/", "/products/apfc-panel/"],
+    ["/products/thyristor-based-apfc-panel", "/products/apfc-panel/"],
+    ["/products/thyristor-based-apfc-panel/", "/products/apfc-panel/"],
+    ["/products/pdd-panel", "/products/pdb-panel/"],
+    ["/products/pdd-panel/", "/products/pdb-panel/"]
   ];
   for (const [src, dest] of aliases) {
     const res = publicSiteModule.resolvePublicPath(src);
@@ -726,14 +770,14 @@ harness.test("T1.F8.7", "F8: Unknown path returns 404 status with custom branded
   }
 });
 
-harness.test("T1.F8.8", "F8: Public XML sitemap renders valid <urlset> with all 34 paths", () => {
+harness.test("T1.F8.8", "F8: Public XML sitemap renders valid <urlset> with all 37 paths", () => {
   const sitemap = publicSiteModule.renderSitemap();
   if (!sitemap.startsWith("<?xml") || !sitemap.includes("<urlset")) {
     throw new Error("renderSitemap() did not return valid XML urlset");
   }
   const urlCount = (sitemap.match(/<loc>/g) || []).length;
-  if (urlCount !== 34) {
-    throw new Error(`renderSitemap() contains ${urlCount} URLs, expected exactly 34`);
+  if (urlCount !== 37) {
+    throw new Error(`renderSitemap() contains ${urlCount} URLs, expected exactly 37`);
   }
 });
 
@@ -1085,19 +1129,19 @@ harness.test("T2.STOR.12", "STOR: Number formatting handles string numeric input
 });
 
 // --- Search, Filter & Sorting Extremes (12 tests) ---
-harness.test("T2.SRCH.1", "SRCH: Public catalog search with empty string returns all 12 products", () => {
+harness.test("T2.SRCH.1", "SRCH: Public catalog search with empty string returns all 15 products", () => {
   const page = renderPublicUrl("/products/?q=");
   const countMatch = page.body.match(/<p class="result-count"[^>]*>(\d+)\s+of\s+(\d+)/);
-  if (!countMatch || countMatch[1] !== "12") {
-    throw new Error(`Empty query search returned ${countMatch ? countMatch[1] : 0} products, expected 12`);
+  if (!countMatch || countMatch[1] !== "15") {
+    throw new Error(`Empty query search returned ${countMatch ? countMatch[1] : 0} products, expected 15`);
   }
 });
 
-harness.test("T2.SRCH.2", "SRCH: Public catalog search with whitespace only returns all 12 products", () => {
+harness.test("T2.SRCH.2", "SRCH: Public catalog search with whitespace only returns all 15 products", () => {
   const page = renderPublicUrl("/products/?q=   ");
   const countMatch = page.body.match(/<p class="result-count"[^>]*>(\d+)\s+of\s+(\d+)/);
-  if (!countMatch || countMatch[1] !== "12") {
-    throw new Error(`Whitespace search returned ${countMatch ? countMatch[1] : 0} products, expected 12`);
+  if (!countMatch || countMatch[1] !== "15") {
+    throw new Error(`Whitespace search returned ${countMatch ? countMatch[1] : 0} products, expected 15`);
   }
 });
 
