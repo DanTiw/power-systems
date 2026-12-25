@@ -455,7 +455,6 @@ function setImageSource(img, src, srcset) {
   const emailInput = document.getElementById("businessEmail");
   const phoneInput = document.getElementById("contactNumber");
   const inquiryForSelect = document.getElementById("inquiryFor");
-  const submitBtn = document.getElementById("enquiry-submit-btn");
   const statusBanner = document.getElementById("form-status-banner");
 
   const fields = [
@@ -583,7 +582,7 @@ function setImageSource(img, src, srcset) {
       return;
     }
 
-    // No delivery backend exists, so draft the enquiry in the visitor's email app
+    // No delivery backend exists, so draft the enquiry in the visitor's WhatsApp or email app
     const subject = "Project enquiry: " + inquiryVal + " - " + companyVal;
     const body = [
       "Full Name: " + nameVal,
@@ -592,12 +591,35 @@ function setImageSource(img, src, srcset) {
       "Contact Number: " + phoneVal,
       "Inquiry For: " + inquiryVal
     ].join("\r\n");
-    window.location.href = "mailto:sales@powermetal.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    const viaWhatsApp = e.submitter?.value === "whatsapp";
+    const email = form.dataset.email;
+    const url = viaWhatsApp
+      ? form.dataset.whatsappUrl + "?text=" + encodeURIComponent("Hello Power Metal Works, here is my enquiry.\r\n" + body)
+      : "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+    if (viaWhatsApp) {
+      // Opened synchronously so the browser treats it as part of the click
+      const opened = window.open(url, "_blank");
+      if (opened) opened.opener = null;
+      else window.location.href = url;
+    } else {
+      window.location.href = url;
+    }
 
     if (statusBanner) {
+      const app = viaWhatsApp ? "WhatsApp" : "your email app";
+      const lead = document.createElement("strong");
+      lead.textContent = "Your enquiry is not sent yet.";
+      const link = document.createElement("a");
+      link.href = url;
+      link.textContent = viaWhatsApp ? "open the WhatsApp draft" : "email " + email;
+      if (viaWhatsApp) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
       statusBanner.className = "form-status-banner is-info";
       statusBanner.hidden = false;
-      statusBanner.innerHTML = "<strong>Your enquiry is not sent yet.</strong> Your email app should open with the enquiry drafted. It reaches us only after you send that email. If nothing opens, email <a href=\"mailto:sales@powermetal.com\">sales@powermetal.com</a> directly.";
+      statusBanner.replaceChildren(lead, " It is only drafted. It reaches us after you press send in " + app + ". If nothing opens, ", link, ".");
       statusBanner.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   });

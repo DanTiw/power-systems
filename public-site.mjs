@@ -1,5 +1,5 @@
 import { imageInfo, imgTag } from "./site-images.mjs";
-import { contentUpdated, productContent, articleContent, staticContent, comparisonTables } from "./site-content.mjs";
+import { company, contentUpdated, productContent, articleContent, staticContent, comparisonTables } from "./site-content.mjs";
 
 const PUBLIC_ORIGIN = (process.env.PUBLIC_ORIGIN || "").replace(/\/$/, "");
 
@@ -893,8 +893,29 @@ function header(activePath) {
   return "<a class=\"skip-link\" href=\"#main\">Skip to main content</a><div class=\"site-shell\"><div class=\"utility-bar\"><div class=\"container utility-inner\"><span class=\"utility-branding\"><span class=\"status-beacon\" aria-hidden=\"true\"><i class=\"beacon-core\"></i></span><span class=\"utility-pride-badge\">INDUSTRIAL SYSTEMS</span><strong>Power Metal Works</strong><span class=\"utility-separator\">/</span><span>IS / IEC 61439 · ERDA Tested</span></span><a class=\"utility-workspace-link\" href=\"/workspace/\">Warehouse demo</a></div></div><header class=\"site-header\"><div class=\"container header-inner\"><a class=\"wordmark\" href=\"/\" aria-label=\"Power Metal Works home\">" + imgTag("/IMG/LOGO.webp", { alt: "Power Metal Works Logo", className: "brand-logo", sizes: "38px", lazy: false }) + "<span class=\"brand-name\">Power Metal Works<span class=\"wordmark-dot\">.</span></span></a><button class=\"menu-toggle\" type=\"button\" aria-label=\"Open navigation\" aria-expanded=\"false\" aria-controls=\"site-nav\"><span class=\"menu-bar\"></span><span class=\"menu-bar\"></span></button><nav class=\"site-nav\" id=\"site-nav\" aria-label=\"Main navigation\">" + links + "</nav></div></header>";
 }
 
+const GENERAL_MESSAGE = "Hello Power Metal Works, I would like to discuss an electrical panel requirement. Please get in touch.";
+const GENERAL_SUBJECT = "Electrical panel enquiry";
+
+const WHATSAPP_ICON_SVG = "<svg class=\"whatsapp-icon\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 21l1.65-4.8A9 9 0 1 1 8 19.4z\"/><path d=\"M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2.3-1.1-.9 1c-1.2-.5-2.1-1.4-2.6-2.6l1-.9L10.6 7.5z\"/></svg>";
+
+function mailtoHref(subject, body) {
+  return escapeHtml("mailto:" + company.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body));
+}
+
+function whatsappHref(text) {
+  return escapeHtml(company.whatsappUrl + "?text=" + encodeURIComponent(text));
+}
+
+function whatsappLink(message, className, label) {
+  return "<a class=\"" + className + "\" href=\"" + whatsappHref(message) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + WHATSAPP_ICON_SVG + "<span>" + escapeHtml(label) + "</span></a>";
+}
+
+function emailLink(subject, message, className, label) {
+  return "<a class=\"" + className + "\" href=\"" + mailtoHref(subject, message) + "\"><span>" + escapeHtml(label) + "</span></a>";
+}
+
 function footer() {
-  return "<footer class=\"site-footer\"><div class=\"container footer-main\"><div class=\"footer-brand\"><a class=\"wordmark wordmark-light\" href=\"/\" aria-label=\"Power Metal Works home\">" + imgTag("/IMG/LOGO.webp", { alt: "Power Metal Works Logo", className: "brand-logo", sizes: "38px" }) + "<span class=\"brand-name\">Power Metal Works<span class=\"wordmark-dot\">.</span></span></a><p>Engineering reliable power systems for industrial, solar, DISCOM, and infrastructure projects across industrial markets. Part of the Industrial Systems Division.</p><div class=\"footer-badges\" aria-hidden=\"true\"><span>ISO 9001:2015 (Cert 26MEQY80)</span><span>IEC 61439 COMPLIANT</span><span>ERDA TESTED (3600A / 800V)</span><span>FORM 4B SEGREGATION</span></div></div><div class=\"footer-links\"><strong>Explore</strong><a href=\"/products/\">Products</a><a href=\"/manufacturing-and-capabilities/\">Capabilities</a><a href=\"/about-vanguard-power-systems/\">About Power Metal Works</a><a href=\"/electrical-panels-blog/\">Insights</a><a href=\"/faqs/\">FAQs</a><a href=\"/careers/\">Careers</a></div><div class=\"footer-contact\"><strong>Project Enquiries</strong><p>Email <a href=\"mailto:sales@powermetal.com\">sales@powermetal.com</a> with your project requirements.</p><a class=\"footer-cta-link\" href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Contact the sales team</a></div></div><div class=\"container footer-bottom\"><span>&copy; Power Metal Works · Industrial Systems Division · Switchgear Engineering</span><span>Public company information · <a href=\"/workspace/\">Demo workspace</a></span></div></footer></div>";
+  return "<footer class=\"site-footer\"><div class=\"container footer-main\"><div class=\"footer-brand\"><a class=\"wordmark wordmark-light\" href=\"/\" aria-label=\"Power Metal Works home\">" + imgTag("/IMG/LOGO.webp", { alt: "Power Metal Works Logo", className: "brand-logo", sizes: "38px" }) + "<span class=\"brand-name\">Power Metal Works<span class=\"wordmark-dot\">.</span></span></a><p>Engineering reliable power systems for industrial, solar, DISCOM, and infrastructure projects across industrial markets. Part of the Industrial Systems Division.</p><div class=\"footer-badges\" aria-hidden=\"true\"><span>ISO 9001:2015 (Cert 26MEQY80)</span><span>IEC 61439 COMPLIANT</span><span>ERDA TESTED (3600A / 800V)</span><span>FORM 4B SEGREGATION</span></div></div><div class=\"footer-links\"><strong>Explore</strong><a href=\"/products/\">Products</a><a href=\"/manufacturing-and-capabilities/\">Capabilities</a><a href=\"/about-vanguard-power-systems/\">About Power Metal Works</a><a href=\"/electrical-panels-blog/\">Insights</a><a href=\"/faqs/\">FAQs</a><a href=\"/careers/\">Careers</a></div><div class=\"footer-contact\"><strong>Project Enquiries</strong><p>Message or email us with your project requirements.</p>" + whatsappLink(GENERAL_MESSAGE, "footer-contact-link", "WhatsApp " + company.whatsappDisplay) + emailLink(GENERAL_SUBJECT, GENERAL_MESSAGE, "footer-contact-link", "Email " + company.email) + "<a class=\"footer-cta-link\" href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Contact the sales team</a></div></div><div class=\"container footer-bottom\"><span>&copy; Power Metal Works · Industrial Systems Division · Switchgear Engineering</span><span>Public company information · <a href=\"/workspace/\">Demo workspace</a></span></div></footer></div>";
 }
 
 const productImageMap = {
@@ -1210,6 +1231,8 @@ function linkList(heading, pages) {
 }
 
 function renderProduct(product) {
+  const productName = product.shortTitle.replace(/panel$/i, "$&s");
+  const productMessage = "Hello Power Metal Works, I am interested in your " + productName + ". Please share details and a quotation.";
   const related = productData.filter((item) => item.path !== product.path && item.family === product.family).slice(0, 3);
   const verifiedTests = Array.isArray(product.verifiedTests) ? product.verifiedTests : [];
   const verifiedTestLabels = new Set(verifiedTests.map((t) => t.label));
@@ -1296,7 +1319,7 @@ function renderProduct(product) {
     + "</div>"
   ) : "";
 
-  return "<main id=\"main\"><section class=\"product-hero\"><div class=\"container product-hero-grid\"><div class=\"product-copy\"><p class=\"product-family-crumbs\"><a href=\"/products/\">Products</a><span aria-hidden=\"true\">/</span>" + escapeHtml(product.family) + "</p><h1>" + escapeHtml(product.title) + "</h1><p class=\"product-lead\">" + escapeHtml(product.summary) + "</p>" + heroTestCalloutHtml + "<a class=\"button button-dark\" href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Discuss your application</a><p class=\"product-proof\">Project-specific configuration · Power Metal Works</p></div>" + galleryHtml + "</div></section><div class=\"container breadcrumb-row\"><a href=\"/\">Home</a><span aria-hidden=\"true\">/</span><a href=\"/products/\">Products</a><span aria-hidden=\"true\">/</span><span aria-current=\"page\">" + escapeHtml(product.shortTitle) + "</span></div><section class=\"section-block product-detail\"><div class=\"container product-detail-grid\"><div class=\"product-overview\"><h2>Engineering Purpose &amp; System Architecture</h2><p class=\"answer-box\">" + escapeHtml(content.answer) + "</p>" + overviewHtml + overviewPointsHtml + "<p class=\"catalog-note-inline\">Confirm current specifications and available configurations with the engineering team.</p><div class=\"application-list\"><h3>Applications &amp; Use Cases</h3><ul>" + product.applications.map((item) => "<li>" + escapeHtml(item) + "</li>").join("") + "</ul></div></div><div class=\"product-spec-panel\" id=\"technical-schedule\"><div class=\"spec-panel-head\"><span>TECHNICAL SCHEDULE</span><span>" + escapeHtml(product.mark) + "</span></div><h2>Verified Specifications</h2><dl>" + specs + "</dl>" + specCertBannerHtml + "<p>Confirm all ratings against the approved project specification.</p></div><div class=\"feature-panel\"><h2>Key Features &amp; Benefits</h2><ul class=\"feature-list\">" + features + "</ul></div></div></section>" + extraHtml + (related.length ? "<section class=\"related-section\"><div class=\"container\"><div class=\"section-heading\"><div><h2>Explore related solutions.</h2></div><a class=\"text-link\" href=\"/products/\">View all products</a></div><div class=\"catalog-grid related-grid\">" + related.map((item) => renderProductCard(item)).join("") + "</div></div></section>" : "") + lightboxHtml + "</main>";
+  return "<main id=\"main\"><section class=\"product-hero\"><div class=\"container product-hero-grid\"><div class=\"product-copy\"><p class=\"product-family-crumbs\"><a href=\"/products/\">Products</a><span aria-hidden=\"true\">/</span>" + escapeHtml(product.family) + "</p><h1>" + escapeHtml(product.title) + "</h1><p class=\"product-lead\">" + escapeHtml(product.summary) + "</p>" + heroTestCalloutHtml + "<div class=\"contact-actions\"><a class=\"button button-dark\" href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Discuss your application</a>" + whatsappLink(productMessage, "button button-line", "WhatsApp") + emailLink("Quotation request: " + productName, productMessage, "button button-line", "Email") + "</div><p class=\"product-proof\">Project-specific configuration · Power Metal Works</p></div>" + galleryHtml + "</div></section><div class=\"container breadcrumb-row\"><a href=\"/\">Home</a><span aria-hidden=\"true\">/</span><a href=\"/products/\">Products</a><span aria-hidden=\"true\">/</span><span aria-current=\"page\">" + escapeHtml(product.shortTitle) + "</span></div><section class=\"section-block product-detail\"><div class=\"container product-detail-grid\"><div class=\"product-overview\"><h2>Engineering Purpose &amp; System Architecture</h2><p class=\"answer-box\">" + escapeHtml(content.answer) + "</p>" + overviewHtml + overviewPointsHtml + "<p class=\"catalog-note-inline\">Confirm current specifications and available configurations with the engineering team.</p><div class=\"application-list\"><h3>Applications &amp; Use Cases</h3><ul>" + product.applications.map((item) => "<li>" + escapeHtml(item) + "</li>").join("") + "</ul></div></div><div class=\"product-spec-panel\" id=\"technical-schedule\"><div class=\"spec-panel-head\"><span>TECHNICAL SCHEDULE</span><span>" + escapeHtml(product.mark) + "</span></div><h2>Verified Specifications</h2><dl>" + specs + "</dl>" + specCertBannerHtml + "<p>Confirm all ratings against the approved project specification.</p></div><div class=\"feature-panel\"><h2>Key Features &amp; Benefits</h2><ul class=\"feature-list\">" + features + "</ul></div></div></section>" + extraHtml + (related.length ? "<section class=\"related-section\"><div class=\"container\"><div class=\"section-heading\"><div><h2>Explore related solutions.</h2></div><a class=\"text-link\" href=\"/products/\">View all products</a></div><div class=\"catalog-grid related-grid\">" + related.map((item) => renderProductCard(item)).join("") + "</div></div></section>" : "") + lightboxHtml + "</main>";
 }
 
 function renderArticlesList(category, title, description) {
@@ -1427,9 +1450,9 @@ function renderContact() {
     + "<div class=\"enquiry-card\">"
     + "<div class=\"enquiry-card-header\">"
     + "<h2>Send Your Project Requirements</h2>"
-    + "<p>Complete the form to prepare an email with your requirements, then send it from your email app. Attach your single-line diagram and load specifications to that email.</p>"
+    + "<p>Complete the form to draft your requirements in WhatsApp or your email app, then press send there. Attach your single-line diagram and load specifications to that message.</p>"
     + "</div>"
-    + "<form id=\"sales-enquiry-form\" class=\"enquiry-form\" novalidate>"
+    + "<form id=\"sales-enquiry-form\" class=\"enquiry-form\" data-email=\"" + escapeHtml(company.email) + "\" data-whatsapp-url=\"" + escapeHtml(company.whatsappUrl) + "\" novalidate>"
     + "<div id=\"form-status-banner\" class=\"form-status-banner\" role=\"status\" aria-live=\"polite\" hidden></div>"
     + "<div class=\"form-row-2\">"
     + "<div class=\"form-group\">"
@@ -1468,10 +1491,9 @@ function renderContact() {
     + "<span class=\"field-error\" id=\"inquiryFor-error\" role=\"alert\"></span>"
     + "</div>"
     + "<div class=\"form-actions\">"
-    + "<button type=\"submit\" id=\"enquiry-submit-btn\" class=\"button button-dark enquiry-submit-btn\">"
-    + "<span class=\"btn-spinner\" aria-hidden=\"true\"></span>"
-    + "<span class=\"btn-label\">Prepare Email Enquiry</span>"
-    + "</button>"
+    // Email comes first so that it is the default button when the visitor presses Enter.
+    + "<button type=\"submit\" name=\"channel\" value=\"email\" id=\"enquiry-submit-btn\" class=\"button button-dark enquiry-submit-btn\"><span class=\"btn-label\">Send via Email</span></button>"
+    + "<button type=\"submit\" name=\"channel\" value=\"whatsapp\" class=\"button button-line enquiry-submit-btn\">" + WHATSAPP_ICON_SVG + "<span class=\"btn-label\">Send via WhatsApp</span></button>"
     + "</div>"
     + "</form>"
     + "</div>"
@@ -1479,8 +1501,9 @@ function renderContact() {
     + "<aside class=\"contact-aside-column\">"
     + "<div class=\"direct-email-card\">"
     + "<span class=\"direct-email-badge\">DIRECT SALES DESK</span>"
-    + "<h3>Prefer email?</h3>"
-    + "<p>Contact our sales team directly at: <a class=\"direct-email-link\" href=\"mailto:sales@powermetal.com\">sales@powermetal.com</a></p>"
+    + "<h3>Prefer to contact us directly?</h3>"
+    + "<p>WhatsApp: <strong>" + escapeHtml(company.whatsappDisplay) + "</strong><br>Email: <strong class=\"contact-address\">" + escapeHtml(company.email) + "</strong></p>"
+    + "<div class=\"contact-actions\">" + whatsappLink(GENERAL_MESSAGE, "button button-line", "WhatsApp us") + emailLink(GENERAL_SUBJECT, GENERAL_MESSAGE, "button button-dark", "Email us") + "</div>"
     + "<p class=\"direct-email-sub\">Share your single-line diagram (SLD), equipment specifications, or tender bill of quantities (BOQ) directly for an expedited technical review.</p>"
     + "</div>"
     + "<div class=\"sales-scope-card\">"

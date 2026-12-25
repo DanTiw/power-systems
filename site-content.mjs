@@ -1,7 +1,10 @@
 export const company = {
   name: "Power Metal Works",
   description: "Power Metal Works designs and manufactures low-voltage switchgear, solar electrical panels, and distribution and protection systems for industrial, commercial, infrastructure and renewable energy projects.",
-  email: "sales@powermetal.com"
+  email: "powermetalworks02@gmail.com",
+  whatsapp: "919890015177",
+  whatsappDisplay: "+91 98900 15177",
+  whatsappUrl: "https://wa.me/919890015177"
 };
 
 export const contentUpdated = "2026-12-25";

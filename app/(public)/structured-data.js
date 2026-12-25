@@ -34,7 +34,13 @@ function organization(page) {
     url: absolute("/"),
     logo: absolute("/IMG/LOGO.webp"),
     description: company.description,
-    email: company.email
+    email: company.email,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      telephone: `+${company.whatsapp}`,
+      email: company.email
+    }
   };
   // Only claim the ISO certificate on pages that actually show it.
   if (page.bodyHtml.includes("id=\"certifications-quality\"")) {

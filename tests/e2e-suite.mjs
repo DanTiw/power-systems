@@ -882,7 +882,7 @@ harness.test("T1.F11.1", "F11: Exactly 0 personal email addresses in source file
     const content = readProjectFile(f);
     if (!content) continue;
     const matches = findMatches(content, /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g)
-      .filter(m => m[0] !== "sales@powermetal.com" && m[0] !== "name@company.com");
+      .filter(m => m[0] !== "powermetalworks02@gmail.com" && m[0] !== "name@company.com");
     if (matches.length > 0) {
       throw new Error(`Found personal email address in ${f}: ${matches[0][0]}`);
     }
@@ -929,7 +929,7 @@ harness.test("T1.F11.4", "F11: Exactly 0 external HTTP/HTTPS network calls or ex
 harness.test("T1.F11.5", "F11: Verified official contact channel present on Contact, and privacy notice on Careers", () => {
   const contact = publicSiteModule.renderPublicRequest("/contact-us-electrical-panel-manufacturer-in-india/");
   const careers = publicSiteModule.renderPublicRequest("/careers/");
-  if (!contact.body.includes("sales@powermetal.com") && !contact.body.includes("sales-enquiry-form")) {
+  if (!contact.body.includes("powermetalworks02@gmail.com") && !contact.body.includes("sales-enquiry-form")) {
     throw new Error("Contact page missing sales enquiry options");
   }
   if (!careers.body.includes("omitted") && !careers.body.includes("no live")) {
@@ -1632,7 +1632,7 @@ harness.test("T3.INT.11", "INT: F8 ↔ F9: SCADA console on home page operates w
 
 harness.test("T3.INT.12", "INT: F8 ↔ F11: Public contact page provides Sales Enquiry Form and official sales email", () => {
   const contact = publicSiteModule.renderPublicRequest("/contact-us-electrical-panel-manufacturer-in-india/");
-  if (!contact.body.includes("sales@powermetal.com")) {
+  if (!contact.body.includes("powermetalworks02@gmail.com")) {
     throw new Error("Official sales email not found on contact page");
   }
   if (!contact.body.includes("sales-enquiry-form")) {
@@ -1695,7 +1695,7 @@ harness.test("T4.SCN.1", "SCN 1: EPC Tender Engineer Switchgear Specification Fl
     throw new Error("Contact page missing sales enquiry form");
   }
   // Step 6: Verify direct sales email link
-  if (!contact.body.includes("mailto:sales@powermetal.com")) {
+  if (!contact.body.includes("mailto:powermetalworks02@gmail.com")) {
     throw new Error("Direct sales email missing from contact page");
   }
 });

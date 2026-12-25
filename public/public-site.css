@@ -2823,10 +2823,13 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; word-break: break-wo
   pointer-events: none;
 }
 .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 10px;
 }
 .enquiry-submit-btn {
-  width: 100%;
+  flex: 1 1 200px;
   min-height: 52px;
   font-size: 13px;
   letter-spacing: .04em;
@@ -3237,6 +3240,27 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; word-break: break-wo
 }
 .footer-links a:hover, .footer-contact a:hover, .footer-bottom a:hover { color: var(--pub-saffron); }
 .footer-contact p { margin: 0; color: var(--ink-dark-secondary); font-size: 12px; line-height: 1.7; }
+.footer-contact-link {
+  display: inline-flex;
+  min-height: 44px;
+  max-width: 100%;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.contact-actions .button { flex: 0 1 auto; }
+.button-line {
+  border-color: var(--pub-copper);
+  color: var(--pub-peacock-obsidian);
+  background: transparent;
+}
+.button-line:hover {
+  color: var(--pub-copper);
+  background: var(--surface-recessed);
+}
+.whatsapp-icon { flex: none; }
+.contact-address { overflow-wrap: anywhere; }
 .footer-cta-link {
   display: inline-flex;
   align-items: center;
