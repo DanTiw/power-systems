@@ -41,6 +41,5 @@ The crawl recorded 33 public URLs. The Next.js App Router renders 27 canonical p
 ## Indexing boundaries
 
 - Public company, catalog, article, and category routes have canonical URLs, page titles, descriptions, Open Graph metadata, and sitemap entries.
-- The path `/workspace/` is a separate Next.js route group with `noindex` metadata and an `X-Robots-Tag` response header. The sitemap omits this route. The route remains accessible without authentication because this repository has no authentication service. The `noindex` metadata prevents search indexing, but it does not restrict HTTP access.
 - Query searches on `/products/?q=...` render on the server. Search variants are not separate sitemap entries.
 - The captured files in `website-capture/` remain archival references. The redesign does not reuse their downloaded assets.

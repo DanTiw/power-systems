@@ -192,6 +192,13 @@ if (sldBreakerBtn && sldConsole) {
   });
 }
 
+// srcset takes priority over src, so both must change together
+function setImageSource(img, src, srcset) {
+  if (srcset) img.setAttribute("srcset", srcset);
+  else img.removeAttribute("srcset");
+  img.setAttribute("src", src);
+}
+
 // Product Detail Image Gallery Slider & Catalog Card Sliders
 (function initProductSliders() {
   if (typeof document === "undefined") return;
@@ -227,6 +234,13 @@ if (sldBreakerBtn && sldConsole) {
       slides = [mainImg.getAttribute("src")];
     }
 
+    let srcsets = [];
+    try {
+      srcsets = JSON.parse(gallery.getAttribute("data-srcsets") || "[]");
+    } catch {
+      srcsets = [];
+    }
+
     function syncThumbButtons(list, target) {
       list.forEach((b, bi) => {
         const active = bi === target;
@@ -241,12 +255,12 @@ if (sldBreakerBtn && sldConsole) {
       const total = slides.length;
       const target = ((idx % total) + total) % total;
       gallery.setAttribute("data-slide-index", String(target));
-      mainImg.src = slides[target];
+      setImageSource(mainImg, slides[target], srcsets[target]);
       if (counter) counter.textContent = (target + 1) + " / " + total;
       syncThumbButtons(thumbs, target);
 
       if (lightboxImg) {
-        lightboxImg.src = slides[target];
+        setImageSource(lightboxImg, slides[target], srcsets[target]);
         lightboxImg.alt = productShortTitle + (total > 1 ? " — photo " + (target + 1) + " of " + total : " full view");
       }
       if (lightboxCounter) lightboxCounter.textContent = (target + 1) + " / " + total;
@@ -382,12 +396,18 @@ if (sldBreakerBtn && sldConsole) {
       slides = [];
     }
     if (slides.length < 2 || !img) return;
+    let srcsets = [];
+    try {
+      srcsets = JSON.parse(box.getAttribute("data-srcsets") || "[]");
+    } catch {
+      srcsets = [];
+    }
 
     function setCardSlide(idx) {
       const total = slides.length;
       const target = ((idx % total) + total) % total;
       box.setAttribute("data-slide-index", String(target));
-      img.src = slides[target];
+      setImageSource(img, slides[target], srcsets[target]);
       if (counter) counter.textContent = (target + 1) + " / " + total;
       dots.forEach((d, di) => d.classList.toggle("is-active", di === target));
     }
@@ -435,7 +455,6 @@ if (sldBreakerBtn && sldConsole) {
   const emailInput = document.getElementById("businessEmail");
   const phoneInput = document.getElementById("contactNumber");
   const inquiryForSelect = document.getElementById("inquiryFor");
-  const submitBtn = document.getElementById("enquiry-submit-btn");
   const statusBanner = document.getElementById("form-status-banner");
 
   const fields = [
@@ -483,7 +502,7 @@ if (sldBreakerBtn && sldConsole) {
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const PHONE_REGEX = /^[\+]?[(]?[0-9]{1,4}[)]?[-\s\./0-9]{6,16}$/;
 
-  form.addEventListener("submit", async (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
     let hasError = false;
     let firstInvalidInput = null;
@@ -563,47 +582,45 @@ if (sldBreakerBtn && sldConsole) {
       return;
     }
 
-    // Enter Loading State
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.classList.add("is-loading");
-      const label = submitBtn.querySelector(".btn-label");
-      if (label) label.textContent = "Submitting Enquiry...";
+    // No delivery backend exists, so draft the enquiry in the visitor's WhatsApp or email app
+    const subject = "Project enquiry: " + inquiryVal + " - " + companyVal;
+    const body = [
+      "Full Name: " + nameVal,
+      "Company Name: " + companyVal,
+      "Business Email: " + emailVal,
+      "Contact Number: " + phoneVal,
+      "Inquiry For: " + inquiryVal
+    ].join("\r\n");
+    const viaWhatsApp = e.submitter?.value === "whatsapp";
+    const email = form.dataset.email;
+    const url = viaWhatsApp
+      ? form.dataset.whatsappUrl + "?text=" + encodeURIComponent("Hello Power Metal Works, here is my enquiry.\r\n" + body)
+      : "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+    if (viaWhatsApp) {
+      // Opened synchronously so the browser treats it as part of the click
+      const opened = window.open(url, "_blank");
+      if (opened) opened.opener = null;
+      else window.location.href = url;
+    } else {
+      window.location.href = url;
     }
+
     if (statusBanner) {
-      statusBanner.hidden = true;
-    }
-
-    try {
-      // Simulated processing delay for realistic user feedback
-      await new Promise((resolve) => setTimeout(resolve, 800));
-
-      // Show success state
-      if (statusBanner) {
-        statusBanner.className = "form-status-banner is-success";
-        statusBanner.hidden = false;
-        statusBanner.innerHTML = "<strong>Enquiry Submitted Successfully!</strong> Thank you for contacting Power Metal Works. Our sales engineering team has received your details and will get in touch to understand your needs and assist you with the right solution.";
+      const app = viaWhatsApp ? "WhatsApp" : "your email app";
+      const lead = document.createElement("strong");
+      lead.textContent = "Your enquiry is not sent yet.";
+      const link = document.createElement("a");
+      link.href = url;
+      link.textContent = viaWhatsApp ? "open the WhatsApp draft" : "email " + email;
+      if (viaWhatsApp) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
       }
-
-      // Reset form
-      form.reset();
-      fields.forEach((f) => clearError(f));
-
-      // Scroll smoothly to success banner
-      statusBanner?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    } catch (err) {
-      if (statusBanner) {
-        statusBanner.className = "form-status-banner is-error";
-        statusBanner.hidden = false;
-        statusBanner.innerHTML = "<strong>Submission Error:</strong> Unable to deliver enquiry at this time. Please reach our sales team directly at <a href=\"mailto:sales@powermetal.com\">sales@powermetal.com</a>.";
-      }
-    } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.classList.remove("is-loading");
-        const label = submitBtn.querySelector(".btn-label");
-        if (label) label.textContent = "Submit Enquiry";
-      }
+      statusBanner.className = "form-status-banner is-info";
+      statusBanner.hidden = false;
+      statusBanner.replaceChildren(lead, " It is only drafted. It reaches us after you press send in " + app + ". If nothing opens, ", link, ".");
+      statusBanner.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   });
 })();
@@ -636,7 +653,7 @@ if (sldBreakerBtn && sldConsole) {
       certNumber: "26MEQY80",
       authority: "Magnitude Management Services Pvt. Ltd. (MMS / EGAC / IAF)",
       scope: "Design, Manufacturing, Assembly, Testing, Supply, and Installation of L.T. Panels & Cable Trays",
-      image: "/IMG/CERT_ISO_9001_2015.png",
+      image: "/IMG/CERT_ISO_9001_2015.webp",
       alt: "Power Metal Works ISO 9001:2015 Certificate of Registration 26MEQY80"
     },
     "erda-temp-rise-3600a": {
@@ -646,7 +663,7 @@ if (sldBreakerBtn && sldConsole) {
       certNumber: "RP-2627-022777 (ULR-NABLT0726GJ188032600000652)",
       authority: "Electrical Research and Development Association (ERDA), Vadodara",
       scope: "Temperature-Rise Limits (Cl. 10.10) & Complete Assembly Verification (Cl. 10.10.2.3.5) on 800 V, 3600 A Solar Panel",
-      image: "/IMG/CERT_ERDA_TEMP_RISE_3600A.png",
+      image: "/IMG/CERT_ERDA_TEMP_RISE_3600A.webp",
       alt: "ERDA Electrical Test Report RP-2627-022777 Temperature-Rise Verification for 800 V 3600 A Solar Panel"
     },
     "erda-short-circuit-3600a": {
@@ -656,7 +673,7 @@ if (sldBreakerBtn && sldConsole) {
       certNumber: "RP-2627-024341 (ULR-NABLT0726GJ188032600001269)",
       authority: "Electrical Research and Development Association (ERDA), Vadodara",
       scope: "Short-Circuit Withstand Strength Test on Main/Vertical Busbars (Cl. 10.11.5.3.3) & Protective Circuit (Cl. 10.5.3.5 & 10.11.5.6) on 800 V AC, 3600 A Solar LT Panel",
-      image: "/IMG/CERT_ERDA_SHORT_CIRCUIT_3600A.png",
+      image: "/IMG/CERT_ERDA_SHORT_CIRCUIT_3600A.webp",
       alt: "ERDA Electrical Test Report RP-2627-024341 Short-Circuit Withstand Strength Verification for 800 V AC 3600 A Solar LT Panel"
     }
   };
@@ -698,7 +715,12 @@ if (sldBreakerBtn && sldConsole) {
     if (modalScope) modalScope.innerHTML = "<strong>Scope:</strong> " + cert.scope;
 
     if (modalImg) {
-      modalImg.src = cert.image;
+      const thumb = activeTriggerBtn?.querySelector("img");
+      ["width", "height"].forEach((name) => {
+        const value = thumb?.getAttribute(name);
+        if (value) modalImg.setAttribute(name, value);
+      });
+      setImageSource(modalImg, cert.image, thumb?.getAttribute("srcset"));
       modalImg.alt = cert.alt || cert.title;
     }
 
@@ -713,7 +735,10 @@ if (sldBreakerBtn && sldConsole) {
     if (!modal || modal.hidden) return;
     modal.hidden = true;
     document.body.classList.remove("cert-modal-open");
-    if (modalImg) modalImg.src = "";
+    if (modalImg) {
+      modalImg.removeAttribute("srcset");
+      modalImg.removeAttribute("src");
+    }
     if (activeTriggerBtn && typeof activeTriggerBtn.focus === "function") {
       activeTriggerBtn.focus();
     }
@@ -782,7 +807,10 @@ if (sldBreakerBtn && sldConsole) {
   // Print Subsystem Interceptor: Strip certificate images before print renderer captures DOM
   window.addEventListener("beforeprint", () => {
     document.querySelectorAll(".cert-modal-img, .cert-img").forEach((img) => {
-      img.dataset.origSrc = img.src;
+      if (!img.getAttribute("src")) return;
+      img.dataset.origSrc = img.getAttribute("src");
+      img.dataset.origSrcset = img.getAttribute("srcset") || "";
+      img.removeAttribute("srcset");
       img.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60'%3E%3Ctext y='30' font-size='14' fill='%23900' font-family='sans-serif' font-weight='bold'%3EPRINTING PROHIBITED%3C/text%3E%3C/svg%3E";
     });
   });
@@ -790,8 +818,9 @@ if (sldBreakerBtn && sldConsole) {
   window.addEventListener("afterprint", () => {
     document.querySelectorAll(".cert-modal-img, .cert-img").forEach((img) => {
       if (img.dataset.origSrc) {
-        img.src = img.dataset.origSrc;
+        setImageSource(img, img.dataset.origSrc, img.dataset.origSrcset);
         delete img.dataset.origSrc;
+        delete img.dataset.origSrcset;
       }
     });
   });
@@ -854,8 +883,15 @@ if (sldBreakerBtn && sldConsole) {
     }, AUTO_MS);
   }
 
+  function preload(idx) {
+    const img = slides[idx]?.querySelector("img");
+    if (img) img.loading = "eager";
+  }
+
   function goTo(idx) {
     currentIdx = ((idx % total) + total) % total;
+    preload(currentIdx);
+    preload((currentIdx + 1) % total);
     frame.setAttribute("data-slide-index", String(currentIdx));
     track.style.transform = "translate3d(" + (-currentIdx * 100) + "%, 0, 0)";
     if (counterEl) counterEl.textContent = (currentIdx + 1) + " / " + total;
@@ -884,6 +920,9 @@ if (sldBreakerBtn && sldConsole) {
 
     scheduleNext();
   }
+
+  if (document.readyState === "complete") preload(1);
+  else window.addEventListener("load", () => preload(1), { once: true });
 
   if (prevBtn) {
     prevBtn.addEventListener("click", (e) => {

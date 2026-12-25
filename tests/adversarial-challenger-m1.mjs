@@ -9,20 +9,17 @@
  *    contrast table, typography scale, 4px grid, signature move, 8-state component matrix, 10-rule slop checklist,
  *    34-view baseline audit log, verification commands).
  * 2. 0 raw hex color codes in public-site.css and public/public-site.css.
- * 3. 0 backdrop-filter (blur or any other) calls in styles.css, public-site.css, and public/public-site.css.
+ * 3. 0 backdrop-filter (blur or any other) calls in public-site.css and public/public-site.css.
  * 4. Byte-for-byte identity and SHA256 match between public-site.css and public/public-site.css.
- * 5. OKLCH token foundation and backward-compatibility aliases in styles.css.
- * 6. Numeric alignment (.numeric with right-aligned tabular-nums) in styles.css.
- * 7. Suppression of quarter-circle gradient blob in styles.css (.kpi-card::after).
- * 8. CSS syntactic soundness (balanced braces, zero dangling vendor prefixes).
- * 9. Hermetic integrity: website-capture untouched, STORAGE_KEY intact.
- * 10. Next.js 16 Turbopack production build (33 static pages) and node --check validation.
+ * 5. OKLCH token foundation and backward-compatibility aliases in public-site.css.
+ * 6. CSS syntactic soundness (balanced braces, zero dangling vendor prefixes).
+ * 7. Hermetic integrity: website-capture untouched.
+ * 8. Next.js 16 Turbopack production build (33 static pages) and node --check validation.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import vm from 'node:vm';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -217,7 +214,7 @@ assertTest('DESIGN.md', 'Section 5 documents physical switchgear Signature Move 
   }
 });
 
-assertTest('DESIGN.md', 'Section 6 documents 8-State Component Matrix across all 14 interactive controls', () => {
+assertTest('DESIGN.md', 'Section 6 documents 8-State Component Matrix across interactive controls', () => {
   if (!/8-State Component Matrix/i.test(designMd)) throw new Error('Missing 8-State Component Matrix section');
   const requiredStates = ['Default (Rest)', 'Hover', 'Active (Pressed)', 'Focus-Visible', 'Disabled', 'Loading', 'Error', 'Selected'];
   for (const s of requiredStates) {
@@ -225,7 +222,7 @@ assertTest('DESIGN.md', 'Section 6 documents 8-State Component Matrix across all
       throw new Error(`Missing component state: "${s}"`);
     }
   }
-  const controls = ['Primary Button', 'Secondary Button', 'Table Action Button', 'Form Input', 'Navigation Tab', 'Navigation Link', 'Warehouse Bay Tile', 'Table Row'];
+  const controls = ['Primary Button', 'Secondary Button', 'Table Action Button', 'Form Input', 'Navigation Tab', 'Navigation Link', 'Table Row'];
   for (const c of controls) {
     if (!new RegExp(c, 'i').test(designMd)) {
       throw new Error(`Missing control matrix entry for: "${c}"`);
@@ -233,7 +230,7 @@ assertTest('DESIGN.md', 'Section 6 documents 8-State Component Matrix across all
   }
 });
 
-assertTest('DESIGN.md', 'Section 7 documents 10-Rule Slop Checklist and complete baseline matrix for all 34 views', () => {
+assertTest('DESIGN.md', 'Section 7 documents 10-Rule Slop Checklist and complete baseline matrix for all 27 public views', () => {
   if (!/10-Rule Slop Checklist/i.test(designMd)) throw new Error('Missing 10-Rule Slop Checklist');
   for (let i = 1; i <= 10; i++) {
     if (!new RegExp(`Rule ${i}:`, 'i').test(designMd)) {
@@ -243,11 +240,8 @@ assertTest('DESIGN.md', 'Section 7 documents 10-Rule Slop Checklist and complete
   if (!designMd.includes('Group A: Public Routes (27 Views)')) {
     throw new Error('Missing Group A: Public Routes (27 Views) audit matrix');
   }
-  if (!designMd.includes('Group B: Workspace WMS Demo Views (7 Views)')) {
-    throw new Error('Missing Group B: Workspace WMS Demo Views (7 Views) audit matrix');
-  }
-  // Verify all 34 views are represented
-  for (let i = 1; i <= 34; i++) {
+  // Verify all 27 views are represented
+  for (let i = 1; i <= 27; i++) {
     if (!new RegExp(`\\|\\s*${i}\\s*\\|`, 'm').test(designMd)) {
       throw new Error(`Missing view #${i} in the baseline audit matrix`);
     }
@@ -313,22 +307,6 @@ assertTest('public-site.css', 'All legacy --pub-* variables in :root bridge to O
 // ============================================================================
 console.log('\n--- SUITE 3: Backdrop Filter Elimination ---');
 
-const stylesCss = readFile('styles.css');
-
-assertTest('styles.css', 'Contains exactly 0 backdrop-filter: blur(...) calls (case & whitespace insensitive)', () => {
-  const matches = stylesCss.match(/(?:-webkit-)?backdrop-filter\s*:[^;}]*blur\([^)]*\)/gi) || [];
-  if (matches.length > 0) {
-    throw new Error(`styles.css contains ${matches.length} backdrop-filter blur instances: ${matches.join('; ')}`);
-  }
-});
-
-assertTest('styles.css', 'Contains exactly 0 backdrop-filter declarations of any kind', () => {
-  const matches = stylesCss.match(/(?:-webkit-)?backdrop-filter\s*:[^;}]*/gi) || [];
-  if (matches.length > 0) {
-    throw new Error(`styles.css contains ${matches.length} backdrop-filter instances: ${matches.join('; ')}`);
-  }
-});
-
 assertTest('public-site.css', 'Contains exactly 0 backdrop-filter: blur(...) calls', () => {
   const matches = publicSiteCss.match(/(?:-webkit-)?backdrop-filter\s*:[^;}]*blur\([^)]*\)/gi) || [];
   if (matches.length > 0) {
@@ -392,62 +370,7 @@ assertTest('Mirror Parity', 'SHA256 hashes match identically', () => {
 // ============================================================================
 console.log('\n--- SUITE 5: Stylesheet Token Integrity & Syntactic Soundness ---');
 
-assertTest('styles.css', ':root defines core OKLCH surface, ink, border, and accent tokens', () => {
-  const requiredTokens = [
-    '--surface-canvas',
-    '--surface-card',
-    '--surface-recessed',
-    '--border-hairline',
-    '--border-strong',
-    '--ink-primary',
-    '--ink-secondary',
-    '--ink-tertiary',
-    '--accent-tactical',
-    '--accent-grid-emerald',
-    '--accent-amber-alert',
-    '--accent-trip-red',
-    '--accent-telemetry-cyan'
-  ];
-  for (const t of requiredTokens) {
-    if (!stylesCss.includes(t)) {
-      throw new Error(`styles.css :root is missing token: ${t}`);
-    }
-  }
-});
-
-assertTest('styles.css', 'Contains backward-compatible workspace aliases in :root', () => {
-  const legacyAliases = ['--canvas', '--paper', '--surface', '--line', '--ink', '--teal', '--amber', '--red'];
-  for (const alias of legacyAliases) {
-    if (!stylesCss.includes(alias)) {
-      throw new Error(`styles.css :root is missing backward-compatibility alias: ${alias}`);
-    }
-  }
-});
-
-assertTest('styles.css', 'Contains .numeric class with right-alignment, tabular-nums, and monospace font', () => {
-  if (!/\.numeric[^{]*\{[^}]*text-align:\s*right/i.test(stylesCss)) {
-    throw new Error('styles.css missing text-align: right on .numeric');
-  }
-  if (!/\.numeric[^{]*\{[^}]*tabular-nums/i.test(stylesCss)) {
-    throw new Error('styles.css missing font-variant-numeric: tabular-nums on .numeric');
-  }
-  if (!stylesCss.includes('--wms-mono')) {
-    throw new Error('styles.css missing font-family: var(--wms-mono) on .numeric');
-  }
-});
-
-assertTest('styles.css', 'Suppresses .kpi-card::after quarter-circle gradient blob', () => {
-  const match = stylesCss.match(/\.kpi-card::after\s*\{([^}]+)\}/);
-  if (!match) {
-    throw new Error('Cannot find .kpi-card::after rule in styles.css');
-  }
-  const ruleBody = match[1];
-  if (!ruleBody.includes('display: none') && !ruleBody.includes('content: none')) {
-    throw new Error(`.kpi-card::after does not suppress blob: ${ruleBody}`);
-  }
-});
-
-assertTest('CSS Syntax', 'styles.css and public-site.css have balanced curly braces', () => {
+assertTest('CSS Syntax', 'public-site.css has balanced curly braces', () => {
   function checkBraces(css, filename) {
     const stripped = css
       .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -465,7 +388,6 @@ assertTest('CSS Syntax', 'styles.css and public-site.css have balanced curly bra
       throw new Error(`${filename} has ${open} unclosed opening braces`);
     }
   }
-  checkBraces(stylesCss, 'styles.css');
   checkBraces(publicSiteCss, 'public-site.css');
 });
 
@@ -480,22 +402,6 @@ assertTest('CSS Syntax', 'public-site.css has 0 dangling vendor prefixes without
 // SUITE 6: Repository & Runtime Integrity
 // ============================================================================
 console.log('\n--- SUITE 6: Repository & Runtime Integrity ---');
-
-assertTest('Storage Contract', 'STORAGE_KEY strictly equals "vanguard-ops-demo-v1" in workspace-app.js', () => {
-  const code = readFile('public/workspace-app.js');
-  const stopIndex = code.indexOf('function loadState');
-  if (stopIndex === -1) throw new Error('Cannot locate function loadState in public/workspace-app.js');
-  const snippet = code.slice(0, stopIndex);
-  const sandbox = {};
-  vm.createContext(sandbox);
-  vm.runInContext(snippet + '; this.out = { STORAGE_KEY, seedInventory, seedOrders, seedReceipts, seedMovements, seedSettings };', sandbox);
-  if (sandbox.out.STORAGE_KEY !== 'vanguard-ops-demo-v1') {
-    throw new Error(`STORAGE_KEY is "${sandbox.out.STORAGE_KEY}", expected "vanguard-ops-demo-v1"`);
-  }
-  if (!Array.isArray(sandbox.out.seedInventory) || sandbox.out.seedInventory.length === 0) {
-    throw new Error('seedInventory corrupted or missing');
-  }
-});
 
 assertTest('Archive Integrity', 'website-capture/ directory exists and remains intact', () => {
   const captureDir = path.join(ROOT_DIR, 'website-capture');

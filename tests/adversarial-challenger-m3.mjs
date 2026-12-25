@@ -451,7 +451,7 @@ assertTest('Privacy Preservation', 'Rendered output across all 27 public routes 
   for (const p of paths) {
     const res = publicSiteModule.renderPublicRequest(p);
     const emails = (res.body.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g) || [])
-      .filter(e => e !== 'sales@powermetal.com');
+      .filter(e => e !== 'powermetalworks02@gmail.com');
     if (emails.length > 0) {
       throw new Error(`Found personal email in route "${p}": ${emails[0]}`);
     }
@@ -462,7 +462,7 @@ assertTest('Privacy Preservation', 'Rendered output across all 27 public routes 
   const paths = publicSiteModule.getPublicPaths();
   for (const p of paths) {
     const res = publicSiteModule.renderPublicRequest(p);
-    const phones = res.body.match(/(?:\+91[\s-]?)?[6-9]\d{9}\b/g) || [];
+    const phones = res.body.replace(/(?<!\d)919890015177(?!\d)/g, '').match(/(?:\+91[\s-]?)?[6-9]\d{9}\b/g) || [];
     if (phones.length > 0) {
       throw new Error(`Found telephone number in route "${p}": ${phones[0]}`);
     }
@@ -484,8 +484,9 @@ assertTest('Privacy Preservation', 'Rendered markup contains 0 external HTTP/HTT
   for (const p of paths) {
     const res = publicSiteModule.renderPublicRequest(p);
     const external = res.body.match(/https?:\/\/(?!(?:www\.)?w3\.org|www\.sitemaps\.org|127\.0\.0\.1|localhost)[a-zA-Z0-9._~:/?#[\]@!$&'()*+,;=-]+/g) || [];
-    if (external.length > 0) {
-      throw new Error(`Found external network URL in route "${p}": ${external[0]}`);
+    const unexpected = external.filter(u => u !== 'https://wa.me/919890015177' && !u.startsWith('https://wa.me/919890015177?'));
+    if (unexpected.length > 0) {
+      throw new Error(`Found external network URL in route "${p}": ${unexpected[0]}`);
     }
   }
 });

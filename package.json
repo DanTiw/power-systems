@@ -10,11 +10,15 @@
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
-    "check": "node --check proxy.js && node --check app/site-origin.js && node --check app/sitemap.js && node --check app/robots.js && node --check public/workspace-app.js && node --check public/site-interactions.js && node --check public-site.mjs && node --check workspace-shell.js"
+    "check": "node --check proxy.js && node --check app/site-origin.js && node --check app/sitemap.js && node --check app/robots.js && node --check public/site-interactions.js && node --check public-site.mjs && node --check site-images.mjs && node --check site-content.mjs",
+    "images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "sharp": "0.35.5"
   }
 }
