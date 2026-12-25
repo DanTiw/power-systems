@@ -30,7 +30,14 @@ export const metadata = {
   title: { default: "Power Metal Works | Industrial Electrical Systems" },
   description: "Industrial switchgear, power distribution, and control systems.",
   openGraph: { type: "website", siteName: "Power Metal Works", title: "Power Metal Works", description: "Industrial switchgear, power distribution, and control systems." },
-  icons: { icon: "/favicon.svg" }
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" }
+    ],
+    apple: "/apple-touch-icon.png"
+  }
 };
 
 export const viewport = { themeColor: "#0b1d22" };

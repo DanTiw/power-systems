@@ -1,15 +1,16 @@
 import { getPublicPage } from "../../public-site.mjs";
+import { metadataForPage } from "./public-metadata.js";
+import { serializeStructuredData } from "./structured-data.js";
 
 const page = getPublicPage("/");
 
-export const metadata = {
-  title: page.title,
-  description: page.description,
-  alternates: { canonical: page.canonical },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
-  openGraph: { type: "website", siteName: "Power Metal Works", title: page.title, description: page.description, url: page.canonical }
-};
+export const metadata = metadataForPage(page);
 
 export default function HomePage() {
-  return <div dangerouslySetInnerHTML={{ __html: page.bodyHtml }} />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeStructuredData(page) }} />
+      <div dangerouslySetInnerHTML={{ __html: page.bodyHtml }} />
+    </>
+  );
 }

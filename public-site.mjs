@@ -1,9 +1,12 @@
+import { imageInfo, imgTag } from "./site-images.mjs";
+import { contentUpdated, productContent, articleContent, staticContent, comparisonTables } from "./site-content.mjs";
+
 const PUBLIC_ORIGIN = (process.env.PUBLIC_ORIGIN || "").replace(/\/$/, "");
 
-const productData = [
+export const productData = [
   {
     path: "/products/solar-power-panel/", title: "Solar power panel", shortTitle: "Solar power panel", family: "Solar electrical", mark: "SPP",
-    images: ["/IMG/PRODUCT_SOLAR_POWER_PANEL.jpg"],
+    images: ["/IMG/PRODUCT_SOLAR_POWER_PANEL.webp"],
     summary: "ERDA type-tested 800 V AC / 3600 A Solar LT Power Panels — explicitly verified for Temperature-Rise (Cl. 10.10) and Short-Circuit Withstand (Cl. 10.11) per IEC 61439-1 & 2.",
     verifiedTests: [
       { label: "Temperature-Rise Test", clause: "IEC 61439-1 & 2 (Cl. 10.10 / Cl. 10.10.2.3.5)", report: "RP-2627-022777", rating: "800 V AC · 3600 A · 50 Hz", href: "/#certifications-quality" },
@@ -51,7 +54,7 @@ const productData = [
   },
   {
     path: "/products/automatic-mains-failure-panel/", title: "Automatic mains failure panel", shortTitle: "AMF panel", family: "Low-voltage power", mark: "AMF",
-    images: ["/IMG/PRODUCT_AMF_NEW_PRIMARY.jpg", "/IMG/PRODUCT_AMF_ATS_PANEL.jpg"],
+    images: ["/IMG/PRODUCT_AMF_NEW_PRIMARY.webp", "/IMG/PRODUCT_AMF_ATS_PANEL.webp"],
     summary: "Intelligent auto-changeover switchboards with Class PC/CB transfer switching and dual interlocks for fail-safe grid-to-generator backup power transfer.",
     overview: [
       "Power Metal Works Automatic Mains Failure (AMF) panels monitor incoming utility supply continuously and switch critical loads automatically to standby diesel generators during power outages.",
@@ -93,7 +96,7 @@ const productData = [
   },
   {
     path: "/products/power-control-centre/", title: "Power control centre panels", shortTitle: "PCC panels", family: "Low-voltage power", mark: "PCC",
-    images: ["/IMG/PRODUCT_PCC_LINEUP_2.jpg", "/IMG/PRODUCT_PCC_LINEUP_1.jpg", "/IMG/PRODUCT_PCC_LINEUP_3.jpg"],
+    images: ["/IMG/PRODUCT_PCC_LINEUP_2.webp", "/IMG/PRODUCT_PCC_LINEUP_1.webp", "/IMG/PRODUCT_PCC_LINEUP_3.webp"],
     summary: "Heavy-duty main low-tension switchboards with draw-out Air Circuit Breakers up to 6300 A and 65 kA fault withstand for primary substation power distribution.",
     overview: [
       "Power Metal Works Power Control Centre (PCC) panels form the main low-tension (LT) switchgear backbone for industrial plants, substations, and large facilities.",
@@ -135,7 +138,7 @@ const productData = [
   },
   {
     path: "/products/mcc-panels-manufacturer/", title: "Motor control centre panels", shortTitle: "MCC panels", family: "Low-voltage power", mark: "MCC",
-    images: ["/IMG/PRODUCT_MCC_BAY_2.jpg", "/IMG/PRODUCT_MCC_BAY_1.jpg"],
+    images: ["/IMG/PRODUCT_MCC_BAY_2.webp", "/IMG/PRODUCT_MCC_BAY_1.webp"],
     summary: "Centralized motor control switchboards with Form 4B compartmentalization, Type 2 starter coordination per IEC 60947-4-1, and intelligent iMCC telemetry.",
     overview: [
       "Power Metal Works Motor Control Centre (MCC) panels provide centralized control, monitoring, and protection for industrial motor feeders in continuous-process facilities.",
@@ -177,7 +180,7 @@ const productData = [
   },
   {
     path: "/products/apfc-panel/", title: "APFC panel", shortTitle: "APFC panel", family: "Low-voltage power", mark: "APFC",
-    images: ["/IMG/PRODUCT_APFC_THYRISTOR_OUTER.jpg", "/IMG/PRODUCT_APFC_THYRISTOR_INNER.jpg"],
+    images: ["/IMG/PRODUCT_APFC_THYRISTOR_OUTER.webp", "/IMG/PRODUCT_APFC_THYRISTOR_INNER.webp"],
     summary: "Automatic Power Factor Correction (APFC) switchboards using solid-state zero-cross Thyristor Switching Modules (TSM) for transient-free dynamic reactive compensation.",
     overview: [
       "Power Metal Works APFC Panels replace slower mechanical contactors with solid-state Thyristor Switching Modules (TSM) for rapid automatic power factor correction.",
@@ -219,7 +222,7 @@ const productData = [
   },
   {
     path: "/products/distribution-panel/", title: "Distribution panel", shortTitle: "Distribution panel", family: "Distribution and protection", mark: "PDB",
-    images: ["/IMG/PRODUCT_DISTRIBUTION_PANEL.jpg"],
+    images: ["/IMG/PRODUCT_DISTRIBUTION_PANEL.webp"],
     summary: "Multi-bay power distribution switchboards with a main Air Circuit Breaker incomer, partitioned cable alleys, and rotary-interlocked MCCB outgoing feeders.",
     overview: [
       "Power Metal Works Power Distribution Panels (PDB) route low-voltage AC power safely from main switchrooms to shop-floor sub-mains, production machinery, and utility feeders.",
@@ -261,7 +264,7 @@ const productData = [
   },
   {
     path: "/products/variable-frequency-drive-panels/", title: "Variable frequency drive panels", shortTitle: "VFD panels", family: "Low-voltage power", mark: "VFD",
-    images: ["/IMG/PRODUCT_VFD_OUTER.jpg", "/IMG/PRODUCT_VFD_DISPLAY_WINDOW.jpg", "/IMG/PRODUCT_VFD_INNER_DRIVES.jpg", "/IMG/VFD_panel.jpg"],
+    images: ["/IMG/PRODUCT_VFD_OUTER.webp", "/IMG/PRODUCT_VFD_DISPLAY_WINDOW.webp", "/IMG/PRODUCT_VFD_INNER_DRIVES.webp", "/IMG/VFD_panel.webp"],
     summary: "Precision motor speed control enclosures with integrated AC line chokes, motor-side dV/dt filters, and bypass circuitry for dynamic industrial process loads.",
     overview: [
       "Power Metal Works Variable Frequency Drive (VFD) panels control AC motor speed accurately to match live process flow across pumps, fans, blowers, and conveyors.",
@@ -303,7 +306,7 @@ const productData = [
   },
   {
     path: "/products/distribution-box/", title: "Distribution box [AC + DC]", shortTitle: "Distribution box [AC + DC]", family: "Distribution and protection", mark: "AC+DC",
-    images: ["/IMG/ACC_PANEL.png", "/IMG/DCDB_PANEL.jpg"],
+    images: ["/IMG/ACC_PANEL.webp", "/IMG/DCDB_PANEL.webp"],
     summary: "Unified AC & DC power distribution enclosures combining ACDB (up to 800 V AC / 2500 A) and DCDB (up to 1500 V DC / 1600 A) switchgear with surge protection and telemetry.",
     overview: [
       "Power Metal Works Distribution Boxes [AC + DC] unify alternating-current (ACDB) and direct-current (DCDB) power collection and circuit protection for solar plants and hybrid systems.",
@@ -345,7 +348,7 @@ const productData = [
   },
   {
     path: "/products/low-voltage-panel/", title: "Low-voltage power panels", shortTitle: "Low voltage panels", family: "Low-voltage power", mark: "LV",
-    images: ["/IMG/LV_PANEL.png"],
+    images: ["/IMG/LV_PANEL.webp"],
     summary: "Custom-engineered switchgear assemblies unifying PCC, MCC, and APFC sections up to 6300 A with full IEC 61439 design verification per project single-line diagrams.",
     overview: [
       "Power Metal Works Low-Voltage (LV) power switchboards are custom-built to your project single-line diagram (SLD) as a single integrated electrical lineup.",
@@ -387,7 +390,7 @@ const productData = [
   },
   {
     path: "/products/main-lt-panel/", title: "Main LT panel", shortTitle: "Main LT panel", family: "Low-voltage power", mark: "MLT",
-    images: ["/IMG/PRODUCT_MAIN_LT_OUTER.jpg", "/IMG/PRODUCT_MAIN_LT_INNER.jpg"],
+    images: ["/IMG/PRODUCT_MAIN_LT_OUTER.webp", "/IMG/PRODUCT_MAIN_LT_INNER.webp"],
     summary: "High-capacity Main Low-Tension (LT) Air Circuit Breaker switchboard lineups with multi-run R/Y/B busbar risers for transformer secondary distribution.",
     overview: [
       "Power Metal Works Main LT Panels act as primary transformer secondary receiving and bulk bus-distribution switchboards for plants, substations, and large campuses.",
@@ -429,7 +432,7 @@ const productData = [
   },
   {
     path: "/products/bus-duct/", title: "Bus duct", shortTitle: "Bus duct", family: "Low-voltage power", mark: "BD",
-    images: ["/IMG/PRODUCT_BUS_DUCT_INSTALL.jpg", "/IMG/PRODUCT_BUS_DUCT_MODULAR.jpg"],
+    images: ["/IMG/PRODUCT_BUS_DUCT_INSTALL.webp", "/IMG/PRODUCT_BUS_DUCT_MODULAR.webp"],
     summary: "Metal-enclosed air-insulated busbar trunking systems interconnecting distribution transformers, DG sets, and LT switchboards with flexible expansion links.",
     overview: [
       "Power Metal Works Bus Duct (busbar trunking) systems carry high-amperage low-voltage power from distribution transformers or DG sets directly into PCC and Main LT switchboards.",
@@ -471,7 +474,7 @@ const productData = [
   },
   {
     path: "/products/lt-distribution-box/", title: "LT distribution box", shortTitle: "LT distribution box", family: "Distribution and protection", mark: "LTDB",
-    images: ["/IMG/PRODUCT_LT_DISTRIBUTION_BOX.jpg"],
+    images: ["/IMG/PRODUCT_LT_DISTRIBUTION_BOX.webp"],
     summary: "Heavy-duty wall-mounted LT distribution box with a 3-phase rotary isolator, stepped R/Y/B busbar drops, and 100 A HRC fuse-link outgoing carriers.",
     overview: [
       "Power Metal Works LT Distribution Boxes deliver rugged three-phase isolation and HRC fuse protection for workshop floors, sub-mains, and commercial utility rooms.",
@@ -513,7 +516,7 @@ const productData = [
   },
   {
     path: "/products/mini-pillar/", title: "Mini pillar", shortTitle: "Mini pillar", family: "Distribution and protection", mark: "MPLR",
-    images: ["/IMG/PRODUCT_MINI_PILLAR.jpg"],
+    images: ["/IMG/PRODUCT_MINI_PILLAR.webp"],
     summary: "Weatherproof outdoor feeder mini pillar with sloped rain canopy, double hinged doors, R/Y/B + neutral busbars, and elevated louvered cable plinth.",
     overview: [
       "Power Metal Works Mini Pillars distribute low-tension three-phase power safely across outdoor utility networks, residential townships, and industrial perimeter yards.",
@@ -555,7 +558,7 @@ const productData = [
   },
   {
     path: "/products/pdb-panel/", title: "PDB panel", shortTitle: "PDB panel", family: "Distribution and protection", mark: "LPDB",
-    images: ["/IMG/PRODUCT_PDB_BOARD_2.jpg", "/IMG/PRODUCT_PDB_BOARD_1.jpg"],
+    images: ["/IMG/PRODUCT_PDB_BOARD_2.webp", "/IMG/PRODUCT_PDB_BOARD_1.webp"],
     summary: "Multi-compartment floor-standing Power Distribution Board with rotary feeder MCCBs, digital bay metering, bottom R/Y/B busbars, and ISMC base frame.",
     overview: [
       "Power Metal Works PDB Panels organize plant-wide low-voltage power distribution into modular multi-bay cubicles with individual feeder metering and rotary isolation.",
@@ -597,7 +600,7 @@ const productData = [
   },
   {
     path: "/products/plc-panel/", title: "PLC panel", shortTitle: "PLC panel", family: "Low-voltage power", mark: "PLC",
-    images: ["/IMG/PRODUCT_PLC_PANEL.jpg"],
+    images: ["/IMG/PRODUCT_PLC_PANEL.webp"],
     summary: "Integrated PLC automation control panel housing modular PLC CPU/I/O racks, 24 V DC SMPS power, MCB feeder rails, contactors, and labeled slotted wiring.",
     overview: [
       "Power Metal Works PLC Panels deliver clean industrial logic automation by uniting programmable controllers, 24 V DC power supplies, and field relays in one cabinet.",
@@ -649,13 +652,13 @@ const FEATURED_PRODUCT_PATHS = [
 ];
 const FEATURED_PRODUCT_SET = new Set(FEATURED_PRODUCT_PATHS);
 
-const articles = [
+export const articles = [
   {
     path: "/electrical-panel/understanding-mcc-panels-types-functions-applications-benefits/",
     title: "Understanding MCC panels, types, functions, applications, and benefits",
     description: "A practical introduction to motor control centre panels, their functions, feeder arrangements, protection, and industrial applications.",
     category: "Electrical panels", read: "MCC panels",
-    image: "/IMG/PRODUCT_MCC_BAY_2.jpg",
+    image: "/IMG/PRODUCT_MCC_BAY_2.webp",
     excerpt: "Motors drive pumps, compressors, fans, conveyors, and other plant equipment. An MCC brings motor control and protection together in a coordinated panel system.",
     sections: [
       ["What an MCC panel does", "A Motor Control Centre groups motor feeders in one assembly. Each feeder can combine switching, control, and protection selected for the motor and the driven equipment."],
@@ -668,7 +671,7 @@ const articles = [
     title: "How to choose the right LT panels for your industrial facility",
     description: "A selection guide for low-tension panels that covers electrical load, system requirements, operating conditions, safety, and long-term service.",
     category: "Electrical panels", read: "LT panels",
-    image: "/IMG/LV_PANEL.png",
+    image: "/IMG/LV_PANEL.webp",
     excerpt: "Low-tension panels sit at the centre of a facility's power distribution. Selection begins with the installation's load, operating environment, protection needs, and future plans.",
     sections: [
       ["Start with the electrical load", "Document connected loads, demand, source arrangement, fault level, and expected growth. These inputs shape busbar ratings, feeder count, and the overall panel arrangement."],
@@ -682,7 +685,7 @@ const articles = [
     title: "Choosing the right electrical panels for solar projects",
     description: "Engineering considerations for specifying electrical panels in solar projects, with details on protection coordination, fault levels, and site conditions.",
     category: "Solar projects", read: "Solar panel selection",
-    image: "/IMG/SCB_PANEL.jpg",
+    image: "/IMG/SCB_PANEL.webp",
     excerpt: "Solar panels connect generation equipment to collection, protection, monitoring, and distribution systems. Their design needs to follow the project's electrical architecture.",
     sections: [
       ["Engineer before procurement", "Start with the project single-line diagram, inverter data, string plan, cable schedule, and operating environment. Panel configurations should match those project inputs."],
@@ -696,7 +699,7 @@ const articles = [
     title: "7 common mistakes EPCs make while specifying electrical panels for solar projects",
     description: "Seven solar panel specification gaps to review early, with details on lifecycle cost, fault levels, site conditions, maintenance, and project coordination.",
     category: "Solar projects", read: "EPC checklist",
-    image: "/IMG/DCDB_PANEL.jpg",
+    image: "/IMG/DCDB_PANEL.webp",
     excerpt: "A panel specification affects protection, installation, service, and project coordination. Reviewing the design assumptions early can help teams avoid avoidable gaps.",
     sections: [
       ["1. Treating panels as a commodity", "A panel is part of the electrical system. Review how it connects to the inverter, cables, protection scheme, monitoring, and site layout."],
@@ -713,7 +716,7 @@ const articles = [
     title: "How to select the right electrical panel manufacturer for industrial applications",
     description: "A buyer's guide to reviewing a panel manufacturer's engineering experience, product range, quality process, testing, and project support.",
     category: "Manufacturer selection", read: "Buyer's guide",
-    image: "/IMG/PRODUCT_PCC_LINEUP_2.jpg",
+    image: "/IMG/PRODUCT_PCC_LINEUP_2.webp",
     excerpt: "Choosing a panel manufacturer affects engineering, safety, delivery coordination, and support. Compare the supplier's capabilities with the needs of your project.",
     sections: [
       ["Review relevant experience", "Look for experience with the voltage levels, loads, operating environment, and industries relevant to the project. Ask how the engineering team handles project-specific requirements."],
@@ -727,7 +730,7 @@ const articles = [
     title: "How APFC panels eliminate power factor penalties and reduce electricity bills",
     description: "A technical guide to how automatic power factor correction panels work, how detuned capacitor banks compensate reactive power, and how they reduce DISCOM billing surcharges.",
     category: "Electrical panels", read: "APFC panels",
-    image: "/IMG/ARTICLE_APFC.jpg",
+    image: "/IMG/ARTICLE_APFC.webp",
     excerpt: "Industrial facilities running induction motors, transformers, and arc welding equipment accumulate lagging reactive power that pushes the power factor well below unity. APFC panels correct this automatically, stage by stage, protecting against utility billing surcharges.",
     sections: [
       ["What causes a low power factor in industrial plants", "Inductive loads — motors, transformers, ballasts, and welding equipment — draw reactive current from the supply network that does no useful work but occupies cable and switchgear capacity. The ratio of real working power (kW) to total apparent power (kVA) is the power factor. When this drops below 0.9, most Indian DISCOMs impose a progressive surcharge on the monthly electricity bill."],
@@ -742,7 +745,7 @@ const articles = [
     title: "AMF panels explained: how automatic mains failure works in backup power systems",
     description: "A detailed explanation of how automatic mains failure panels detect grid failure, manage diesel generator starting, and transfer loads safely between mains and standby power.",
     category: "Electrical panels", read: "AMF panels",
-    image: "/IMG/ARTICLE_AMF.jpg",
+    image: "/IMG/ARTICLE_AMF.webp",
     excerpt: "When utility power fails, critical facilities cannot wait for manual intervention. AMF panels monitor grid voltage and frequency continuously and transfer loads to a standby generator within seconds — automatically, safely, and without operator involvement.",
     sections: [
       ["The problem AMF panels solve", "Hospitals, data centres, telecom infrastructure, water treatment plants, and process facilities cannot tolerate extended supply interruptions. When the utility grid fails — due to a fault, overload, or scheduled outage — an AMF panel detects the anomaly within milliseconds and initiates an automatic recovery sequence without requiring a person to be present at the switchboard."],
@@ -757,7 +760,7 @@ const articles = [
     title: "VFD panels in industrial HVAC and pumping systems: energy savings and motor protection",
     description: "How variable frequency drive panels reduce energy consumption in centrifugal pump and HVAC fan applications, and what features to specify for industrial reliability.",
     category: "Electrical panels", read: "VFD panels",
-    image: "/IMG/ARTICLE_VFD.jpg",
+    image: "/IMG/ARTICLE_VFD.webp",
     excerpt: "Centrifugal pumps and fans operating at partial load waste enormous amounts of energy when run at fixed speed. VFD panels modulate motor speed precisely to the process demand, cutting energy consumption by 30–50% in many applications while eliminating mechanical starting stress.",
     sections: [
       ["The energy case for variable speed control", "Centrifugal pumps and fans follow the affinity laws: flow is proportional to speed, pressure is proportional to speed squared, and power is proportional to speed cubed. Reducing a pump's speed from 100% to 80% reduces its power consumption to just 51% of rated. In a facility running large centrifugal chillers, cooling towers, or booster pumps for extended hours, this translates to substantial electricity cost savings that typically recover the VFD investment within two to three years."],
@@ -772,7 +775,7 @@ const articles = [
     title: "DC string combiner boxes and DCDB: how solar BoP electrical systems protect your array",
     description: "A technical overview of string combiner boxes (SCB) and DC distribution boards (DCDB) in utility-scale solar plants, covering protection coordination, surge suppression, and polarity segregation.",
     category: "Solar projects", read: "Solar BoP",
-    image: "/IMG/ARTICLE_SOLAR_BOP.jpg",
+    image: "/IMG/ARTICLE_SOLAR_BOP.webp",
     excerpt: "Every string of solar modules feeds into a combiner box before reaching the inverter. The quality of protection at this point — fuses, surge arresters, disconnectors — determines whether the array survives a lightning event, a cable fault, or a reverse current condition. Understanding the protection chain is fundamental to specifying reliable solar BoP equipment.",
     sections: [
       ["The role of string combiner boxes in a solar BoP system", "A utility-scale solar plant groups many PV module strings — each typically producing 8–15 A at up to 1500 V DC — and combines them into higher-current feeds for central or string inverters. String combiner boxes (SCBs) perform this aggregation while providing individual string overcurrent protection, transient surge protection, a main DC disconnector, and an enclosure that withstands the outdoor environment for 25 or more years."],
@@ -787,7 +790,7 @@ const articles = [
     title: "Understanding PCC and LV panels: the backbone of industrial power distribution",
     description: "A practical guide to power control centre and low-voltage panel architecture, busbar sizing, ACB selection, and form of segregation for industrial substation applications.",
     category: "Electrical panels", read: "PCC & LV panels",
-    image: "/IMG/ARTICLE_PCC_LV.jpg",
+    image: "/IMG/ARTICLE_PCC_LV.webp",
     excerpt: "At the heart of every industrial plant's power system sits the main LT switchboard — the point where transformer or generator output is received, distributed to feeders, and protected against faults. Understanding how PCC and LV panels are engineered helps specifiers and EPC teams define the right configuration for their fault level, load, and operational requirements.",
     sections: [
       ["What a PCC panel does in an industrial electrical system", "A power control centre (PCC) panel receives bulk low-voltage power directly from the secondary side of a distribution transformer or a captive generator set. It houses the main incoming Air Circuit Breakers (ACBs) — typically draw-out type — with microprocessor Electronic Trip Units (ETUs) providing adjustable LSIG (long-time, short-time, instantaneous, and earth fault) protection. From the PCC, feeders distribute power to motor control centres, sub-distribution boards, and other downstream panels."],
@@ -802,7 +805,7 @@ const articles = [
     title: "Solar string monitoring: why real-time telemetry increases plant performance ratio",
     description: "How string monitoring boxes (SMB) use Hall-effect current sensing and RS485 Modbus telemetry to identify underperforming strings, blown fuses, shading, and soiling in utility solar plants.",
     category: "Solar projects", read: "String monitoring",
-    image: "/IMG/ARTICLE_SMB_MONITORING.jpg",
+    image: "/IMG/ARTICLE_SMB_MONITORING.webp",
     excerpt: "A 10 MW solar plant with even 5% of its strings underperforming due to soiling, shading, or blown fuses can lose hundreds of megawatt-hours of generation annually. String monitoring boxes provide the current-level visibility that turns a maintenance team from reactive to predictive — recovering that lost energy and protecting the asset.",
     sections: [
       ["The performance gap that string monitoring closes", "Central inverters report total DC input power, but they cannot identify which individual strings are underperforming. A soiled module, a partially shaded row, a blown string fuse, or a microcracks in a module all reduce the current from that string — but the loss is invisible at inverter level. String monitoring boxes measure current from every individual string continuously, giving operations teams the specific location and severity of each anomaly."],
@@ -815,17 +818,17 @@ const articles = [
 ];
 
 const staticPages = {
-  "/": { kind: "home", title: "Industrial Electrical Panel Manufacturer", metaTitle: "Industrial Electrical Panel Manufacturer | Power Metal Works", description: "Power Metal Works designs and manufactures low-voltage panels, solar electrical panels, and distribution and protection systems at its integrated manufacturing works.", kicker: "Switchgear Manufacturing", summary: "Electrical systems designed around the work they need to do.", source: "Captured public company material" },
-  "/products/": { kind: "products", title: "Electrical Panels and Power Distribution Solutions", metaTitle: "Electrical Panels and Power Distribution Solutions | Power Metal Works", description: "Explore Power Metal Works' low-voltage power, solar electrical, and distribution and protection panels.", kicker: "Product Portfolio", summary: "Panel families for industrial, infrastructure, commercial, and renewable energy applications.", source: "Captured public product catalog" },
-  "/about-vanguard-power-systems/": { kind: "about", title: "Engineering Reliable Power Solutions", metaTitle: "About Power Metal Works | Industrial Electrical Panel Manufacturer", description: "Learn about Power Metal Works, its electrical panel engineering and manufacturing work, and its integrated switchgear facility.", kicker: "About Power Metal Works", summary: "An engineering and manufacturing company focused on power distribution and control panels.", source: "Captured public company material" },
-  "/electrical-panels-blog/": { kind: "articles", title: "Ideas for Better Electrical Systems", metaTitle: "Electrical Panels and Industrial Automation Insights | Power Metal Works", description: "Read Power Metal Works articles on electrical panels, industrial power systems, solar projects, and product selection.", kicker: "Insights", summary: "Practical notes for engineers, EPC teams, and specialists who specify electrical systems.", source: "Captured public article archive" },
-  "/contact-us-electrical-panel-manufacturer-in-india/": { kind: "contact", title: "Let's Discuss Your Electrical Requirements", metaTitle: "Contact Our Sales Team | Power Metal Works", description: "Looking for reliable electrical panels and power distribution solutions? Share your project requirements with us. Our sales team will get in touch to understand your needs and assist you with the right solution.", kicker: "Contact Our Sales Team", summary: "Looking for reliable electrical panels and power distribution solutions? Share your project requirements with us. Our sales team will get in touch to understand your needs and assist you with the right solution.", source: "Captured public contact page" },
-  "/manufacturing-and-capabilities/": { kind: "manufacturing", title: "Manufacturing, Testing, and Engineering", metaTitle: "Manufacturing and Capabilities | Power Metal Works", description: "Explore Power Metal Works' published fabrication, manufacturing, electrical testing, and design capabilities across its integrated works.", kicker: "Capabilities", summary: "Engineering, fabrication, and testing connected across the panel lifecycle.", source: "Captured public manufacturing page" },
-  "/careers/": { kind: "careers", title: "Careers in Electrical Panel Manufacturing", metaTitle: "Careers at Power Metal Works", description: "Explore the values and work described on Power Metal Works' public careers page.", kicker: "Careers", summary: "Learn about work across electrical engineering, manufacturing, and renewable energy systems.", source: "Captured public careers page; direct contact details omitted from this redesign" },
-  "/faqs/": { kind: "faqs", title: "Frequently Asked Questions", metaTitle: "Electrical Panel FAQs | Power Metal Works", description: "Answers to common questions about low-voltage panels, MCC and PCC panels, solar panels, APFC panels, and project enquiries.", kicker: "Help Centre", summary: "Start with common panel and project questions, then contact the team with your application details.", source: "Captured public FAQ page" },
-  "/category/electrical-panel/": { kind: "category", title: "Electrical Panel Guides", metaTitle: "Electrical Panel Guides | Power Metal Works", description: "Guides to MCC panels, low-tension panels, solar project specifications, and electrical panel selection.", kicker: "Article Collection", summary: "Electrical panel articles from the Power Metal Works insights archive.", category: "Electrical panels", source: "Captured WordPress category archive" },
-  "/category/manufacturer/": { kind: "category", title: "Choosing a Panel Manufacturer", metaTitle: "Manufacturer Selection Articles | Power Metal Works", description: "Guidance on reviewing electrical panel manufacturers, engineering, quality, testing, and support.", kicker: "Article Collection", summary: "Questions to ask when comparing an electrical panel manufacturer.", category: "Manufacturer", source: "Captured WordPress category archive" },
-  "/category/tips/": { kind: "category", title: "Electrical Panel Selection Tips", metaTitle: "Electrical Panel Tips | Power Metal Works", description: "Practical tips for selecting electrical panels and planning industrial and solar electrical systems.", kicker: "Article Collection", summary: "A focused collection of electrical panel selection guidance.", category: "Tips", source: "Captured WordPress category archive" }
+  "/": { kind: "home", title: "Industrial Electrical Panel Manufacturer", kicker: "Switchgear Manufacturing", summary: "Electrical systems designed around the work they need to do." },
+  "/products/": { kind: "products", title: "Electrical Panels and Power Distribution Solutions", kicker: "Product Portfolio", summary: "Panel families for industrial, infrastructure, commercial, and renewable energy applications." },
+  "/about-vanguard-power-systems/": { kind: "about", title: "Engineering Reliable Power Solutions", kicker: "About Power Metal Works", summary: "An engineering and manufacturing company focused on power distribution and control panels." },
+  "/electrical-panels-blog/": { kind: "articles", title: "Ideas for Better Electrical Systems", kicker: "Insights", summary: "Practical notes for engineers, EPC teams, and specialists who specify electrical systems." },
+  "/contact-us-electrical-panel-manufacturer-in-india/": { kind: "contact", title: "Let's Discuss Your Electrical Requirements", kicker: "Contact Our Sales Team", summary: "Looking for reliable electrical panels and power distribution solutions? Share your project requirements with us. Our sales team will get in touch to understand your needs and assist you with the right solution." },
+  "/manufacturing-and-capabilities/": { kind: "manufacturing", title: "Manufacturing, Testing, and Engineering", kicker: "Capabilities", summary: "Engineering, fabrication, and testing connected across the panel lifecycle." },
+  "/careers/": { kind: "careers", title: "Careers in Electrical Panel Manufacturing", kicker: "Careers", summary: "Learn about work across electrical engineering, manufacturing, and renewable energy systems." },
+  "/faqs/": { kind: "faqs", title: "Frequently Asked Questions", kicker: "Help Centre", summary: "Start with common panel and project questions, then contact the team with your application details." },
+  "/category/electrical-panel/": { kind: "category", title: "Electrical Panel Guides", kicker: "Article Collection", summary: "Electrical panel articles from the Power Metal Works insights archive.", category: "Electrical panels" },
+  "/category/manufacturer/": { kind: "category", title: "Choosing a Panel Manufacturer", kicker: "Article Collection", summary: "Questions to ask when comparing an electrical panel manufacturer.", category: "Manufacturer" },
+  "/category/tips/": { kind: "category", title: "Electrical Panel Selection Tips", kicker: "Article Collection", summary: "A focused collection of electrical panel selection guidance.", category: "Tips" }
 };
 
 const aliases = new Map([
@@ -887,32 +890,38 @@ function header(activePath) {
     const isCurrent = activePath === href || (activePath.startsWith("/products/") && href === "/products/") || (activePath.startsWith("/electrical-panel/") && href === "/electrical-panels-blog/");
     return "<a href=\"" + href + "\"" + (isCurrent ? " aria-current=\"page\"" : "") + ">" + label + "</a>";
   }).join("");
-  return "<a class=\"skip-link\" href=\"#main\">Skip to main content</a><div class=\"site-shell\"><div class=\"utility-bar\"><div class=\"container utility-inner\"><span class=\"utility-branding\"><span class=\"status-beacon\" aria-hidden=\"true\"><i class=\"beacon-core\"></i></span><span class=\"utility-pride-badge\">INDUSTRIAL SYSTEMS</span><strong>Power Metal Works</strong><span class=\"utility-separator\">/</span><span>IS / IEC 61439 · ERDA Tested</span></span><a class=\"utility-workspace-link\" href=\"/workspace/\">Warehouse demo</a></div></div><header class=\"site-header\"><div class=\"container header-inner\"><a class=\"wordmark\" href=\"/\" aria-label=\"Power Metal Works home\"><img class=\"brand-logo\" src=\"/IMG/LOGO.png\" alt=\"Power Metal Works Logo\" width=\"38\" height=\"38\" /><span class=\"brand-name\">Power Metal Works<span class=\"wordmark-dot\">.</span></span></a><button class=\"menu-toggle\" type=\"button\" aria-label=\"Open navigation\" aria-expanded=\"false\" aria-controls=\"site-nav\"><span class=\"menu-bar\"></span><span class=\"menu-bar\"></span></button><nav class=\"site-nav\" id=\"site-nav\" aria-label=\"Main navigation\">" + links + "</nav></div></header>";
+  return "<a class=\"skip-link\" href=\"#main\">Skip to main content</a><div class=\"site-shell\"><div class=\"utility-bar\"><div class=\"container utility-inner\"><span class=\"utility-branding\"><span class=\"status-beacon\" aria-hidden=\"true\"><i class=\"beacon-core\"></i></span><span class=\"utility-pride-badge\">INDUSTRIAL SYSTEMS</span><strong>Power Metal Works</strong><span class=\"utility-separator\">/</span><span>IS / IEC 61439 · ERDA Tested</span></span><a class=\"utility-workspace-link\" href=\"/workspace/\">Warehouse demo</a></div></div><header class=\"site-header\"><div class=\"container header-inner\"><a class=\"wordmark\" href=\"/\" aria-label=\"Power Metal Works home\">" + imgTag("/IMG/LOGO.webp", { alt: "Power Metal Works Logo", className: "brand-logo", sizes: "38px", lazy: false }) + "<span class=\"brand-name\">Power Metal Works<span class=\"wordmark-dot\">.</span></span></a><button class=\"menu-toggle\" type=\"button\" aria-label=\"Open navigation\" aria-expanded=\"false\" aria-controls=\"site-nav\"><span class=\"menu-bar\"></span><span class=\"menu-bar\"></span></button><nav class=\"site-nav\" id=\"site-nav\" aria-label=\"Main navigation\">" + links + "</nav></div></header>";
 }
 
 function footer() {
-  return "<footer class=\"site-footer\"><div class=\"container footer-main\"><div class=\"footer-brand\"><a class=\"wordmark wordmark-light\" href=\"/\" aria-label=\"Power Metal Works home\"><img class=\"brand-logo\" src=\"/IMG/LOGO.png\" alt=\"Power Metal Works Logo\" width=\"38\" height=\"38\" /><span class=\"brand-name\">Power Metal Works<span class=\"wordmark-dot\">.</span></span></a><p>Engineering reliable power systems for industrial, solar, DISCOM, and infrastructure projects across industrial markets. Part of the Industrial Systems Division.</p><div class=\"footer-badges\" aria-hidden=\"true\"><span>ISO 9001:2015 (Cert 26MEQY80)</span><span>IEC 61439 COMPLIANT</span><span>ERDA TESTED (3600A / 800V)</span><span>FORM 4B SEGREGATION</span></div></div><div class=\"footer-links\"><strong>Explore</strong><a href=\"/products/\">Products</a><a href=\"/manufacturing-and-capabilities/\">Capabilities</a><a href=\"/about-vanguard-power-systems/\">About Power Metal Works</a><a href=\"/electrical-panels-blog/\">Insights</a><a href=\"/faqs/\">FAQs</a><a href=\"/careers/\">Careers</a></div><div class=\"footer-contact\"><strong>Project Enquiries</strong><p>Direct contact details and street addresses are omitted from this redesign preview.</p><a class=\"footer-cta-link\" href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Project enquiry guidance</a></div></div><div class=\"container footer-bottom\"><span>&copy; Power Metal Works · Industrial Systems Division · Switchgear Engineering</span><span>Public company information · <a href=\"/workspace/\">Demo workspace</a></span></div></footer></div>";
+  return "<footer class=\"site-footer\"><div class=\"container footer-main\"><div class=\"footer-brand\"><a class=\"wordmark wordmark-light\" href=\"/\" aria-label=\"Power Metal Works home\">" + imgTag("/IMG/LOGO.webp", { alt: "Power Metal Works Logo", className: "brand-logo", sizes: "38px" }) + "<span class=\"brand-name\">Power Metal Works<span class=\"wordmark-dot\">.</span></span></a><p>Engineering reliable power systems for industrial, solar, DISCOM, and infrastructure projects across industrial markets. Part of the Industrial Systems Division.</p><div class=\"footer-badges\" aria-hidden=\"true\"><span>ISO 9001:2015 (Cert 26MEQY80)</span><span>IEC 61439 COMPLIANT</span><span>ERDA TESTED (3600A / 800V)</span><span>FORM 4B SEGREGATION</span></div></div><div class=\"footer-links\"><strong>Explore</strong><a href=\"/products/\">Products</a><a href=\"/manufacturing-and-capabilities/\">Capabilities</a><a href=\"/about-vanguard-power-systems/\">About Power Metal Works</a><a href=\"/electrical-panels-blog/\">Insights</a><a href=\"/faqs/\">FAQs</a><a href=\"/careers/\">Careers</a></div><div class=\"footer-contact\"><strong>Project Enquiries</strong><p>Email <a href=\"mailto:sales@powermetal.com\">sales@powermetal.com</a> with your project requirements.</p><a class=\"footer-cta-link\" href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Contact the sales team</a></div></div><div class=\"container footer-bottom\"><span>&copy; Power Metal Works · Industrial Systems Division · Switchgear Engineering</span><span>Public company information · <a href=\"/workspace/\">Demo workspace</a></span></div></footer></div>";
 }
 
 const productImageMap = {
-  AMF: ["/IMG/PRODUCT_AMF_NEW_PRIMARY.jpg", "/IMG/PRODUCT_AMF_ATS_PANEL.jpg"],
-  APFC: ["/IMG/PRODUCT_APFC_THYRISTOR_OUTER.jpg", "/IMG/PRODUCT_APFC_THYRISTOR_INNER.jpg"],
-  LV: ["/IMG/LV_PANEL.png"],
-  MCC: ["/IMG/PRODUCT_MCC_BAY_2.jpg", "/IMG/PRODUCT_MCC_BAY_1.jpg"],
-  PCC: ["/IMG/PRODUCT_PCC_LINEUP_2.jpg", "/IMG/PRODUCT_PCC_LINEUP_1.jpg", "/IMG/PRODUCT_PCC_LINEUP_3.jpg"],
-  VFD: ["/IMG/PRODUCT_VFD_OUTER.jpg", "/IMG/PRODUCT_VFD_DISPLAY_WINDOW.jpg", "/IMG/PRODUCT_VFD_INNER_DRIVES.jpg", "/IMG/VFD_panel.jpg"],
-  "AC+DC": ["/IMG/ACC_PANEL.png", "/IMG/DCDB_PANEL.jpg"],
-  PDB: ["/IMG/PRODUCT_DISTRIBUTION_PANEL.jpg"],
-  MLT: ["/IMG/PRODUCT_MAIN_LT_OUTER.jpg", "/IMG/PRODUCT_MAIN_LT_INNER.jpg"],
-  SPP: ["/IMG/PRODUCT_SOLAR_POWER_PANEL.jpg"],
-  BD: ["/IMG/PRODUCT_BUS_DUCT_INSTALL.jpg", "/IMG/PRODUCT_BUS_DUCT_MODULAR.jpg"],
-  LTDB: ["/IMG/PRODUCT_LT_DISTRIBUTION_BOX.jpg"],
-  MPLR: ["/IMG/PRODUCT_MINI_PILLAR.jpg"],
-  LPDB: ["/IMG/PRODUCT_PDB_BOARD_2.jpg", "/IMG/PRODUCT_PDB_BOARD_1.jpg"],
-  PLC: ["/IMG/PRODUCT_PLC_PANEL.jpg"]
+  AMF: ["/IMG/PRODUCT_AMF_NEW_PRIMARY.webp", "/IMG/PRODUCT_AMF_ATS_PANEL.webp"],
+  APFC: ["/IMG/PRODUCT_APFC_THYRISTOR_OUTER.webp", "/IMG/PRODUCT_APFC_THYRISTOR_INNER.webp"],
+  LV: ["/IMG/LV_PANEL.webp"],
+  MCC: ["/IMG/PRODUCT_MCC_BAY_2.webp", "/IMG/PRODUCT_MCC_BAY_1.webp"],
+  PCC: ["/IMG/PRODUCT_PCC_LINEUP_2.webp", "/IMG/PRODUCT_PCC_LINEUP_1.webp", "/IMG/PRODUCT_PCC_LINEUP_3.webp"],
+  VFD: ["/IMG/PRODUCT_VFD_OUTER.webp", "/IMG/PRODUCT_VFD_DISPLAY_WINDOW.webp", "/IMG/PRODUCT_VFD_INNER_DRIVES.webp", "/IMG/VFD_panel.webp"],
+  "AC+DC": ["/IMG/ACC_PANEL.webp", "/IMG/DCDB_PANEL.webp"],
+  PDB: ["/IMG/PRODUCT_DISTRIBUTION_PANEL.webp"],
+  MLT: ["/IMG/PRODUCT_MAIN_LT_OUTER.webp", "/IMG/PRODUCT_MAIN_LT_INNER.webp"],
+  SPP: ["/IMG/PRODUCT_SOLAR_POWER_PANEL.webp"],
+  BD: ["/IMG/PRODUCT_BUS_DUCT_INSTALL.webp", "/IMG/PRODUCT_BUS_DUCT_MODULAR.webp"],
+  LTDB: ["/IMG/PRODUCT_LT_DISTRIBUTION_BOX.webp"],
+  MPLR: ["/IMG/PRODUCT_MINI_PILLAR.webp"],
+  LPDB: ["/IMG/PRODUCT_PDB_BOARD_2.webp", "/IMG/PRODUCT_PDB_BOARD_1.webp"],
+  PLC: ["/IMG/PRODUCT_PLC_PANEL.webp"]
 };
 
 const RIGHT_ARROW_SVG = "<svg width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10\"/><path d=\"M9 4l4 4-4 4\"/></svg>";
+
+const CARD_SIZES = "(max-width: 760px) 100vw, 380px";
+
+function slideAttrs(images) {
+  return " data-slides=\"" + escapeHtml(JSON.stringify(images)) + "\" data-srcsets=\"" + escapeHtml(JSON.stringify(images.map((src) => imageInfo(src).srcset))) + "\"";
+}
 
 function cardLink(path, title, description, eyebrow, mark, specs = [], images = [], options = {}) {
   const isFeatured = Boolean(options && options.featured);
@@ -929,7 +938,7 @@ function cardLink(path, title, description, eyebrow, mark, specs = [], images = 
       + "<button type=\"button\" class=\"card-slider-btn card-slider-next\" aria-label=\"Next photo of " + escapeHtml(title) + "\">&#8250;</button>"
       + dotsHtml
     : "";
-  const mediaAttr = multi ? " data-slides=\"" + escapeHtml(JSON.stringify(resolvedImages)) + "\" data-slide-index=\"0\" tabindex=\"0\" role=\"region\" aria-label=\"" + escapeHtml(title) + " photos\"" : "";
+  const mediaAttr = multi ? slideAttrs(resolvedImages) + " data-slide-index=\"0\" tabindex=\"0\" role=\"region\" aria-label=\"" + escapeHtml(title) + " photos\"" : "";
   const testHighlightsHtml = verifiedTests.length
     ? "<div class=\"card-test-highlights\" aria-label=\"Verified ERDA type tests\">"
       + verifiedTests.map((t) => "<span class=\"card-test-pill\"><span class=\"test-callout-dot\" aria-hidden=\"true\"></span>" + escapeHtml(t.label) + "</span>").join("")
@@ -939,7 +948,7 @@ function cardLink(path, title, description, eyebrow, mark, specs = [], images = 
   return "<article class=\"catalog-card" + (isFeatured ? " catalog-card-featured" : "") + "\">"
     + "<div class=\"catalog-card-top\"><span class=\"product-mark\" aria-hidden=\"true\">" + escapeHtml(mark || "TR") + "</span><div class=\"catalog-card-meta-tags\">" + (isFeatured ? "<span class=\"card-highlight-pill\">FEATURED</span>" : "") + "<span class=\"card-family-tag\">" + escapeHtml(eyebrow || "Product") + "</span></div></div>"
     + (imgSrc
-        ? "<div class=\"card-image" + (multi ? " card-has-slider" : "") + "\"" + mediaAttr + "><img class=\"card-slide-img\" src=\"" + imgSrc + "\" alt=\"" + escapeHtml(title) + "\" loading=\"lazy\" />" + sliderHtml + "</div>"
+        ? "<div class=\"card-image" + (multi ? " card-has-slider" : "") + "\"" + mediaAttr + ">" + imgTag(imgSrc, { alt: title, className: "card-slide-img", sizes: CARD_SIZES }) + sliderHtml + "</div>"
         : "<div class=\"card-image card-image-placeholder\" aria-hidden=\"true\"><span class=\"placeholder-mark\">" + escapeHtml(mark || "TR") + "</span><span class=\"placeholder-tag\">ENGINEERING SPECIFICATION</span></div>")
     + "<div class=\"card-copy\"><h3><a href=\"" + path + "\">" + escapeHtml(title) + "</a></h3><p>" + escapeHtml(description) + "</p>" + testHighlightsHtml + "</div>"
     + (tenderSpecs ? "<div class=\"card-tender-matrix\" aria-label=\"Tender specifications\">" + tenderSpecs + "</div>" : "")
@@ -952,7 +961,7 @@ function renderProductCard(product, options = {}) {
 
 function articleCard(article) {
   const imgHtml = article.image
-    ? "<div class=\"article-card-image\"><img src=\"" + article.image + "\" alt=\"" + escapeHtml(article.title) + "\" loading=\"lazy\" /></div>"
+    ? "<div class=\"article-card-image\">" + imgTag(article.image, { alt: article.title, sizes: CARD_SIZES }) + "</div>"
     : "";
   return "<article class=\"article-card\">" + imgHtml + "<div class=\"article-card-meta\"><span>" + escapeHtml(article.category) + "</span><span aria-hidden=\"true\">·</span><span>" + escapeHtml(article.read) + "</span></div><h2><a href=\"" + article.path + "\">" + escapeHtml(article.title) + "</a></h2><p>" + escapeHtml(article.excerpt) + "</p><a class=\"text-link\" href=\"" + article.path + "\">Read article</a></article>";
 }
@@ -976,7 +985,7 @@ export const certificateData = [
     scope: "Design, Manufacturing, Assembly, Testing, Supply, and Installation of L.T. Panels (PCC, MCC, PDB, APFC, Busduct, Feeder Pillar, SPM) & Cable Trays",
     issueDate: "17-04-2026",
     expiryDate: "16-04-2029",
-    image: "/IMG/CERT_ISO_9001_2015.png",
+    image: "/IMG/CERT_ISO_9001_2015.webp",
     alt: "Power Metal Works ISO 9001:2015 Certificate of Registration 26MEQY80 for LT Panels, PCC, MCC, APFC and Busduct manufacturing"
   },
   {
@@ -992,7 +1001,7 @@ export const certificateData = [
     scope: "Temperature-Rise Limits (Cl. 10.10) & Complete Assembly Verification (Cl. 10.10.2.3.5) on 800 V, 3600 A, 50 Hz 3-Phase Solar Panel with 400 A & 250 A MCCB Feeders, Horizontal & Vertical Busbars",
     issueDate: "24-09-2026",
     expiryDate: "",
-    image: "/IMG/CERT_ERDA_TEMP_RISE_3600A.png",
+    image: "/IMG/CERT_ERDA_TEMP_RISE_3600A.webp",
     alt: "ERDA Electrical Test Report RP-2627-022777 Temperature-Rise Verification for 800 V 3600 A Solar Panel per IEC 61439-1 and 2"
   },
   {
@@ -1008,7 +1017,7 @@ export const certificateData = [
     scope: "Short-Circuit Withstand Strength Test on Main & Vertical Busbars (Cl. 10.11.5.3.3) and Protective Circuit (Cl. 10.5.3.5 & 10.11.5.6) on 800 V AC (Ui 1000 V), 3600 A, 50 Hz 3-Phase Solar LT Panel",
     issueDate: "05-10-2026",
     expiryDate: "",
-    image: "/IMG/CERT_ERDA_SHORT_CIRCUIT_3600A.png",
+    image: "/IMG/CERT_ERDA_SHORT_CIRCUIT_3600A.webp",
     alt: "ERDA Electrical Test Report RP-2627-024341 Short-Circuit Withstand Strength Verification for 800 V AC 3600 A Solar LT Panel per IEC 61439-1 and 2"
   }
 ];
@@ -1023,7 +1032,7 @@ function certCard(cert) {
     + "<div class=\"cert-thumb-wrap\">"
     + "<button type=\"button\" class=\"cert-thumb-btn\" data-cert-open=\"" + escapeHtml(cert.id) + "\" aria-label=\"View official " + escapeHtml(cert.title) + " (view-only)\">"
     + "<div class=\"cert-shield\" aria-hidden=\"true\"></div>"
-    + "<img src=\"" + cert.image + "\" alt=\"" + escapeHtml(cert.alt) + "\" class=\"cert-img\" width=\"480\" height=\"640\" loading=\"lazy\" draggable=\"false\" oncontextmenu=\"return false;\" ondragstart=\"return false;\" />"
+    + imgTag(cert.image, { alt: cert.alt, className: "cert-img", sizes: "(max-width: 760px) 100vw, 360px", attrs: "draggable=\"false\" oncontextmenu=\"return false;\" ondragstart=\"return false;\"" })
     + "<span class=\"cert-zoom-overlay\" aria-hidden=\"true\">"
     + "<svg class=\"cert-zoom-icon\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"M21 21l-4.35-4.35M11 8v6M8 11h6\"/></svg>"
     + "<span>View Certificate (Protected)</span>"
@@ -1078,7 +1087,7 @@ function renderCertificatesSection(options = {}) {
     + "<span>POWER METAL WORKS · VERIFIED AUDIT COPY · DO NOT REPRODUCE OR PRINT</span>"
     + "</div>"
     + "<div class=\"cert-modal-shield\" aria-hidden=\"true\"></div>"
-    + "<img src=\"\" alt=\"\" id=\"cert-modal-img\" class=\"cert-modal-img\" draggable=\"false\" oncontextmenu=\"return false;\" ondragstart=\"return false;\" />"
+    + "<img alt=\"\" width=\"480\" height=\"640\" sizes=\"(max-width: 900px) 100vw, 880px\" id=\"cert-modal-img\" class=\"cert-modal-img\" draggable=\"false\" oncontextmenu=\"return false;\" ondragstart=\"return false;\" />"
     + "</div>"
     + "<div class=\"cert-modal-footer\">"
     + "<div class=\"cert-modal-meta\">"
@@ -1130,7 +1139,7 @@ function renderHome() {
   const heroSlides = [pccProduct, ...remainingFeatured, ...remainingAdditional].filter(Boolean).map((product) => {
     const isPcc = product.path === "/products/power-control-centre/";
     const isVfd = product.path === "/products/variable-frequency-drive-panels/";
-    const imgSrc = isVfd ? "/IMG/VFD_panel.jpg" : ((product.images && product.images[0]) || (productImageMap[product.mark] && productImageMap[product.mark][0]) || "/IMG/PRODUCT_PCC_LINEUP_2.jpg");
+    const imgSrc = isVfd ? "/IMG/VFD_panel.webp" : ((product.images && product.images[0]) || (productImageMap[product.mark] && productImageMap[product.mark][0]) || "/IMG/PRODUCT_PCC_LINEUP_2.webp");
     return {
       path: product.path,
       title: isPcc ? "6300 A Power Control Centre & LT Switchgear" : product.title,
@@ -1141,12 +1150,12 @@ function renderHome() {
   });
   const firstHero = heroSlides[0];
   const heroSlidesMetaJson = escapeHtml(JSON.stringify(heroSlides.map(({ path, title, subtitle }) => ({ path, title, subtitle }))));
-  const heroSlidesImgHtml = heroSlides.map((slide, idx) => "<div class=\"hero-showcase-slide\"><img src=\"" + slide.image + "\" alt=\"" + escapeHtml(slide.alt) + "\" width=\"640\" height=\"440\" decoding=\"async\"" + (idx > 0 ? " aria-hidden=\"true\"" : "") + " /></div>").join("");
+  const heroSlidesImgHtml = heroSlides.map((slide, idx) => "<div class=\"hero-showcase-slide\">" + imgTag(slide.image, { alt: slide.alt, sizes: "(max-width: 1040px) 100vw, 600px", priority: idx === 0, attrs: idx > 0 ? "aria-hidden=\"true\"" : "" }) + "</div>").join("");
   const heroDotsHtml = heroSlides.map((slide, idx) => "<button type=\"button\" class=\"card-slider-dot" + (idx === 0 ? " is-active" : "") + "\" data-slide-index=\"" + idx + "\" aria-label=\"Show " + escapeHtml(slide.title) + " (" + (idx + 1) + " of " + heroSlides.length + ")\"" + (idx === 0 ? " aria-current=\"true\"" : "") + "></button>").join("");
   const viewAllLink = (variantClass) => "<a class=\"button " + variantClass + "\" href=\"/products/\" aria-label=\"View all " + productData.length + " product families\"><span>View All Products</span>" + RIGHT_ARROW_SVG + "</a>";
-  return "<main id=\"main\"><section class=\"home-hero\"><div class=\"container hero-grid\"><div class=\"hero-copy\"><h1>Low-voltage switchgear and power control panels.</h1><p class=\"hero-lead\">Type-tested low-voltage switchgear, solar balance-of-plant distribution, and motor control centres engineered for EPC contractors, solar developers, and industrial utilities.</p><div class=\"hero-actions\"><a class=\"button button-accent\" href=\"/products/\">Explore solutions</a><a class=\"button button-outline\" href=\"/about-vanguard-power-systems/\">About Power Metal Works</a></div><p class=\"hero-location\"><span class=\"location-line\"></span>ISO 9001:2015 (Cert No. 26MEQY80) · IEC 61439-1 &amp; 2</p></div><div class=\"hero-art\"><figure class=\"hero-hardware-frame\" id=\"hero-hardware-showcase\" data-hero-slides=\"" + heroSlidesMetaJson + "\" data-slide-index=\"0\"><div class=\"hero-hardware-media\" id=\"hero-showcase-media\" tabindex=\"0\" role=\"region\" aria-roledescription=\"carousel\" aria-label=\"Power Metal Works product showcase slider\"><div class=\"hero-showcase-track\" id=\"hero-showcase-track\">" + heroSlidesImgHtml + "</div><span class=\"card-slider-counter\" id=\"hero-showcase-counter\" aria-live=\"polite\">1 / " + heroSlides.length + "</span><button type=\"button\" class=\"card-slider-btn card-slider-prev\" id=\"hero-showcase-prev\" aria-label=\"Previous product slide\">&#8249;</button><button type=\"button\" class=\"card-slider-btn card-slider-next\" id=\"hero-showcase-next\" aria-label=\"Next product slide\">&#8250;</button><div class=\"card-slider-dots hero-showcase-dots\" id=\"hero-showcase-dots\">" + heroDotsHtml + "</div></div><figcaption class=\"hero-hardware-caption\"><div><strong id=\"hero-showcase-title\">" + escapeHtml(firstHero.title) + "</strong><span id=\"hero-showcase-spec\">" + escapeHtml(firstHero.subtitle) + "</span></div><a id=\"hero-showcase-link\" href=\"" + firstHero.path + "\">Specifications</a></figcaption></figure></div></div><div class=\"container hero-bottom\"><span>LOW VOLTAGE (LT)</span><span>SOLAR BALANCE-OF-PLANT</span><span>DISTRIBUTION AND PROTECTION</span><span>SPEC: IEC 61439</span><span class=\"hero-bottom-note\">Industrial Systems Division · Switchgear Engineering &amp; Works</span></div></section><section class=\"intro-band\"><div class=\"container intro-band-grid intro-with-sld\"><div class=\"intro-copy-col\"><h2>Custom switchgear built to project single-line diagrams.</h2><p>Power Metal Works designs and manufactures electrical power distribution systems and control panels for industrial, commercial, infrastructure, and renewable energy projects.</p><p class=\"intro-secondary\">Every assembly is engineered around approved load schedules, prospective fault levels (up to 65 kA), and compartmentalized Form 3B or Form 4B maintenance clearance.</p><a class=\"text-link\" href=\"/about-vanguard-power-systems/\">About Power Metal Works</a></div><div class=\"intro-sld-col\"><div class=\"sld-console\" role=\"region\" aria-label=\"Power Metal Works 415V LT Switchgear Single-Line Diagram Simulator\"><div class=\"sld-header\"><div class=\"sld-header-brand\"><span class=\"sld-brand-tag\">Single-Line Architecture</span><span class=\"sld-title\">415 V LT SWITCHGEAR REFERENCE</span></div><div class=\"sld-status-pill\"><span class=\"status-beacon\" aria-hidden=\"true\"><i class=\"beacon-core\"></i></span><span class=\"sld-status-text\">SYSTEM NORMAL · 50.0 Hz</span></div></div><div class=\"sld-kpi-row\"><div class=\"sld-kpi-item\"><span class=\"kpi-label\">LINE VOLTAGE</span><div class=\"kpi-value-wrap\"><span class=\"kpi-val\" id=\"sld-volts\">415.2</span><span class=\"kpi-unit\">VAC</span></div></div><div class=\"sld-kpi-item\"><span class=\"kpi-label\">GRID FREQ</span><div class=\"kpi-value-wrap\"><span class=\"kpi-val\" id=\"sld-freq\">50.00</span><span class=\"kpi-unit\">Hz</span></div></div><div class=\"sld-kpi-item\"><span class=\"kpi-label\">ACTIVE LOAD</span><div class=\"kpi-value-wrap\"><span class=\"kpi-val\" id=\"sld-load\">1,840</span><span class=\"kpi-unit\">kVA</span></div></div><div class=\"sld-kpi-item\"><span class=\"kpi-label\">POWER FACTOR</span><div class=\"kpi-value-wrap\"><span class=\"kpi-val\" id=\"sld-pf\">0.99</span><span class=\"kpi-unit\">LAG</span></div></div></div><div class=\"sld-schematic-wrap\"><svg class=\"sld-svg\" viewBox=\"0 0 440 160\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"rgba(0, 210, 190, 0.08)\" stroke-width=\"1\" stroke-dasharray=\"3 3\"><line x1=\"10\" y1=\"42\" x2=\"430\" y2=\"42\" /><line x1=\"10\" y1=\"88\" x2=\"430\" y2=\"88\" /><line x1=\"10\" y1=\"134\" x2=\"430\" y2=\"134\" /><line x1=\"110\" y1=\"10\" x2=\"110\" y2=\"150\" /><line x1=\"220\" y1=\"10\" x2=\"220\" y2=\"150\" /><line x1=\"330\" y1=\"10\" x2=\"330\" y2=\"150\" /></g><path d=\"M 55 12 L 55 48 L 105 48\" stroke=\"#00d2be\" stroke-width=\"2\" /><rect x=\"28\" y=\"16\" width=\"54\" height=\"26\" rx=\"3\" fill=\"#071518\" stroke=\"#00d2be\" stroke-width=\"1.5\" /><text x=\"55\" y=\"27\" fill=\"#8faea0\" font-family=\"monospace\" font-size=\"7\" font-weight=\"bold\" text-anchor=\"middle\">INCOMER</text><text x=\"55\" y=\"37\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"8\" font-weight=\"bold\" text-anchor=\"middle\" id=\"svg-acb-text\">3200A ACB</text><line x1=\"105\" y1=\"44\" x2=\"425\" y2=\"44\" stroke=\"#ef4444\" stroke-width=\"2\" /><line x1=\"105\" y1=\"44\" x2=\"425\" y2=\"44\" stroke=\"#ffffff\" stroke-width=\"1.2\" stroke-dasharray=\"10 30\" class=\"busbar-vector-pulse pulse-r\" /><line x1=\"105\" y1=\"50\" x2=\"425\" y2=\"50\" stroke=\"#f59e0b\" stroke-width=\"2\" /><line x1=\"105\" y1=\"50\" x2=\"425\" y2=\"50\" stroke=\"#ffffff\" stroke-width=\"1.2\" stroke-dasharray=\"10 30\" class=\"busbar-vector-pulse pulse-y\" /><line x1=\"105\" y1=\"56\" x2=\"425\" y2=\"56\" stroke=\"#38bdf8\" stroke-width=\"2\" /><line x1=\"105\" y1=\"56\" x2=\"425\" y2=\"56\" stroke=\"#ffffff\" stroke-width=\"1.2\" stroke-dasharray=\"10 30\" class=\"busbar-vector-pulse pulse-b\" /><text x=\"430\" y=\"47\" fill=\"#ef4444\" font-family=\"monospace\" font-size=\"7\" font-weight=\"bold\">R</text><text x=\"430\" y=\"53\" fill=\"#f59e0b\" font-family=\"monospace\" font-size=\"7\" font-weight=\"bold\">Y</text><text x=\"430\" y=\"59\" fill=\"#38bdf8\" font-family=\"monospace\" font-size=\"7\" font-weight=\"bold\">B</text><path d=\"M 155 56 L 155 90\" stroke=\"#f59e0b\" stroke-width=\"1.6\" /><circle cx=\"155\" cy=\"56\" r=\"2.5\" fill=\"#f59e0b\" /><rect x=\"130\" y=\"90\" width=\"50\" height=\"42\" rx=\"3\" fill=\"#071518\" stroke=\"#e07a1e\" stroke-width=\"1\" /><text x=\"155\" y=\"102\" fill=\"#f7a84e\" font-family=\"monospace\" font-size=\"6.5\" font-weight=\"bold\" text-anchor=\"middle\">SOLAR BoP</text><text x=\"155\" y=\"115\" fill=\"#faf8f4\" font-family=\"monospace\" font-size=\"8.5\" font-weight=\"bold\" text-anchor=\"middle\">800 kW</text><text x=\"155\" y=\"126\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"6.5\" text-anchor=\"middle\">● SYNC ON</text><path d=\"M 235 56 L 235 90\" stroke=\"#00d2be\" stroke-width=\"1.6\" /><circle cx=\"235\" cy=\"56\" r=\"2.5\" fill=\"#00d2be\" /><rect x=\"210\" y=\"90\" width=\"50\" height=\"42\" rx=\"3\" fill=\"#071518\" stroke=\"#00d2be\" stroke-width=\"1\" /><text x=\"235\" y=\"102\" fill=\"#64f4cf\" font-family=\"monospace\" font-size=\"6.5\" font-weight=\"bold\" text-anchor=\"middle\">MCC FEEDER</text><text x=\"235\" y=\"115\" fill=\"#faf8f4\" font-family=\"monospace\" font-size=\"8.5\" font-weight=\"bold\" text-anchor=\"middle\">630 kW</text><text x=\"235\" y=\"126\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"6.5\" text-anchor=\"middle\">● 1280A LOAD</text><path d=\"M 315 56 L 315 90\" stroke=\"#b46a36\" stroke-width=\"1.6\" /><circle cx=\"315\" cy=\"56\" r=\"2.5\" fill=\"#b46a36\" /><rect x=\"290\" y=\"90\" width=\"50\" height=\"42\" rx=\"3\" fill=\"#071518\" stroke=\"#b46a36\" stroke-width=\"1\" /><text x=\"315\" y=\"102\" fill=\"#f7a84e\" font-family=\"monospace\" font-size=\"6.5\" font-weight=\"bold\" text-anchor=\"middle\">APFC BANK</text><text x=\"315\" y=\"115\" fill=\"#faf8f4\" font-family=\"monospace\" font-size=\"8.5\" font-weight=\"bold\" text-anchor=\"middle\">400 kVAr</text><text x=\"315\" y=\"126\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"6.5\" text-anchor=\"middle\">● PF 0.99</text><path d=\"M 390 56 L 390 90\" stroke=\"#38bdf8\" stroke-width=\"1.6\" /><circle cx=\"390\" cy=\"56\" r=\"2.5\" fill=\"#38bdf8\" /><rect x=\"365\" y=\"90\" width=\"50\" height=\"42\" rx=\"3\" fill=\"#071518\" stroke=\"#38bdf8\" stroke-width=\"1\" /><text x=\"390\" y=\"102\" fill=\"#93c5fd\" font-family=\"monospace\" font-size=\"6.5\" font-weight=\"bold\" text-anchor=\"middle\">PCC FEEDER</text><text x=\"390\" y=\"115\" fill=\"#faf8f4\" font-family=\"monospace\" font-size=\"8.5\" font-weight=\"bold\" text-anchor=\"middle\">1600 A</text><text x=\"390\" y=\"126\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"6.5\" text-anchor=\"middle\">● BALANCED</text></svg></div><div class=\"sld-telemetry-strip\"><div class=\"sld-scope-box\"><div class=\"sld-scope-head\"><span>50Hz 3-PHASE WAVEFORM</span><span class=\"sld-thd\">THD &lt; 1.8%</span></div><svg class=\"sld-waveform-svg\" viewBox=\"0 0 180 24\" preserveAspectRatio=\"none\"><path class=\"wave-r\" d=\"M0 12 Q22.5 1 45 12 T90 12 T135 12 T180 12\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"1.5\" /><path class=\"wave-y\" d=\"M0 12 Q22.5 23 45 12 T90 12 T135 12 T180 12\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"1.5\" /><path class=\"wave-b\" d=\"M0 12 Q22.5 7 45 12 T90 12 T135 12 T180 12\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"1.5\" /></svg></div><div class=\"sld-phase-volts\"><div class=\"phase-pill phase-r\"><span>R-N</span><strong id=\"volts-r\">240.2 V</strong></div><div class=\"phase-pill phase-y\"><span>Y-N</span><strong id=\"volts-y\">239.8 V</strong></div><div class=\"phase-pill phase-b\"><span>B-N</span><strong id=\"volts-b\">240.5 V</strong></div></div></div><div class=\"sld-footer\"><div class=\"sld-cert-tags\"><span>ERDA TESTED · 50 kA / 1s</span><span>IEC 61439-1/2</span><span>FORM 4B</span></div><button class=\"sld-breaker-btn is-energized\" type=\"button\" aria-pressed=\"true\" aria-label=\"Toggle Main Incomer ACB Breaker\"><span class=\"breaker-dot\"></span><span class=\"breaker-label\">INCOMER ACB: CLOSED</span></button></div></div><div class=\"sld-facility-pill\" aria-hidden=\"true\"><span class=\"pill-dot\"></span><span class=\"pill-text\"><strong>IEC 61439-1 &amp; 2</strong> · 415 V 3-Phase Distribution Architecture · ERDA Tested</span></div></div></div></section><section class=\"facts-band\"><div class=\"container facts-grid facts-grid-3\"><div class=\"fact-card\"><strong>Integrated</strong><span>fabrication, busbar<br>and assembly works</span><small class=\"fact-tag\">FACILITY</small></div><div class=\"fact-card\"><strong>ERDA Tested</strong><span>type-tested<br>assemblies</span><small class=\"fact-tag\">TESTED</small></div><div class=\"fact-card\"><strong>In-house</strong><span>design, engineering<br>and busbar fabrication</span><small class=\"fact-tag\">ENGINEERING</small></div><div class=\"facts-summary\"><p>Published company facts<br><small>from Power Metal Works public materials</small></p></div></div></section>"
+  return "<main id=\"main\"><section class=\"home-hero\"><div class=\"container hero-grid\"><div class=\"hero-copy\"><h1>Low-voltage switchgear and power control panels.</h1><p class=\"hero-lead\">Type-tested low-voltage switchgear, solar balance-of-plant distribution, and motor control centres engineered for EPC contractors, solar developers, and industrial utilities.</p><div class=\"hero-actions\"><a class=\"button button-accent\" href=\"/products/\">Explore solutions</a><a class=\"button button-outline\" href=\"/about-vanguard-power-systems/\">About Power Metal Works</a></div><p class=\"hero-location\"><span class=\"location-line\"></span>ISO 9001:2015 (Cert No. 26MEQY80) · IEC 61439-1 &amp; 2</p></div><div class=\"hero-art\"><figure class=\"hero-hardware-frame\" id=\"hero-hardware-showcase\" data-hero-slides=\"" + heroSlidesMetaJson + "\" data-slide-index=\"0\"><div class=\"hero-hardware-media\" id=\"hero-showcase-media\" tabindex=\"0\" role=\"region\" aria-roledescription=\"carousel\" aria-label=\"Power Metal Works product showcase slider\"><div class=\"hero-showcase-track\" id=\"hero-showcase-track\">" + heroSlidesImgHtml + "</div><span class=\"card-slider-counter\" id=\"hero-showcase-counter\" aria-live=\"polite\">1 / " + heroSlides.length + "</span><button type=\"button\" class=\"card-slider-btn card-slider-prev\" id=\"hero-showcase-prev\" aria-label=\"Previous product slide\">&#8249;</button><button type=\"button\" class=\"card-slider-btn card-slider-next\" id=\"hero-showcase-next\" aria-label=\"Next product slide\">&#8250;</button><div class=\"card-slider-dots hero-showcase-dots\" id=\"hero-showcase-dots\">" + heroDotsHtml + "</div></div><figcaption class=\"hero-hardware-caption\"><div><strong id=\"hero-showcase-title\">" + escapeHtml(firstHero.title) + "</strong><span id=\"hero-showcase-spec\">" + escapeHtml(firstHero.subtitle) + "</span></div><a id=\"hero-showcase-link\" href=\"" + firstHero.path + "\">Specifications</a></figcaption></figure></div></div><div class=\"container hero-bottom\"><span>LOW VOLTAGE (LT)</span><span>SOLAR BALANCE-OF-PLANT</span><span>DISTRIBUTION AND PROTECTION</span><span>SPEC: IEC 61439</span><span class=\"hero-bottom-note\">Industrial Systems Division · Switchgear Engineering &amp; Works</span></div></section><section class=\"intro-band\"><div class=\"container intro-band-grid intro-with-sld\"><div class=\"intro-copy-col\"><h2>Custom switchgear built to project single-line diagrams.</h2><p>Power Metal Works designs and manufactures electrical power distribution systems and control panels for industrial, commercial, infrastructure, and renewable energy projects.</p><p class=\"intro-secondary\">Every assembly is engineered around approved load schedules, prospective fault levels (up to 65 kA), and compartmentalized Form 3B or Form 4B maintenance clearance.</p><a class=\"text-link\" href=\"/about-vanguard-power-systems/\">About Power Metal Works</a></div><div class=\"intro-sld-col\"><div class=\"sld-console\" role=\"region\" aria-label=\"Power Metal Works 415V LT Switchgear Single-Line Diagram Simulator\"><div class=\"sld-header\"><div class=\"sld-header-brand\"><span class=\"sld-brand-tag\">Single-Line Architecture</span><span class=\"sld-title\">415 V LT SWITCHGEAR REFERENCE</span></div><div class=\"sld-status-pill\"><span class=\"status-beacon\" aria-hidden=\"true\"><i class=\"beacon-core\"></i></span><span class=\"sld-status-text\">SYSTEM NORMAL · 50.0 Hz</span></div></div><div class=\"sld-kpi-row\"><div class=\"sld-kpi-item\"><span class=\"kpi-label\">LINE VOLTAGE</span><div class=\"kpi-value-wrap\"><span class=\"kpi-val\" id=\"sld-volts\">415.2</span><span class=\"kpi-unit\">VAC</span></div></div><div class=\"sld-kpi-item\"><span class=\"kpi-label\">GRID FREQ</span><div class=\"kpi-value-wrap\"><span class=\"kpi-val\" id=\"sld-freq\">50.00</span><span class=\"kpi-unit\">Hz</span></div></div><div class=\"sld-kpi-item\"><span class=\"kpi-label\">ACTIVE LOAD</span><div class=\"kpi-value-wrap\"><span class=\"kpi-val\" id=\"sld-load\">1,840</span><span class=\"kpi-unit\">kVA</span></div></div><div class=\"sld-kpi-item\"><span class=\"kpi-label\">POWER FACTOR</span><div class=\"kpi-value-wrap\"><span class=\"kpi-val\" id=\"sld-pf\">0.99</span><span class=\"kpi-unit\">LAG</span></div></div></div><div class=\"sld-schematic-wrap\"><svg class=\"sld-svg\" viewBox=\"0 0 440 160\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"rgba(0, 210, 190, 0.08)\" stroke-width=\"1\" stroke-dasharray=\"3 3\"><line x1=\"10\" y1=\"42\" x2=\"430\" y2=\"42\" /><line x1=\"10\" y1=\"88\" x2=\"430\" y2=\"88\" /><line x1=\"10\" y1=\"134\" x2=\"430\" y2=\"134\" /><line x1=\"110\" y1=\"10\" x2=\"110\" y2=\"150\" /><line x1=\"220\" y1=\"10\" x2=\"220\" y2=\"150\" /><line x1=\"330\" y1=\"10\" x2=\"330\" y2=\"150\" /></g><path d=\"M 55 12 L 55 48 L 105 48\" stroke=\"#00d2be\" stroke-width=\"2\" /><rect x=\"28\" y=\"16\" width=\"54\" height=\"26\" rx=\"3\" fill=\"#071518\" stroke=\"#00d2be\" stroke-width=\"1.5\" /><text x=\"55\" y=\"27\" fill=\"#8faea0\" font-family=\"monospace\" font-size=\"7\" font-weight=\"bold\" text-anchor=\"middle\">INCOMER</text><text x=\"55\" y=\"37\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"8\" font-weight=\"bold\" text-anchor=\"middle\" id=\"svg-acb-text\">3200A ACB</text><line x1=\"105\" y1=\"44\" x2=\"425\" y2=\"44\" stroke=\"#ef4444\" stroke-width=\"2\" /><line x1=\"105\" y1=\"44\" x2=\"425\" y2=\"44\" stroke=\"#ffffff\" stroke-width=\"1.2\" stroke-dasharray=\"10 30\" class=\"busbar-vector-pulse pulse-r\" /><line x1=\"105\" y1=\"50\" x2=\"425\" y2=\"50\" stroke=\"#f59e0b\" stroke-width=\"2\" /><line x1=\"105\" y1=\"50\" x2=\"425\" y2=\"50\" stroke=\"#ffffff\" stroke-width=\"1.2\" stroke-dasharray=\"10 30\" class=\"busbar-vector-pulse pulse-y\" /><line x1=\"105\" y1=\"56\" x2=\"425\" y2=\"56\" stroke=\"#38bdf8\" stroke-width=\"2\" /><line x1=\"105\" y1=\"56\" x2=\"425\" y2=\"56\" stroke=\"#ffffff\" stroke-width=\"1.2\" stroke-dasharray=\"10 30\" class=\"busbar-vector-pulse pulse-b\" /><text x=\"430\" y=\"47\" fill=\"#ef4444\" font-family=\"monospace\" font-size=\"7\" font-weight=\"bold\">R</text><text x=\"430\" y=\"53\" fill=\"#f59e0b\" font-family=\"monospace\" font-size=\"7\" font-weight=\"bold\">Y</text><text x=\"430\" y=\"59\" fill=\"#38bdf8\" font-family=\"monospace\" font-size=\"7\" font-weight=\"bold\">B</text><path d=\"M 155 56 L 155 90\" stroke=\"#f59e0b\" stroke-width=\"1.6\" /><circle cx=\"155\" cy=\"56\" r=\"2.5\" fill=\"#f59e0b\" /><rect x=\"130\" y=\"90\" width=\"50\" height=\"42\" rx=\"3\" fill=\"#071518\" stroke=\"#e07a1e\" stroke-width=\"1\" /><text x=\"155\" y=\"102\" fill=\"#f7a84e\" font-family=\"monospace\" font-size=\"6.5\" font-weight=\"bold\" text-anchor=\"middle\">SOLAR BoP</text><text x=\"155\" y=\"115\" fill=\"#faf8f4\" font-family=\"monospace\" font-size=\"8.5\" font-weight=\"bold\" text-anchor=\"middle\">800 kW</text><text x=\"155\" y=\"126\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"6.5\" text-anchor=\"middle\">● SYNC ON</text><path d=\"M 235 56 L 235 90\" stroke=\"#00d2be\" stroke-width=\"1.6\" /><circle cx=\"235\" cy=\"56\" r=\"2.5\" fill=\"#00d2be\" /><rect x=\"210\" y=\"90\" width=\"50\" height=\"42\" rx=\"3\" fill=\"#071518\" stroke=\"#00d2be\" stroke-width=\"1\" /><text x=\"235\" y=\"102\" fill=\"#64f4cf\" font-family=\"monospace\" font-size=\"6.5\" font-weight=\"bold\" text-anchor=\"middle\">MCC FEEDER</text><text x=\"235\" y=\"115\" fill=\"#faf8f4\" font-family=\"monospace\" font-size=\"8.5\" font-weight=\"bold\" text-anchor=\"middle\">630 kW</text><text x=\"235\" y=\"126\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"6.5\" text-anchor=\"middle\">● 1280A LOAD</text><path d=\"M 315 56 L 315 90\" stroke=\"#b46a36\" stroke-width=\"1.6\" /><circle cx=\"315\" cy=\"56\" r=\"2.5\" fill=\"#b46a36\" /><rect x=\"290\" y=\"90\" width=\"50\" height=\"42\" rx=\"3\" fill=\"#071518\" stroke=\"#b46a36\" stroke-width=\"1\" /><text x=\"315\" y=\"102\" fill=\"#f7a84e\" font-family=\"monospace\" font-size=\"6.5\" font-weight=\"bold\" text-anchor=\"middle\">APFC BANK</text><text x=\"315\" y=\"115\" fill=\"#faf8f4\" font-family=\"monospace\" font-size=\"8.5\" font-weight=\"bold\" text-anchor=\"middle\">400 kVAr</text><text x=\"315\" y=\"126\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"6.5\" text-anchor=\"middle\">● PF 0.99</text><path d=\"M 390 56 L 390 90\" stroke=\"#38bdf8\" stroke-width=\"1.6\" /><circle cx=\"390\" cy=\"56\" r=\"2.5\" fill=\"#38bdf8\" /><rect x=\"365\" y=\"90\" width=\"50\" height=\"42\" rx=\"3\" fill=\"#071518\" stroke=\"#38bdf8\" stroke-width=\"1\" /><text x=\"390\" y=\"102\" fill=\"#93c5fd\" font-family=\"monospace\" font-size=\"6.5\" font-weight=\"bold\" text-anchor=\"middle\">PCC FEEDER</text><text x=\"390\" y=\"115\" fill=\"#faf8f4\" font-family=\"monospace\" font-size=\"8.5\" font-weight=\"bold\" text-anchor=\"middle\">1600 A</text><text x=\"390\" y=\"126\" fill=\"#10b981\" font-family=\"monospace\" font-size=\"6.5\" text-anchor=\"middle\">● BALANCED</text></svg></div><div class=\"sld-telemetry-strip\"><div class=\"sld-scope-box\"><div class=\"sld-scope-head\"><span>50Hz 3-PHASE WAVEFORM</span><span class=\"sld-thd\">THD &lt; 1.8%</span></div><svg class=\"sld-waveform-svg\" viewBox=\"0 0 180 24\" preserveAspectRatio=\"none\"><path class=\"wave-r\" d=\"M0 12 Q22.5 1 45 12 T90 12 T135 12 T180 12\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"1.5\" /><path class=\"wave-y\" d=\"M0 12 Q22.5 23 45 12 T90 12 T135 12 T180 12\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"1.5\" /><path class=\"wave-b\" d=\"M0 12 Q22.5 7 45 12 T90 12 T135 12 T180 12\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"1.5\" /></svg></div><div class=\"sld-phase-volts\"><div class=\"phase-pill phase-r\"><span>R-N</span><strong id=\"volts-r\">240.2 V</strong></div><div class=\"phase-pill phase-y\"><span>Y-N</span><strong id=\"volts-y\">239.8 V</strong></div><div class=\"phase-pill phase-b\"><span>B-N</span><strong id=\"volts-b\">240.5 V</strong></div></div></div><div class=\"sld-footer\"><div class=\"sld-cert-tags\"><span>ERDA TESTED · 50 kA / 1s</span><span>IEC 61439-1/2</span><span>FORM 4B</span></div><button class=\"sld-breaker-btn is-energized\" type=\"button\" aria-pressed=\"true\" aria-label=\"Toggle Main Incomer ACB Breaker\"><span class=\"breaker-dot\"></span><span class=\"breaker-label\">INCOMER ACB: CLOSED</span></button></div></div><div class=\"sld-facility-pill\" aria-hidden=\"true\"><span class=\"pill-dot\"></span><span class=\"pill-text\"><strong>IEC 61439-1 &amp; 2</strong> · 415 V 3-Phase Distribution Architecture · ERDA Tested</span></div></div></div></section><section class=\"facts-band\"><div class=\"container facts-grid facts-grid-3\"><div class=\"fact-card\"><strong>Integrated</strong><span>fabrication, busbar<br>and assembly works</span><small class=\"fact-tag\">FACILITY</small></div><div class=\"fact-card\"><strong>ERDA Tested</strong><span>type-tested<br>assemblies</span><small class=\"fact-tag\">TESTED</small></div><div class=\"fact-card\"><strong>In-house</strong><span>design, engineering<br>and busbar fabrication</span><small class=\"fact-tag\">ENGINEERING</small></div><div class=\"facts-summary\"><p>Company facts<br><small>Power Metal Works at a glance</small></p></div></div></section>"
   + renderCertificatesSection({ isInnerPage: false })
-  + "<section class=\"section-block product-section\"><div class=\"container\"><div class=\"section-heading\"><div><h2>Low-voltage distribution and motor control assemblies.</h2></div>" + viewAllLink("button-dark catalog-view-all-btn catalog-view-all-top") + "</div><div class=\"catalog-grid home-catalog\">" + featureProducts.map((product) => renderProductCard(product)).join("") + "</div><div class=\"catalog-footer-cta\"><p class=\"catalog-footer-lead\">Explore our full range of " + productData.length + " industrial switchgear &amp; solar distribution assemblies</p><p class=\"catalog-footer-sub\">Includes VFD panels, Distribution box [AC + DC], LT distribution box, PDB panel, Mini pillar, PLC panel, Low voltage panels, Main LT panel &amp; Bus duct.</p>" + viewAllLink("button-accent catalog-view-all-btn catalog-view-all-bottom") + "</div></div></section><section class=\"capability-band\"><div class=\"container capability-grid\"><figure class=\"capability-media\"><img src=\"/IMG/PRODUCT_MCC_BAY_2.jpg\" alt=\"Motor Control Centre modular compartments and copper busbar routing\" width=\"560\" height=\"420\" loading=\"lazy\" /><figcaption>Motor Control Centre (MCC) · Draw-out &amp; Fixed Feeder Architecture</figcaption></figure><div class=\"capability-copy\"><h2>In-house fabrication, busbar processing, and testing.</h2><p>Power Metal Works' published capabilities span sheet-metal fabrication, electrolytic copper busbar processing, electrical testing, and application-specific design. Each project starts with its approved drawings and ends with a documented assembly ready for inspection.</p><a class=\"button button-accent\" href=\"/manufacturing-and-capabilities/\">Explore capabilities</a></div></div></section><section class=\"section-block insight-section\"><div class=\"container\"><div class=\"section-heading\"><div><h2>Engineering guidance for electrical installations.</h2></div><a class=\"text-link\" href=\"/electrical-panels-blog/\">All insights</a></div><div class=\"article-grid\">" + articles.slice(0, 3).map(articleCard).join("") + "</div></div></section><section class=\"contact-strip\"><div class=\"container contact-strip-inner\"><div><h2>Review project requirements with our engineering team.</h2></div><a class=\"button button-accent\" href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Talk to Power Metal Works</a></div></section></main>";
+  + "<section class=\"section-block product-section\"><div class=\"container\"><div class=\"section-heading\"><div><h2>Low-voltage distribution and motor control assemblies.</h2></div>" + viewAllLink("button-dark catalog-view-all-btn catalog-view-all-top") + "</div><div class=\"catalog-grid home-catalog\">" + featureProducts.map((product) => renderProductCard(product)).join("") + "</div><div class=\"catalog-footer-cta\"><p class=\"catalog-footer-lead\">Explore our full range of " + productData.length + " industrial switchgear &amp; solar distribution assemblies</p><p class=\"catalog-footer-sub\">Includes VFD panels, Distribution box [AC + DC], LT distribution box, PDB panel, Mini pillar, PLC panel, Low voltage panels, Main LT panel &amp; Bus duct.</p>" + viewAllLink("button-accent catalog-view-all-btn catalog-view-all-bottom") + "</div></div></section><section class=\"capability-band\"><div class=\"container capability-grid\"><figure class=\"capability-media\">" + imgTag("/IMG/PRODUCT_MCC_BAY_2.webp", { alt: "Motor Control Centre modular compartments and copper busbar routing", sizes: "(max-width: 1040px) 100vw, 560px" }) + "<figcaption>Motor Control Centre (MCC) · Draw-out &amp; Fixed Feeder Architecture</figcaption></figure><div class=\"capability-copy\"><h2>In-house fabrication, busbar processing, and testing.</h2><p>Power Metal Works' capabilities span sheet-metal fabrication, electrolytic copper busbar processing, electrical testing, and application-specific design. Each project starts with its approved drawings and ends with a documented assembly ready for inspection.</p><a class=\"button button-accent\" href=\"/manufacturing-and-capabilities/\">Explore capabilities</a></div></div></section><section class=\"section-block insight-section\"><div class=\"container\"><div class=\"section-heading\"><div><h2>Engineering guidance for electrical installations.</h2></div><a class=\"text-link\" href=\"/electrical-panels-blog/\">All insights</a></div><div class=\"article-grid\">" + articles.slice(0, 3).map(articleCard).join("") + "</div></div></section><section class=\"contact-strip\"><div class=\"container contact-strip-inner\"><div><h2>Review project requirements with our engineering team.</h2></div><a class=\"button button-accent\" href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Talk to Power Metal Works</a></div></section></main>";
 }
 
 function renderProductsList(searchValue) {
@@ -1170,7 +1179,7 @@ function renderProductsList(searchValue) {
       gridHtml = visible.map((product) => renderProductCard(product, { featured: FEATURED_PRODUCT_SET.has(product.path) })).join("");
     }
   }
-  return "<main id=\"main\">" + pageIntro(staticPages["/products/"], "intro-sand") + "<section class=\"section-block\"><div class=\"container\"><div class=\"catalog-intro\"><p>Explore the product families in Power Metal Works' public catalog. Final ratings and configurations depend on the application and approved project specification.</p><form class=\"catalog-search\" action=\"/products/\" method=\"get\" role=\"search\"><label for=\"product-search\">Find a product</label><div><input id=\"product-search\" name=\"q\" type=\"search\" value=\"" + escapeHtml(searchValue) + "\" placeholder=\"Search by product or family...\" autocomplete=\"off\"><button class=\"button button-dark\" type=\"submit\">Search</button></div></form></div><p class=\"result-count\" aria-live=\"polite\">" + visible.length + " of " + productData.length + " product families</p><div class=\"catalog-grid catalog-grid-full\">" + (gridHtml || "<div class=\"public-empty\"><h2>No matching product</h2><p>Try a different product name or browse the full range.</p><a class=\"text-link\" href=\"/products/\">Clear search</a></div>") + "</div><div class=\"catalog-note\"><span class=\"note-mark\">i</span><p>Specifications and options can change by project. Confirm the current technical schedule with Power Metal Works before procurement.</p></div></div></section></main>";
+  return "<main id=\"main\">" + pageIntro(staticPages["/products/"], "intro-sand") + "<section class=\"section-block\"><div class=\"container\"><div class=\"catalog-intro\"><p>Explore the Power Metal Works product families. Final ratings and configurations depend on the application and approved project specification.</p><form class=\"catalog-search\" action=\"/products/\" method=\"get\" role=\"search\"><label for=\"product-search\">Find a product</label><div><input id=\"product-search\" name=\"q\" type=\"search\" value=\"" + escapeHtml(searchValue) + "\" placeholder=\"Search by product or family...\" autocomplete=\"off\"><button class=\"button button-dark\" type=\"submit\">Search</button></div></form></div><p class=\"result-count\" aria-live=\"polite\">" + visible.length + " of " + productData.length + " product families</p><h2 class=\"visually-hidden\">Product families</h2><div class=\"catalog-grid catalog-grid-full\">" + (gridHtml || "<div class=\"public-empty\"><h2>No matching product</h2><p>Try a different product name or browse the full range.</p><a class=\"text-link\" href=\"/products/\">Clear search</a></div>") + "</div><div class=\"catalog-note\"><span class=\"note-mark\">i</span><p>Specifications and options can change by project. Confirm the current technical schedule with Power Metal Works before procurement.</p></div></div></section></main>";
 }
 
 function formatColonItems(items = []) {
@@ -1181,6 +1190,23 @@ function formatColonItems(items = []) {
       : escapeHtml(item);
     return "<li><span>" + content + "</span></li>";
   }).join("");
+}
+
+function faqList(items) {
+  return "<div class=\"faq-list\">" + items.map(([question, answer], index) => "<details" + (index === 0 ? " open" : "") + "><summary><span>" + escapeHtml(question) + "</span><span class=\"faq-plus\" aria-hidden=\"true\"></span></summary><div><p>" + escapeHtml(answer) + "</p></div></details>").join("") + "</div>";
+}
+
+function comparisonHtml(path) {
+  return (comparisonTables[path] || []).map(({ caption, columns, rows }) => "<div class=\"table-scroll\" role=\"region\" tabindex=\"0\" aria-label=\"" + escapeHtml(caption) + "\"><table class=\"compare-table\"><caption>" + escapeHtml(caption) + "</caption><thead><tr>"
+    + columns.map((column) => "<th scope=\"col\">" + escapeHtml(column) + "</th>").join("")
+    + "</tr></thead><tbody>"
+    + rows.map(([first, ...rest]) => "<tr><th scope=\"row\">" + escapeHtml(first) + "</th>" + rest.map((cell) => "<td>" + escapeHtml(cell) + "</td>").join("") + "</tr>").join("")
+    + "</tbody></table></div>").join("");
+}
+
+function linkList(heading, pages) {
+  if (!pages.length) return "";
+  return "<section class=\"link-list\"><h2>" + escapeHtml(heading) + "</h2><ul>" + pages.map((page) => "<li><a class=\"text-link\" href=\"" + page.path + "\">" + escapeHtml(page.title) + "</a></li>").join("") + "</ul></section>";
 }
 
 function renderProduct(product) {
@@ -1203,6 +1229,13 @@ function renderProduct(product) {
     ? "<div class=\"spec-panel-cert-banner\"><strong>Tested for Temperature-Rise (" + escapeHtml(verifiedTests[0].report) + ") &amp; Short-Circuit (" + escapeHtml(verifiedTests[1] ? verifiedTests[1].report : verifiedTests[0].report) + ") at ERDA Vadodara</strong><a class=\"test-callout-cert-link\" href=\"/#certifications-quality\">View certificates →</a></div>"
     : "";
   const features = formatColonItems(product.features);
+  const content = productContent[product.path];
+  const guides = articles.filter((article) => articleContent[article.path]?.relatedProducts.includes(product.path));
+  const extraHtml = "<section class=\"section-block product-extra\"><div class=\"container content-blocks\">"
+    + comparisonHtml(product.path)
+    + "<section aria-labelledby=\"product-faq-heading\"><h2 id=\"product-faq-heading\">Frequently asked questions</h2>" + faqList(content.faqs.map(({ q, a }) => [q, a])) + "</section>"
+    + linkList("Related articles", guides)
+    + "</div></section>";
   const primaryRating = product.specs[0] ? product.specs[0][1] : "IEC 61439";
   const productImages = (product.images && product.images.length) ? product.images : (productImageMap[product.mark] || []);
   const overviewHtml = (Array.isArray(product.overview) ? product.overview : [product.overview])
@@ -1216,15 +1249,15 @@ function renderProduct(product) {
   const galleryHtml = productImages.length ? (
     "<div class=\"product-art product-art-with-gallery\" role=\"region\" aria-label=\"" + escapeHtml(product.title) + " image gallery\">"
     + "<div class=\"product-art-hud\"><span class=\"hud-status-tag\">SPECIFICATION · " + escapeHtml(product.mark) + "</span><span class=\"hud-rating\">" + escapeHtml(primaryRating) + "</span></div>"
-    + "<div class=\"product-gallery\" data-slides=\"" + escapeHtml(JSON.stringify(productImages)) + "\" data-slide-index=\"0\" data-product-title=\"" + escapeHtml(product.shortTitle) + "\"" + (multi ? " tabindex=\"0\"" : "") + ">"
+    + "<div class=\"product-gallery\"" + slideAttrs(productImages) + " data-slide-index=\"0\" data-product-title=\"" + escapeHtml(product.shortTitle) + "\"" + (multi ? " tabindex=\"0\"" : "") + ">"
     + "<div class=\"gallery-main\">"
     + "<button type=\"button\" class=\"gallery-zoom-trigger\" id=\"product-lightbox-open\" aria-label=\"View full-size photo of " + escapeHtml(product.title) + "\">"
-    + "<img id=\"main-product-img\" src=\"" + productImages[0] + "\" alt=\"" + escapeHtml(product.title) + " switchgear assembly\" />"
+    + "" + imgTag(productImages[0], { alt: product.title + " switchgear assembly", sizes: "(max-width: 1040px) 100vw, 520px", priority: true, attrs: "id=\"main-product-img\"" })
     + "<span class=\"gallery-zoom-hint\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7\"/></svg><span>Zoom</span></span>"
     + "</button>"
     + (multi ? "<span class=\"gallery-counter\" id=\"gallery-counter\" aria-live=\"polite\">1 / " + productImages.length + "</span><button type=\"button\" class=\"gallery-nav-btn gallery-nav-prev\" aria-label=\"Previous product photo\">&#8249;</button><button type=\"button\" class=\"gallery-nav-btn gallery-nav-next\" aria-label=\"Next product photo\">&#8250;</button>" : "")
     + "<span class=\"gallery-badge\" aria-hidden=\"true\">" + escapeHtml(product.mark) + " · FORM 4B</span></div>"
-    + (multi ? "<div class=\"gallery-thumbs\" role=\"tablist\" aria-label=\"Product image gallery thumbnails\">" + productImages.map((img, i) => "<button type=\"button\" class=\"gallery-thumb-btn" + (i === 0 ? " is-active" : "") + "\" data-full-src=\"" + img + "\" data-slide-index=\"" + i + "\" aria-label=\"View image " + (i + 1) + " of " + escapeHtml(product.title) + "\"" + (i === 0 ? " aria-current=\"true\"" : "") + "><img src=\"" + img + "\" alt=\"\" loading=\"lazy\" /></button>").join("") + "</div>" : "")
+    + (multi ? "<div class=\"gallery-thumbs\" role=\"tablist\" aria-label=\"Product image gallery thumbnails\">" + productImages.map((img, i) => "<button type=\"button\" class=\"gallery-thumb-btn" + (i === 0 ? " is-active" : "") + "\" data-full-src=\"" + img + "\" data-slide-index=\"" + i + "\" aria-label=\"View image " + (i + 1) + " of " + escapeHtml(product.title) + "\"" + (i === 0 ? " aria-current=\"true\"" : "") + ">" + imgTag(img, { sizes: "96px" }) + "</button>").join("") + "</div>" : "")
     + "</div>"
     + "<span class=\"art-index\">Assembly Code · " + escapeHtml(product.mark) + "</span></div>"
   ) : (
@@ -1248,10 +1281,10 @@ function renderProduct(product) {
     + "</div>"
     + "</div>"
     + "<div class=\"product-lightbox-viewport\">"
-    + "<img src=\"" + productImages[0] + "\" alt=\"" + escapeHtml(product.title) + " full view\" id=\"product-lightbox-img\" class=\"product-lightbox-img\" />"
+    + imgTag(productImages[0], { alt: product.title + " full view", className: "product-lightbox-img", sizes: "90vw", attrs: "id=\"product-lightbox-img\"" })
     + (multi ? "<button type=\"button\" class=\"gallery-nav-btn gallery-nav-prev lightbox-nav-prev\" aria-label=\"Previous product photo\">&#8249;</button><button type=\"button\" class=\"gallery-nav-btn gallery-nav-next lightbox-nav-next\" aria-label=\"Next product photo\">&#8250;</button>" : "")
     + "</div>"
-    + (multi ? "<div class=\"product-lightbox-thumbs\" role=\"tablist\" aria-label=\"Full photo thumbnails\">" + productImages.map((img, i) => "<button type=\"button\" class=\"gallery-thumb-btn lightbox-thumb-btn" + (i === 0 ? " is-active" : "") + "\" data-slide-index=\"" + i + "\" aria-label=\"View full image " + (i + 1) + " of " + escapeHtml(product.title) + "\"" + (i === 0 ? " aria-current=\"true\"" : "") + "><img src=\"" + img + "\" alt=\"\" loading=\"lazy\" /></button>").join("") + "</div>" : "")
+    + (multi ? "<div class=\"product-lightbox-thumbs\" role=\"tablist\" aria-label=\"Full photo thumbnails\">" + productImages.map((img, i) => "<button type=\"button\" class=\"gallery-thumb-btn lightbox-thumb-btn" + (i === 0 ? " is-active" : "") + "\" data-slide-index=\"" + i + "\" aria-label=\"View full image " + (i + 1) + " of " + escapeHtml(product.title) + "\"" + (i === 0 ? " aria-current=\"true\"" : "") + ">" + imgTag(img, { sizes: "96px" }) + "</button>").join("") + "</div>" : "")
     + "<div class=\"product-lightbox-footer\">"
     + "<span class=\"product-lightbox-caption\" id=\"product-lightbox-caption\">" + (multi ? "Photo 1 of " + productImages.length : "Full assembly view") + " · " + escapeHtml(product.shortTitle) + "</span>"
     + "<div class=\"product-lightbox-footer-actions\">"
@@ -1263,7 +1296,7 @@ function renderProduct(product) {
     + "</div>"
   ) : "";
 
-  return "<main id=\"main\"><section class=\"product-hero\"><div class=\"container product-hero-grid\"><div class=\"product-copy\"><p class=\"product-family-crumbs\"><a href=\"/products/\">Products</a><span aria-hidden=\"true\">/</span>" + escapeHtml(product.family) + "</p><h1>" + escapeHtml(product.title) + "</h1><p class=\"product-lead\">" + escapeHtml(product.summary) + "</p>" + heroTestCalloutHtml + "<a class=\"button button-dark\" href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Discuss your application</a><p class=\"product-proof\">Project-specific configuration · Power Metal Works</p></div>" + galleryHtml + "</div></section><div class=\"container breadcrumb-row\"><a href=\"/\">Home</a><span aria-hidden=\"true\">/</span><a href=\"/products/\">Products</a><span aria-hidden=\"true\">/</span><span aria-current=\"page\">" + escapeHtml(product.shortTitle) + "</span></div><section class=\"section-block product-detail\"><div class=\"container product-detail-grid\"><div class=\"product-overview\"><h2>Engineering Purpose &amp; System Architecture</h2>" + overviewHtml + overviewPointsHtml + "<p class=\"catalog-note-inline\">The details on this page reflect Power Metal Works' captured public catalog. Confirm current specifications and available configurations with the engineering team.</p><div class=\"application-list\"><h3>Applications &amp; Use Cases</h3><ul>" + product.applications.map((item) => "<li>" + escapeHtml(item) + "</li>").join("") + "</ul></div></div><div class=\"product-spec-panel\" id=\"technical-schedule\"><div class=\"spec-panel-head\"><span>TECHNICAL SCHEDULE</span><span>" + escapeHtml(product.mark) + "</span></div><h2>Verified Specifications</h2><dl>" + specs + "</dl>" + specCertBannerHtml + "<p>Confirm all ratings against the approved project specification.</p></div><div class=\"feature-panel\"><h2>Key Features &amp; Benefits</h2><ul class=\"feature-list\">" + features + "</ul></div></div></section>" + (related.length ? "<section class=\"related-section\"><div class=\"container\"><div class=\"section-heading\"><div><h2>Explore related solutions.</h2></div><a class=\"text-link\" href=\"/products/\">View all products</a></div><div class=\"catalog-grid related-grid\">" + related.map((item) => renderProductCard(item)).join("") + "</div></div></section>" : "") + lightboxHtml + "</main>";
+  return "<main id=\"main\"><section class=\"product-hero\"><div class=\"container product-hero-grid\"><div class=\"product-copy\"><p class=\"product-family-crumbs\"><a href=\"/products/\">Products</a><span aria-hidden=\"true\">/</span>" + escapeHtml(product.family) + "</p><h1>" + escapeHtml(product.title) + "</h1><p class=\"product-lead\">" + escapeHtml(product.summary) + "</p>" + heroTestCalloutHtml + "<a class=\"button button-dark\" href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Discuss your application</a><p class=\"product-proof\">Project-specific configuration · Power Metal Works</p></div>" + galleryHtml + "</div></section><div class=\"container breadcrumb-row\"><a href=\"/\">Home</a><span aria-hidden=\"true\">/</span><a href=\"/products/\">Products</a><span aria-hidden=\"true\">/</span><span aria-current=\"page\">" + escapeHtml(product.shortTitle) + "</span></div><section class=\"section-block product-detail\"><div class=\"container product-detail-grid\"><div class=\"product-overview\"><h2>Engineering Purpose &amp; System Architecture</h2><p class=\"answer-box\">" + escapeHtml(content.answer) + "</p>" + overviewHtml + overviewPointsHtml + "<p class=\"catalog-note-inline\">Confirm current specifications and available configurations with the engineering team.</p><div class=\"application-list\"><h3>Applications &amp; Use Cases</h3><ul>" + product.applications.map((item) => "<li>" + escapeHtml(item) + "</li>").join("") + "</ul></div></div><div class=\"product-spec-panel\" id=\"technical-schedule\"><div class=\"spec-panel-head\"><span>TECHNICAL SCHEDULE</span><span>" + escapeHtml(product.mark) + "</span></div><h2>Verified Specifications</h2><dl>" + specs + "</dl>" + specCertBannerHtml + "<p>Confirm all ratings against the approved project specification.</p></div><div class=\"feature-panel\"><h2>Key Features &amp; Benefits</h2><ul class=\"feature-list\">" + features + "</ul></div></div></section>" + extraHtml + (related.length ? "<section class=\"related-section\"><div class=\"container\"><div class=\"section-heading\"><div><h2>Explore related solutions.</h2></div><a class=\"text-link\" href=\"/products/\">View all products</a></div><div class=\"catalog-grid related-grid\">" + related.map((item) => renderProductCard(item)).join("") + "</div></div></section>" : "") + lightboxHtml + "</main>";
 }
 
 function renderArticlesList(category, title, description) {
@@ -1276,16 +1309,20 @@ function renderArticlesList(category, title, description) {
 }
 
 function renderArticle(article) {
-  const body = article.sections.map(([heading, copy]) => "<section class=\"article-section\"><h2>" + escapeHtml(heading) + "</h2><p>" + escapeHtml(copy) + "</p></section>").join("");
+  const content = articleContent[article.path];
+  const body = [...article.sections, ...content.extraSections].map(([heading, copy]) => "<section class=\"article-section\"><h2>" + escapeHtml(heading) + "</h2><p>" + escapeHtml(copy) + "</p></section>").join("");
+  const takeawaysHtml = "<section class=\"takeaways\"><h2>Key takeaways</h2><ul>" + content.takeaways.map((item) => "<li>" + escapeHtml(item) + "</li>").join("") + "</ul></section>";
+  const relatedHtml = linkList("Related products", content.relatedProducts.map((path) => productByPath.get(path)).filter(Boolean));
+  const updatedLabel = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(contentUpdated));
   const heroImageHtml = article.image
-    ? "<div class=\"container article-hero-media\"><div class=\"article-hero-image\"><img src=\"" + article.image + "\" alt=\"" + escapeHtml(article.title) + "\" /></div></div>"
+    ? "<div class=\"container article-hero-media\"><div class=\"article-hero-image\">" + imgTag(article.image, { alt: article.title, sizes: "(max-width: 1240px) 100vw, 1200px", priority: true }) + "</div></div>"
     : "";
-  return "<main id=\"main\"><article class=\"article-page\"><div class=\"article-hero\"><div class=\"container article-hero-inner\"><p class=\"product-family-crumbs\"><a href=\"/electrical-panels-blog/\">Insights</a><span aria-hidden=\"true\">/</span>" + escapeHtml(article.category) + "</p><h1>" + escapeHtml(article.title) + "</h1><p class=\"article-deck\">" + escapeHtml(article.excerpt) + "</p><div class=\"article-meta\"><span>Power Metal Works Insights</span><span aria-hidden=\"true\">·</span><span>Engineering guide</span></div></div></div>" + heroImageHtml + "<div class=\"container article-layout\"><aside class=\"article-aside\"><span class=\"aside-index\">ENGINEERING NOTES<br>Power Metal Works</span><a href=\"/category/electrical-panel/\">Electrical panel guides</a><a href=\"/faqs/\">Common questions</a><a href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Talk to the team</a></aside><div class=\"article-content\"><p class=\"article-intro\">" + escapeHtml(article.excerpt) + "</p>" + body + "<div class=\"article-source-note\"><strong>Project-specific review</strong><p>Electrical equipment should be selected against the approved drawings, applicable standards, operating conditions, and project requirements. Contact Power Metal Works to discuss a specific application.</p><a class=\"text-link\" href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Discuss a project</a></div><nav class=\"article-back\" aria-label=\"Article navigation\"><a href=\"/electrical-panels-blog/\">Back to insights</a><a href=\"/products/\">Explore products</a></nav></div></div></article></main>";
+  return "<main id=\"main\"><article class=\"article-page\"><div class=\"article-hero\"><div class=\"container article-hero-inner\"><p class=\"product-family-crumbs\"><a href=\"/electrical-panels-blog/\">Insights</a><span aria-hidden=\"true\">/</span>" + escapeHtml(article.category) + "</p><h1>" + escapeHtml(article.title) + "</h1><p class=\"article-deck\">" + escapeHtml(article.excerpt) + "</p><div class=\"article-meta\"><span>Power Metal Works Insights</span><span aria-hidden=\"true\">·</span><span>Engineering guide</span><span aria-hidden=\"true\">·</span><time datetime=\"" + contentUpdated + "\">Updated " + updatedLabel + "</time></div></div></div>" + heroImageHtml + "<div class=\"container article-layout\"><aside class=\"article-aside\"><span class=\"aside-index\">ENGINEERING NOTES<br>Power Metal Works</span><a href=\"/category/electrical-panel/\">Electrical panel guides</a><a href=\"/faqs/\">Common questions</a><a href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Talk to the team</a></aside><div class=\"article-content\"><p class=\"article-intro\">" + escapeHtml(article.excerpt) + "</p><p class=\"answer-box\">" + escapeHtml(content.answer) + "</p>" + takeawaysHtml + body + comparisonHtml(article.path) + relatedHtml + "<div class=\"article-source-note\"><strong>Project-specific review</strong><p>Electrical equipment should be selected against the approved drawings, applicable standards, operating conditions, and project requirements. Contact Power Metal Works to discuss a specific application.</p><a class=\"text-link\" href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Discuss a project</a></div><nav class=\"article-back\" aria-label=\"Article navigation\"><a href=\"/electrical-panels-blog/\">Back to insights</a><a href=\"/products/\">Explore products</a></nav></div></div></article></main>";
 }
 
 function renderAbout() {
   const page = staticPages["/about-vanguard-power-systems/"];
-  return "<main id=\"main\">" + pageIntro(page, "intro-sand") + "<section class=\"section-block\"><div class=\"container story-grid\"><div><h2>Dependable infrastructure starts with disciplined engineering.</h2></div><div><p>Power Metal Works designs and manufactures electrical power distribution systems and control panels for industrial, commercial, infrastructure, and renewable energy projects within the Industrial Systems Division.</p><p>Its published catalog spans main power control centres, motor control centres, automatic power factor correction systems, solar balance-of-plant boards, and protection assemblies shaped to approved single-line diagrams.</p><a class=\"text-link\" href=\"/manufacturing-and-capabilities/\">See manufacturing capabilities</a></div></div></section><section class=\"facts-band facts-band-light\"><div class=\"container facts-grid\"><div class=\"fact-card\"><strong>Integrated</strong><span>sheet-metal &amp; copper<br>busbar works</span><small class=\"fact-tag\">FACILITY</small></div><div class=\"fact-card\"><strong>ISO 9001:2015</strong><span>Cert No. 26MEQY80<br>MMS &amp; EGAC accredited</span><small class=\"fact-tag\">QUALITY</small></div><div class=\"fact-card\"><strong>ERDA Tested</strong><span>IEC 61439-1 &amp; 2<br>3600 A at 800 V AC</span><small class=\"fact-tag\">STANDARDS</small></div><div class=\"fact-card\"><strong>In-house</strong><span>design, engineering<br>and testing</span><small class=\"fact-tag\">ENGINEERING</small></div></div></section>"
+  return "<main id=\"main\">" + pageIntro(page, "intro-sand") + "<section class=\"section-block\"><div class=\"container story-grid\"><div><h2>Dependable infrastructure starts with disciplined engineering.</h2></div><div><p>Power Metal Works designs and manufactures electrical power distribution systems and control panels for industrial, commercial, infrastructure, and renewable energy projects within the Industrial Systems Division.</p><p>Its product range spans main power control centres, motor control centres, automatic power factor correction systems, solar balance-of-plant boards, and protection assemblies shaped to approved single-line diagrams.</p><a class=\"text-link\" href=\"/manufacturing-and-capabilities/\">See manufacturing capabilities</a></div></div></section><section class=\"facts-band facts-band-light\"><div class=\"container facts-grid\"><div class=\"fact-card\"><strong>Integrated</strong><span>sheet-metal &amp; copper<br>busbar works</span><small class=\"fact-tag\">FACILITY</small></div><div class=\"fact-card\"><strong>ISO 9001:2015</strong><span>Cert No. 26MEQY80<br>MMS &amp; EGAC accredited</span><small class=\"fact-tag\">QUALITY</small></div><div class=\"fact-card\"><strong>ERDA Tested</strong><span>IEC 61439-1 &amp; 2<br>3600 A at 800 V AC</span><small class=\"fact-tag\">STANDARDS</small></div><div class=\"fact-card\"><strong>In-house</strong><span>design, engineering<br>and testing</span><small class=\"fact-tag\">ENGINEERING</small></div></div></section>"
     + renderCertificatesSection({ isInnerPage: true })
     + "<section class=\"section-block\"><div class=\"container about-end\"><div><h2>Integrated manufacturing, busbar processing, and testing.</h2></div><div><p>Power Metal Works conducts sheet-metal fabrication, CNC electrolytic copper busbar processing, electrical assembly testing, and project-specific engineering in house prior to dispatch.</p><a class=\"button button-dark\" href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Contact Power Metal Works</a></div></div></section></main>";
 }
@@ -1298,7 +1335,7 @@ const capabilityMachines = [
     name: "AMADA AC 255 NT CNC Turret Punching Machine",
     description: "Automated CNC turret punching for CRCA, GI, and aluminum panel enclosures, instrument cutouts, ventilation louvers, and repeatable modular frame patterns.",
     spec: "High-accuracy turret tooling · Enclosure & door blanking",
-    image: "/IMG/MACHINE_CNC_PUNCHING.png",
+    image: "/IMG/MACHINE_CNC_PUNCHING.webp",
     alt: "AMADA AC 255 NT CNC Turret Punching Machine for electrical panel enclosures"
   },
   {
@@ -1308,7 +1345,7 @@ const capabilityMachines = [
     name: "Hydraulic Press Brake — 1.25 Meter Bending Machine",
     description: "Precision hydraulic sheet-metal bending press with digital auto-backgauge positioning across a 1.25 meter bed for tight-tolerance switchgear doors, mullions, and mounting channels.",
     spec: "1.25 m bed length · Digital auto-backgauge",
-    image: "/IMG/MACHINE_BENDING_1250MM.jpg",
+    image: "/IMG/MACHINE_BENDING_1250MM.webp",
     alt: "AMADA RG-35S 1.25 meter hydraulic sheet-metal bending press brake"
   },
   {
@@ -1318,7 +1355,7 @@ const capabilityMachines = [
     name: "Busbar Cutting, Bending & Punching Station",
     description: "Dedicated hydraulic punching, clean flat shearing, and edge/flat bending heads driven by a high-pressure electric hydraulic power pack for electrolytic copper and aluminum busbars.",
     spec: "Separate cut, bend & punch heads · Electric hydraulic pump",
-    image: "/IMG/MACHINE_BUSBAR_PROCESSING.png",
+    image: "/IMG/MACHINE_BUSBAR_PROCESSING.webp",
     alt: "Hydraulic busbar cutting, bending, and punching machine set with electric hydraulic pump"
   },
   {
@@ -1328,7 +1365,7 @@ const capabilityMachines = [
     name: "Fiber Laser Welding Machine",
     description: "Handheld fiber laser welding system delivering smooth, low-heat-input structural and enclosure seam welds across sheet steel and stainless panels with minimal post-weld grinding.",
     spec: "Fiber laser source · Low-distortion enclosure seams",
-    image: "/IMG/MACHINE_LASER_WELDING.png",
+    image: "/IMG/MACHINE_LASER_WELDING.webp",
     alt: "SmartWeld Pro handheld fiber laser welding system for panel fabrication"
   },
   {
@@ -1338,7 +1375,7 @@ const capabilityMachines = [
     name: "Powder Coating & Thermal Curing System",
     description: "Industrial thermal curing oven with forced hot-air circulation and PID digital temperature-control panel for uniform, corrosion-resistant epoxy-polyester panel finishes.",
     spec: "PID digital thermal control · Uniform enclosure baking",
-    image: "/IMG/MACHINE_POWDER_COATING.jpg",
+    image: "/IMG/MACHINE_POWDER_COATING.webp",
     alt: "Industrial powder coating thermal curing oven with PID digital temperature control cabinet"
   },
   {
@@ -1348,7 +1385,7 @@ const capabilityMachines = [
     name: "800 V Electrical Testing & Calibration Bench",
     description: "In-house multi-circuit test console rated up to 800 V AC with six rotary regulators, breaker banks, phase-sequence indication, and calibrated analog/digital metering for routine factory inspection.",
     spec: "Factory testing facility · Up to 800 V AC functional & metering checks",
-    image: "/IMG/MACHINE_TESTING_800V.jpg",
+    image: "/IMG/MACHINE_TESTING_800V.webp",
     alt: "800 V electrical testing and calibration bench with meters, rotary regulators, and MCB bays"
   }
 ];
@@ -1362,7 +1399,7 @@ function renderManufacturing() {
     + "<span class=\"machine-discipline\">" + escapeHtml(machine.discipline) + "</span>"
     + "<span class=\"machine-model\">" + escapeHtml(machine.model) + "</span>"
     + "</div>"
-    + "<div class=\"machine-media\"><img src=\"" + machine.image + "\" alt=\"" + escapeHtml(machine.alt) + "\" width=\"480\" height=\"360\" loading=\"lazy\" /></div>"
+    + "<div class=\"machine-media\">" + imgTag(machine.image, { alt: machine.alt, sizes: CARD_SIZES }) + "</div>"
     + "<div class=\"machine-body\">"
     + "<h3>" + escapeHtml(machine.name) + "</h3>"
     + "<p>" + escapeHtml(machine.description) + "</p>"
@@ -1371,7 +1408,7 @@ function renderManufacturing() {
     + "</article>"
   ).join("");
   return "<main id=\"main\">" + pageIntro(page, "intro-ink")
-    + "<section class=\"section-block\"><div class=\"container manufacturing-lead\"><figure class=\"facility-photo\"><img src=\"/IMG/PRODUCT_AMF_NEW_PRIMARY.jpg\" alt=\"Automatic Mains Failure switchgear assembly during factory inspection\" width=\"520\" height=\"360\" loading=\"lazy\" /><figcaption>Automatic Mains Failure &amp; LT Switchboard · Routine Verification</figcaption></figure><div><h2>Control across design, fabrication, and testing.</h2><p>Power Metal Works operates an integrated manufacturing facility and engineering department covering the complete panel lifecycle. The engineering team establishes the scope and routine inspection plan for each approved project.</p><div class=\"standard-tags\"><span>ISO 9001:2015 (Cert No. 26MEQY80)</span><span>IEC 61439-1/2 Verified Assemblies</span><span>3600 A ERDA Tested (800 V AC)</span></div></div></div><div class=\"container capability-cards\">" + capabilities.map((item) => "<article><h3>" + escapeHtml(item[0]) + "</h3><p>" + escapeHtml(item[1]) + "</p></article>").join("") + "</div></section>"
+    + "<section class=\"section-block\"><div class=\"container manufacturing-lead\"><figure class=\"facility-photo\">" + imgTag("/IMG/PRODUCT_AMF_NEW_PRIMARY.webp", { alt: "Automatic Mains Failure switchgear assembly during factory inspection", sizes: "(max-width: 1040px) 100vw, 520px" }) + "<figcaption>Automatic Mains Failure &amp; LT Switchboard · Routine Verification</figcaption></figure><div><h2>Control across design, fabrication, and testing.</h2><p>Power Metal Works operates an integrated manufacturing facility and engineering department covering the complete panel lifecycle. The engineering team establishes the scope and routine inspection plan for each approved project.</p><div class=\"standard-tags\"><span>ISO 9001:2015 (Cert No. 26MEQY80)</span><span>IEC 61439-1/2 Verified Assemblies</span><span>3600 A ERDA Tested (800 V AC)</span></div></div></div><div class=\"container capability-cards\">" + capabilities.map((item) => "<article><h3>" + escapeHtml(item[0]) + "</h3><p>" + escapeHtml(item[1]) + "</p></article>").join("") + "</div></section>"
     + "<section class=\"section-block machinery-section\" id=\"in-house-machinery\" aria-labelledby=\"machinery-heading\"><div class=\"container\"><div class=\"machinery-header\"><div><h2 id=\"machinery-heading\">In-house machinery and testing facilities.</h2><p class=\"machinery-lead\">Every enclosure, busbar assembly, powder-coated frame, and wired switchboard is fabricated and routinely verified on site using dedicated CNC, hydraulic, thermal, and 800 V electrical test equipment.</p></div><span class=\"machinery-count\">6 FACILITY SYSTEMS</span></div><div class=\"machine-grid\">" + machineCardsHtml + "</div></div></section>"
     + "<section class=\"contact-strip\"><div class=\"container contact-strip-inner\"><div><h2>Discuss engineering scope and testing requirements.</h2></div><a class=\"button button-accent\" href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Contact the team</a></div></section></main>";
 }
@@ -1389,8 +1426,8 @@ function renderContact() {
     + "<div class=\"contact-form-column\">"
     + "<div class=\"enquiry-card\">"
     + "<div class=\"enquiry-card-header\">"
-    + "<h2>Submit Your Project Requirements</h2>"
-    + "<p>Complete the form below and our sales engineering specialists will analyze your single-line diagram and load specifications.</p>"
+    + "<h2>Send Your Project Requirements</h2>"
+    + "<p>Complete the form to prepare an email with your requirements, then send it from your email app. Attach your single-line diagram and load specifications to that email.</p>"
     + "</div>"
     + "<form id=\"sales-enquiry-form\" class=\"enquiry-form\" novalidate>"
     + "<div id=\"form-status-banner\" class=\"form-status-banner\" role=\"status\" aria-live=\"polite\" hidden></div>"
@@ -1433,7 +1470,7 @@ function renderContact() {
     + "<div class=\"form-actions\">"
     + "<button type=\"submit\" id=\"enquiry-submit-btn\" class=\"button button-dark enquiry-submit-btn\">"
     + "<span class=\"btn-spinner\" aria-hidden=\"true\"></span>"
-    + "<span class=\"btn-label\">Submit Enquiry</span>"
+    + "<span class=\"btn-label\">Prepare Email Enquiry</span>"
     + "</button>"
     + "</div>"
     + "</form>"
@@ -1462,23 +1499,24 @@ function renderContact() {
 
 function renderCareers() {
   const page = staticPages["/careers/"];
-  return "<main id=\"main\">" + pageIntro(page, "intro-ink") + "<section class=\"section-block\"><div class=\"container careers-grid\"><div><h2>Help build systems for dependable power distribution.</h2><p>Power Metal Works' public careers page describes work across electrical engineering and renewable energy solutions, guided by integrity, inclusivity, innovation, care, and trust.</p></div><div class=\"values-list\"><article><div><h3>Integrity</h3><p>Transparency, ethical conduct, and accountability across engineering and customer commitments.</p></div></article></div></div></section><section class=\"contact-strip\"><div class=\"container contact-strip-inner\"><div><h2>Opportunities and application details</h2><p class=\"careers-note\">This preview lists no live vacancies or direct application contact details. Check Power Metal Works' current official channels for openings.</p></div></div></section></main>";
+  return "<main id=\"main\">" + pageIntro(page, "intro-ink") + "<section class=\"section-block\"><div class=\"container careers-grid\"><div><h2>Help build systems for dependable power distribution.</h2><p>Work at Power Metal Works spans electrical engineering and renewable energy solutions, guided by integrity, inclusivity, innovation, care, and trust.</p></div><div class=\"values-list\"><article><div><h3>Integrity</h3><p>Transparency, ethical conduct, and accountability across engineering and customer commitments.</p></div></article></div></div></section><section class=\"contact-strip\"><div class=\"container contact-strip-inner\"><div><h2>Opportunities and application details</h2><p class=\"careers-note\">There are no live vacancies listed at present. Please check back for future openings.</p></div></div></section></main>";
 }
+
+export const faqItems = [
+  ["How do I choose an electrical panel manufacturer for project tenders?", "Review proven experience with your voltage level, ERDA type-test certificates, and Form 4B compartmentalization capabilities. Verify fabrication infrastructure, short-circuit withstand (kA), and DISCOM compliance. Share the single-line diagram and load schedule early for engineering alignment."],
+  ["What types of panels does Power Metal Works manufacture?", "Low-voltage power products include power control centres up to 6300 A, motor control centres up to 3200 A, PLC automation panels, and metal-enclosed bus ducts. The range also includes AMF changeover, APFC capacitor panels, main LT panels, distribution panels, PDB panels, LT distribution boxes, outdoor mini pillars, and VFD panels. Solar equipment includes solar power panels and AC + DC distribution boxes."],
+  ["Are panels compliant with IEC 61439 and applicable national standards (IS)?", "Yes, designs comply with IEC 61439-1/2 and applicable national standards (IS). Assemblies incorporate verified busbar clearances, dielectric withstand ratings, and ERDA type-testing parameters."],
+  ["Can panels be customized to project single line diagrams (SLD)?", "Every panel is tailored to the project single-line diagram. Design options include incomer ACB ratings, feeder counts, top or bottom cable entry, metering telemetry, and Form 3B or Form 4B internal segregation."],
+  ["What is the significance of Form 4B segregation in LT panels?", "Form 4B provides complete physical separation between busbars, functional feeder units, and external cable terminations. This compartmentalization protects operating personnel and prevents short-circuit faults from propagating across adjacent sections."],
+  ["What do solar ACDB and DCDB panels do?", "A DC Distribution Board (DCDB) collects string outputs from multiple SCBs with gPV fuse and surge protection up to 1500 V DC. An AC Distribution Board (ACDB) consolidates inverter feeds with MCCB/ACB protection and energy metering for transformer dispatch."],
+  ["How does an APFC panel prevent DISCOM power factor penalties?", "An APFC panel measures instantaneous reactive current and automatically stages heavy-duty capacitor banks through detuned harmonic filtering reactors. This automatic compensation maintains a power factor between 0.98 and 0.99 and eliminates utility low power factor surcharges."],
+  ["Where is Power Metal Works' manufacturing and testing facility located?", "Power Metal Works operates an integrated panel manufacturing and testing facility equipped for sheet-metal fabrication, CNC copper busbar processing, powder coating, and routine/type electrical testing."],
+  ["How do I prepare a technical enquiry for quotation?", "Assemble the single-line diagram (SLD), connected load schedule, prospective fault level (kA), and ambient site conditions. Include preferred switchgear component brands and project delivery milestones before submitting your enquiry."]
+];
 
 function renderFaqs() {
   const page = staticPages["/faqs/"];
-  const items = [
-    ["How do I choose an electrical panel manufacturer for project tenders?", "Review proven experience with your voltage level, ERDA type-test certificates, and Form 4B compartmentalization capabilities. Verify fabrication infrastructure, short-circuit withstand (kA), and DISCOM compliance. Share the single-line diagram and load schedule early for engineering alignment."],
-    ["What types of panels does Power Metal Works manufacture?", "Low-voltage power products include power control centres up to 6300 A, motor control centres up to 3200 A, PLC automation panels, and metal-enclosed bus ducts. The range also includes AMF changeover, APFC capacitor panels, main LT panels, distribution panels, PDB panels, LT distribution boxes, outdoor mini pillars, and VFD panels. Solar equipment includes solar power panels and AC + DC distribution boxes."],
-    ["Are panels compliant with IEC 61439 and applicable national standards (IS)?", "Yes, designs comply with IEC 61439-1/2 and applicable national standards (IS). Assemblies incorporate verified busbar clearances, dielectric withstand ratings, and ERDA type-testing parameters."],
-    ["Can panels be customized to project single line diagrams (SLD)?", "Every panel is tailored to the project single-line diagram. Design options include incomer ACB ratings, feeder counts, top or bottom cable entry, metering telemetry, and Form 3B or Form 4B internal segregation."],
-    ["What is the significance of Form 4B segregation in LT panels?", "Form 4B provides complete physical separation between busbars, functional feeder units, and external cable terminations. This compartmentalization protects operating personnel and prevents short-circuit faults from propagating across adjacent sections."],
-    ["What do solar ACDB and DCDB panels do?", "A DC Distribution Board (DCDB) collects string outputs from multiple SCBs with gPV fuse and surge protection up to 1500 V DC. An AC Distribution Board (ACDB) consolidates inverter feeds with MCCB/ACB protection and energy metering for transformer dispatch."],
-    ["How does an APFC panel prevent DISCOM power factor penalties?", "An APFC panel measures instantaneous reactive current and automatically stages heavy-duty capacitor banks through detuned harmonic filtering reactors. This automatic compensation maintains a power factor between 0.98 and 0.99 and eliminates utility low power factor surcharges."],
-    ["Where is Power Metal Works' manufacturing and testing facility located?", "Power Metal Works operates an integrated panel manufacturing and testing facility equipped for sheet-metal fabrication, CNC copper busbar processing, powder coating, and routine/type electrical testing."],
-    ["How do I prepare a technical enquiry for quotation?", "Assemble the single-line diagram (SLD), connected load schedule, prospective fault level (kA), and ambient site conditions. Include preferred switchgear component brands and project delivery milestones before submitting your enquiry."]
-  ];
-  return "<main id=\"main\">" + pageIntro(page, "intro-sand") + "<section class=\"section-block\"><div class=\"container faq-layout\"><aside><p class=\"faq-aside-lead\">Have a project-specific question?</p><a class=\"text-link\" href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Talk to Power Metal Works</a></aside><div class=\"faq-list\">" + items.map(([question, answer], index) => "<details" + (index === 0 ? " open" : "") + "><summary><span>" + escapeHtml(question) + "</span><span class=\"faq-plus\" aria-hidden=\"true\"></span></summary><div><p>" + escapeHtml(answer) + "</p></div></details>").join("") + "</div></div></section></main>";
+  return "<main id=\"main\">" + pageIntro(page, "intro-sand") + "<section class=\"section-block\"><div class=\"container faq-layout\"><aside><p class=\"faq-aside-lead\">Have a project-specific question?</p><a class=\"text-link\" href=\"/contact-us-electrical-panel-manufacturer-in-india/\">Talk to Power Metal Works</a></aside>" + faqList(faqItems) + "</div></section></main>";
 }
 
 function layout(page, pathname, bodyHtml) {
@@ -1498,8 +1536,8 @@ export function getPublicPage(pathname, searchParams = new URLSearchParams()) {
     const query = typeof searchParams?.get === "function" ? searchParams.get("q") : searchParams?.q;
     body = renderProductsList(Array.isArray(query) ? query[0] : query || "");
   }
-  else if (productByPath.has(resolution.path)) { const product = productByPath.get(resolution.path); page = { title: product.title, metaTitle: product.title + " | Power Metal Works", description: product.summary }; body = renderProduct(product); }
-  else if (articleByPath.has(resolution.path)) { const article = articleByPath.get(resolution.path); page = { title: article.title, metaTitle: article.title + " | Power Metal Works", description: article.description }; body = renderArticle(article); }
+  else if (productByPath.has(resolution.path)) { const product = productByPath.get(resolution.path); body = renderProduct(product); }
+  else if (articleByPath.has(resolution.path)) { const article = articleByPath.get(resolution.path); body = renderArticle(article); }
   else {
     page = staticPages[resolution.path];
     if (page.kind === "articles") body = renderArticlesList();
@@ -1510,12 +1548,13 @@ export function getPublicPage(pathname, searchParams = new URLSearchParams()) {
     else if (page.kind === "careers") body = renderCareers();
     else if (page.kind === "faqs") body = renderFaqs();
   }
+  const meta = staticContent[resolution.path] || productContent[resolution.path] || articleContent[resolution.path];
   return {
     type: "page",
     status: 200,
     path: resolution.path,
-    title: page.metaTitle || (page.title + " | Power Metal Works"),
-    description: page.description,
+    title: meta.metaTitle,
+    description: meta.metaDescription,
     canonical: publicUrl(resolution.path),
     openGraphType: articleByPath.has(resolution.path) ? "article" : "website",
     bodyHtml: header(resolution.path) + body + footer()

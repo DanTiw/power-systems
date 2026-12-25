@@ -4355,3 +4355,35 @@ body.cert-modal-open {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   ANSWERS, COMPARISON TABLES & LINK LISTS
+   ========================================================================== */
+:where(.public-site) img { max-width: 100%; height: auto; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.answer-box {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--pub-saffron);
+  background: var(--surface-recessed);
+  overflow-wrap: break-word;
+}
+.content-blocks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.content-blocks h2, .takeaways h2, .link-list h2 { margin: 0 0 14px; font-family: var(--pub-display); font-size: 22px; line-height: 1.25; }
+.takeaways, .link-list { min-width: 0; }
+.article-content .takeaways, .article-content .link-list, .article-content .table-scroll { margin-block: 28px; }
+.link-list ul { display: grid; gap: 8px; margin: 0; padding-left: 18px; }
+.table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--border-hairline); border-radius: 3px; background: var(--surface-card); }
+.table-scroll:focus-visible { outline: 3px solid var(--pub-saffron); outline-offset: 3px; }
+.compare-table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 14px; }
+.compare-table caption { padding: 12px 14px; font-weight: 700; text-align: left; }
+.compare-table th, .compare-table td { padding: 10px 14px; border-top: 1px solid var(--border-hairline); text-align: left; vertical-align: top; }
+.compare-table thead th { background: var(--surface-recessed); }
+.form-status-banner.is-info { border: 1px solid var(--pub-saffron); color: var(--ink-primary); background: var(--surface-recessed); }
