@@ -61,8 +61,8 @@ function contrastRatio(lum1, lum2) {
   return (l1 + 0.05) / (l2 + 0.05);
 }
 
-// Parse tokens from styles.css
-const css = fs.readFileSync("styles.css", "utf8");
+// Parse tokens from public-site.css
+const css = fs.readFileSync("public-site.css", "utf8");
 const rawTokens = {};
 const varAliases = {};
 
@@ -93,7 +93,7 @@ for (const [alias, target] of Object.entries(varAliases)) {
   }
 }
 
-console.log(`Parsed ${Object.keys(rawTokens).length} OKLCH tokens and ${Object.keys(varAliases).length} aliases from styles.css.\n`);
+console.log(`Parsed ${Object.keys(rawTokens).length} OKLCH tokens and ${Object.keys(varAliases).length} aliases from public-site.css.\n`);
 
 
 // Gamut Check

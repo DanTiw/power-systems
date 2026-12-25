@@ -1,5 +1,7 @@
 # Warehouse platform redesign handover
 
+> **2026-12-25:** The warehouse demo at `/workspace/` has been removed, along with `styles.css`, `workspace-shell.js` and `public/workspace-app.js`. Mentions of it below are historical.
+
 ## Repair and anonymization follow-up (2026-10-19)
 
 - Repaired the damaged public site module and removed identifiable company, facility, supplier, customer, and destination details from app content and sample records.

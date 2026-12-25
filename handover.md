@@ -1,5 +1,7 @@
 # Vanguard Power Systems Platform Redesign: Multi-Agent Handover Status
 
+> **2026-12-25:** The warehouse demo at `/workspace/` has been removed, along with `styles.css`, `workspace-shell.js` and `public/workspace-app.js`. Mentions of it below are historical.
+
 **Project**: Vanguard Power Systems — Switchgear & Industrial Telemetry Platform  
 **Target Architecture**: Next.js 16 (App Router with Turbopack), zero external runtime CSS dependencies  
 **Authoritative Specification**: [`DESIGN.md`](./DESIGN.md)  

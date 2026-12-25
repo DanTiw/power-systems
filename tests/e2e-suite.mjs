@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Master E2E Test Suite for Vanguard Power Systems Warehouse & Switchgear Platform
+ * Master E2E Test Suite for the Power Metal Works public site
  * Command: node tests/e2e-suite.mjs
  * 
  * Implements 4-Tier test architecture covering F1-F14 (175 tests):
@@ -159,38 +159,8 @@ function extractOklchTokens(css) {
   return matches;
 }
 
-function evaluateWorkspaceSeedData() {
-  const code = readProjectFile("public/workspace-app.js");
-  if (!code) throw new Error("public/workspace-app.js not found");
-  const stopIndex = code.indexOf("function loadState");
-  if (stopIndex === -1) throw new Error("Cannot locate function loadState in public/workspace-app.js");
-  const snippet = code.slice(0, stopIndex);
-  const sandbox = {};
-  vm.createContext(sandbox);
-  vm.runInContext(snippet + "; this.out = { STORAGE_KEY, seedInventory, seedOrders, seedReceipts, seedMovements, seedSettings, normalizeState };", sandbox);
-  return sandbox.out;
-}
-
-function evaluateLegacyWorkspaceMigration(legacyState) {
-  const code = readProjectFile("public/workspace-app.js");
-  const stopIndex = code.indexOf("const ui =");
-  if (stopIndex === -1) throw new Error("Cannot locate workspace UI initialization");
-  const values = { [String.fromCharCode(116, 101, 106, 115, 104, 114, 105, 45, 111, 112, 115, 45, 100, 101, 109, 111, 45, 118, 49)]: JSON.stringify(legacyState) };
-  const sandbox = {
-    values,
-    localStorage: {
-      getItem(key) { return values[key] ?? null; },
-      setItem(key, value) { values[key] = value; }
-    }
-  };
-  vm.createContext(sandbox);
-  vm.runInContext(code.slice(0, stopIndex) + "; this.out = { state, values: this.values };", sandbox);
-  return sandbox.out;
-}
-
 // Load public-site ESM dynamically
 const publicSiteModule = await import(pathToFileURL(path.join(ROOT_DIR, "public-site.mjs")).href);
-const { workspaceShell } = await import(pathToFileURL(path.join(ROOT_DIR, "workspace-shell.js")).href);
 
 // =============================================================================
 // TIER 1: FEATURE COVERAGE (F1 to F14 Baseline Behavior)
@@ -255,42 +225,33 @@ harness.test("T1.F1.6", "F1: DESIGN.md defines 8-state component matrices and An
 });
 
 // --- Feature F2: OKLCH Token Foundation ---
-harness.test("T1.F2.1", "F2: styles.css defines unified OKLCH surface variables in :root", () => {
-  const css = readProjectFile("styles.css");
-  if (!css) throw new Error("styles.css not found");
+harness.test("T1.F2.1", "F2: public-site.css defines unified OKLCH surface variables in :root", () => {
+  const css = readProjectFile("public-site.css");
+  if (!css) throw new Error("public-site.css not found");
   const oklchTokens = extractOklchTokens(css);
   const surfaceTokens = oklchTokens.filter(t => t.name.includes("surface") || t.name.includes("canvas") || t.name.includes("bg"));
   if (surfaceTokens.length < 3) {
-    throw new Error(`styles.css has only ${surfaceTokens.length} OKLCH surface tokens; expected >= 3`);
+    throw new Error(`public-site.css has only ${surfaceTokens.length} OKLCH surface tokens; expected >= 3`);
   }
 });
 
-harness.test("T1.F2.2", "F2: styles.css defines structural geometry and ink variables", () => {
-  const css = readProjectFile("styles.css");
-  if (!css) throw new Error("styles.css not found");
+harness.test("T1.F2.2", "F2: public-site.css defines structural geometry and ink variables", () => {
+  const css = readProjectFile("public-site.css");
+  if (!css) throw new Error("public-site.css not found");
   const oklchTokens = extractOklchTokens(css);
   const inkBorderTokens = oklchTokens.filter(t => t.name.includes("ink") || t.name.includes("border"));
   if (inkBorderTokens.length < 3) {
-    throw new Error(`styles.css has only ${inkBorderTokens.length} OKLCH ink/border tokens; expected >= 3`);
+    throw new Error(`public-site.css has only ${inkBorderTokens.length} OKLCH ink/border tokens; expected >= 3`);
   }
 });
 
-harness.test("T1.F2.3", "F2: styles.css defines tactical telemetry accent variables", () => {
-  const css = readProjectFile("styles.css");
-  if (!css) throw new Error("styles.css not found");
+harness.test("T1.F2.3", "F2: public-site.css defines tactical telemetry accent variables", () => {
+  const css = readProjectFile("public-site.css");
+  if (!css) throw new Error("public-site.css not found");
   const oklchTokens = extractOklchTokens(css);
   const accentTokens = oklchTokens.filter(t => t.name.includes("accent") || t.name.includes("signal"));
   if (accentTokens.length < 2) {
-    throw new Error(`styles.css has only ${accentTokens.length} OKLCH accent tokens; expected >= 2`);
-  }
-});
-
-harness.test("T1.F2.4", "F2: styles.css contains 0 raw hex color codes", () => {
-  const css = readProjectFile("styles.css");
-  if (!css) throw new Error("styles.css not found");
-  const hexCodes = extractHexCodes(css);
-  if (hexCodes.length > 0) {
-    throw new Error(`styles.css contains ${hexCodes.length} raw hex color codes (e.g. ${hexCodes.slice(0, 5).join(", ")}); expected 0`);
+    throw new Error(`public-site.css has only ${accentTokens.length} OKLCH accent tokens; expected >= 2`);
   }
 });
 
@@ -310,305 +271,6 @@ harness.test("T1.F2.6", "F2: public-site.css and public/public-site.css are byte
   if (!cssPublic) throw new Error("public/public-site.css not found");
   if (cssRoot !== cssPublic) {
     throw new Error(`public-site.css (${cssRoot.length} bytes) differs from public/public-site.css (${cssPublic.length} bytes)`);
-  }
-});
-
-// --- Feature F3: Workspace Local Storage Preservation ---
-harness.test("T1.F3.1", "F3: STORAGE_KEY equals the current demo key", () => {
-  const seed = evaluateWorkspaceSeedData();
-  if (seed.STORAGE_KEY !== "vanguard-ops-demo-v1") {
-    throw new Error(`STORAGE_KEY is "${seed.STORAGE_KEY}", expected exactly "vanguard-ops-demo-v1"`);
-  }
-});
-
-harness.test("T1.F3.1a", "F3: legacy data is normalized before it can reach the UI", () => {
-  const seed = evaluateWorkspaceSeedData();
-  const legacy = {
-    inventory: seed.seedInventory,
-    orders: [{ ...seed.seedOrders[0], customer: "Former Customer", destination: "Former Region" }],
-    receipts: [{ ...seed.seedReceipts[0], supplier: "Former Supplier" }],
-    settings: { warehouseName: "Former Site", address: "Former Address" },
-    movements: [{ type: "out", title: "Legacy customer", detail: "Former customer · Former region", time: "10:00" }]
-  };
-  const clean = seed.normalizeState(legacy);
-  if (clean.orders[0].customer !== "Sample Customer A" || clean.orders[0].destination !== "Regional Distribution Hub A") throw new Error("Legacy order details were not anonymized");
-  if (clean.receipts[0].supplier !== "Sample Supplier A" || clean.settings.address !== "Sample workspace") throw new Error("Legacy supplier or facility details were not anonymized");
-  if (/Former Customer|Former Region|Former Supplier|Former Site|Former Address/i.test(JSON.stringify(clean))) throw new Error("Legacy identifying details remain in normalized records");
-});
-
-harness.test("T1.F3.1b", "F3: legacy storage migrates safely to the current key", () => {
-  const seed = evaluateWorkspaceSeedData();
-  const oldData = {
-    inventory: seed.seedInventory,
-    orders: seed.seedOrders,
-    receipts: seed.seedReceipts,
-    movements: seed.seedMovements,
-    settings: { warehouseName: "Former Site", address: "Former Address" }
-  };
-  const result = evaluateLegacyWorkspaceMigration(oldData);
-  const stored = JSON.parse(result.values["vanguard-ops-demo-v1"]);
-  if (stored.settings.address !== "Sample workspace") throw new Error("Legacy facility details were not migrated safely");
-  if (/Former Site|Former Address/i.test(JSON.stringify(stored))) throw new Error("Legacy identifying details remain after migration");
-});
-
-harness.test("T1.F3.2", "F3: seedInventory retains all 9 canonical properties across items", () => {
-  const seed = evaluateWorkspaceSeedData();
-  if (!Array.isArray(seed.seedInventory) || seed.seedInventory.length === 0) {
-    throw new Error("seedInventory is not a non-empty array");
-  }
-  const expectedKeys = ["sku", "name", "family", "bin", "onHand", "reserved", "reorder", "unitValue", "unit"];
-  for (const item of seed.seedInventory) {
-    for (const key of expectedKeys) {
-      if (!(key in item)) throw new Error(`seedInventory item ${item.sku || "unknown"} is missing key: ${key}`);
-    }
-  }
-});
-
-harness.test("T1.F3.3", "F3: seedOrders retains all 9 canonical properties across items", () => {
-  const seed = evaluateWorkspaceSeedData();
-  if (!Array.isArray(seed.seedOrders) || seed.seedOrders.length === 0) {
-    throw new Error("seedOrders is not a non-empty array");
-  }
-  const expectedKeys = ["id", "customer", "destination", "lines", "units", "value", "due", "status", "ref"];
-  for (const item of seed.seedOrders) {
-    for (const key of expectedKeys) {
-      if (!(key in item)) throw new Error(`seedOrders item ${item.id || "unknown"} is missing key: ${key}`);
-    }
-  }
-});
-
-harness.test("T1.F3.4", "F3: seedReceipts retains all 9 canonical properties across items", () => {
-  const seed = evaluateWorkspaceSeedData();
-  if (!Array.isArray(seed.seedReceipts) || seed.seedReceipts.length === 0) {
-    throw new Error("seedReceipts is not a non-empty array");
-  }
-  const expectedKeys = ["id", "supplier", "reference", "eta", "items", "units", "status", "dock"];
-  for (const item of seed.seedReceipts) {
-    for (const key of expectedKeys) {
-      if (!(key in item)) throw new Error(`seedReceipts item ${item.id || "unknown"} is missing key: ${key}`);
-    }
-  }
-});
-
-harness.test("T1.F3.5", "F3: seedMovements retains all 4 canonical properties across items", () => {
-  const seed = evaluateWorkspaceSeedData();
-  if (!Array.isArray(seed.seedMovements) || seed.seedMovements.length === 0) {
-    throw new Error("seedMovements is not a non-empty array");
-  }
-  const expectedKeys = ["type", "title", "detail", "time"];
-  for (const item of seed.seedMovements) {
-    for (const key of expectedKeys) {
-      if (!(key in item)) throw new Error(`seedMovements item missing key: ${key}`);
-    }
-  }
-});
-
-harness.test("T1.F3.6", "F3: seedSettings retains all 5 configuration properties", () => {
-  const seed = evaluateWorkspaceSeedData();
-  const settings = seed.seedSettings;
-  const expectedKeys = ["warehouseName", "address", "timezone", "currency", "lowStockThreshold"];
-  for (const key of expectedKeys) {
-    if (!(key in settings)) throw new Error(`seedSettings is missing key: ${key}`);
-  }
-  if (settings.timezone !== "UTC") {
-    throw new Error(`seedSettings timezone is "${settings.timezone}", expected "UTC"`);
-  }
-});
-
-// --- Feature F4: Workspace 7 Views HUD Transformation ---
-harness.test("T1.F4.1", "F4: Overview view (#dashboard) contains 4 KPI cards and outbound queue", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  if (!code.includes("renderDashboard")) throw new Error("renderDashboard not found in workspace-app.js");
-  if (!code.includes("kpi-grid") || !code.includes("kpi-card")) {
-    throw new Error("Overview view missing .kpi-grid or .kpi-card markup");
-  }
-});
-
-harness.test("T1.F4.2", "F4: Inventory view (#inventory) contains search input and status filter", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  if (!code.includes("inventory-search") || !code.includes("inventory-status")) {
-    throw new Error("Inventory view missing #inventory-search or #inventory-status controls");
-  }
-});
-
-harness.test("T1.F4.3", "F4: Receiving view (#receiving) contains inbound schedule table and tabs", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  if (!code.includes("renderReceiving") || !code.includes("receipt-search")) {
-    throw new Error("Receiving view missing renderReceiving or receipt-search");
-  }
-});
-
-harness.test("T1.F4.4", "F4: Orders view (#orders) contains dispatch queue table and filter tabs", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  if (!code.includes("renderOrders") || !code.includes("data-order-filter")) {
-    throw new Error("Orders view missing renderOrders or order filter tabs");
-  }
-});
-
-harness.test("T1.F4.5", "F4: Locations view (#locations) contains 4 warehouse zones and rack bays", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  if (!code.includes("renderLocations") || !code.includes("data-location")) {
-    throw new Error("Locations view missing renderLocations or data-location rack bays");
-  }
-});
-
-harness.test("T1.F4.6", "F4: Reports view (#reports) contains throughput metrics and aggregation", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  if (!code.includes("renderReports") || !code.includes("report-card")) {
-    throw new Error("Reports view missing renderReports or report-card containers");
-  }
-});
-
-harness.test("T1.F4.7", "F4: Settings view (#settings) contains settings form and reset button", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  if (!code.includes("settings-form") || !code.includes("reset-demo")) {
-    throw new Error("Settings view missing #settings-form or reset-demo action");
-  }
-});
-
-// --- Feature F5: Workspace Numeric Tabular Alignment ---
-harness.test("T1.F5.1", "F5: Overview outbound queue table header for Units has .numeric class", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  // Must have <th class="numeric">Units</th> or <th class="... numeric ...">Units</th>
-  const hasNumeric = /<th[^>]*class="[^"]*numeric[^"]*"[^>]*>\s*Units\s*<\/th>/i.test(code);
-  if (!hasNumeric) {
-    throw new Error("Overview queue table header <th>Units</th> lacks class='numeric'");
-  }
-});
-
-harness.test("T1.F5.2", "F5: Overview outbound queue table cells for units have .numeric class", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  // orderRow units cell
-  const hasNumeric = /<td[^>]*class="[^"]*numeric[^"]*"[^>]*>\s*\$\{formatNumber\(order\.units\)\}/i.test(code);
-  if (!hasNumeric) {
-    throw new Error("Overview queue table cell for units lacks class='numeric'");
-  }
-});
-
-harness.test("T1.F5.3", "F5: Receiving schedule table headers for Items & Units have .numeric class", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  const hasItemsNumeric = /<th[^>]*class="[^"]*numeric[^"]*"[^>]*>\s*Items\s*<\/th>/i.test(code);
-  const hasUnitsNumeric = /<th[^>]*class="[^"]*numeric[^"]*"[^>]*>\s*Units\s*<\/th>/i.test(code);
-  if (!hasItemsNumeric || !hasUnitsNumeric) {
-    throw new Error("Receiving schedule headers <th>Items</th> or <th>Units</th> lack class='numeric'");
-  }
-});
-
-harness.test("T1.F5.4", "F5: Receiving schedule table cells for items & units have .numeric class", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  const hasCellsNumeric = /<td[^>]*class="[^"]*numeric[^"]*"[^>]*>\$\{formatNumber\(receipt\.items\)\}<\/td>\s*<td[^>]*class="[^"]*numeric[^"]*"[^>]*>\$\{formatNumber\(receipt\.units\)\}<\/td>/i.test(code);
-  if (!hasCellsNumeric) {
-    throw new Error("Receiving schedule data cells for items/units lack class='numeric'");
-  }
-});
-
-harness.test("T1.F5.5", "F5: Orders table headers for Lines/units and Value have .numeric class", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  const hasLinesNumeric = /<th[^>]*class="[^"]*numeric[^"]*"[^>]*>\s*Lines\s*\/\s*units\s*<\/th>/i.test(code);
-  const hasValueNumeric = /<th[^>]*class="[^"]*numeric[^"]*"[^>]*>\s*Value\s*<\/th>/i.test(code);
-  if (!hasLinesNumeric || !hasValueNumeric) {
-    throw new Error("Orders table headers for Lines/units or Value lack class='numeric'");
-  }
-});
-
-harness.test("T1.F5.6", "F5: Orders table cells for value have .numeric class and CSS enforces tabular-nums", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  const css = readProjectFile("styles.css");
-  const hasValueCellNumeric = /<td[^>]*class="[^"]*numeric[^"]*"[^>]*>\$\{formatINR\(order\.value\)\}<\/td>/i.test(code);
-  if (!hasValueCellNumeric) {
-    throw new Error("Orders table cell for formatINR(order.value) lacks class='numeric'");
-  }
-  if (!css.includes("tabular-nums")) {
-    throw new Error("styles.css missing font-variant-numeric: tabular-nums rule for .numeric");
-  }
-});
-
-// --- Feature F6: Workspace 14 Controls State Matrices ---
-harness.test("T1.F6.1", "F6: Primary buttons define hover, active, focus-visible, and disabled in CSS", () => {
-  const css = readProjectFile("styles.css");
-  if (!/\.button-primary:hover|\.button-primary\[data-state="hover"\]/i.test(css) && !/\.button-primary:hover/i.test(css)) {
-    throw new Error("styles.css missing .button-primary:hover state");
-  }
-  if (!css.includes(".button-primary:focus-visible") && !css.includes(":focus-visible")) {
-    throw new Error("styles.css missing focus-visible treatment for primary buttons");
-  }
-  if (!css.includes(".button-primary:disabled") && !css.includes(":disabled")) {
-    throw new Error("styles.css missing disabled treatment for buttons");
-  }
-});
-
-harness.test("T1.F6.2", "F6: Secondary buttons define hover, active, and focus-visible in CSS", () => {
-  const css = readProjectFile("styles.css");
-  if (!css.includes(".button-secondary")) throw new Error("styles.css missing .button-secondary");
-});
-
-harness.test("T1.F6.3", "F6: Table action buttons define hover, active, and focus-visible in CSS", () => {
-  const css = readProjectFile("styles.css");
-  if (!css.includes(".table-action")) throw new Error("styles.css missing .table-action styling");
-});
-
-harness.test("T1.F6.4", "F6: Navigation links define hover, focus-visible, and active route state in CSS", () => {
-  const css = readProjectFile("styles.css");
-  if (!css.includes(".nav-link")) throw new Error("styles.css missing .nav-link");
-  if (!css.includes(".nav-link.active") && !css.includes('.nav-link[aria-current="page"]')) {
-    throw new Error("styles.css missing active route indicator on .nav-link");
-  }
-});
-
-harness.test("T1.F6.5", "F6: Filter tabs define hover, focus-visible, and active tab state in CSS", () => {
-  const css = readProjectFile("styles.css");
-  if (!css.includes(".tab")) throw new Error("styles.css missing .tab styling");
-});
-
-harness.test("T1.F6.6", "F6: Location rack bay tiles define hover, focus-visible, and occupancy states", () => {
-  const css = readProjectFile("styles.css");
-  if (!css.includes(".map-bay")) throw new Error("styles.css missing .map-bay styling");
-});
-
-harness.test("T1.F6.7", "F6: Form inputs and selects define focus-visible, disabled, and invalid states", () => {
-  const css = readProjectFile("styles.css");
-  if (!css.includes("aria-invalid") && !css.includes(":invalid")) {
-    throw new Error("styles.css missing invalid/error state for form controls");
-  }
-});
-
-// --- Feature F7: Workspace Inline Style Elimination ---
-harness.test("T1.F7.1", "F7: Zero inline font-size styles in public/workspace-app.js", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  const matches = findMatches(code, /style="[^"]*font-size:[^"]*"/i);
-  if (matches.length > 0) {
-    throw new Error(`Found ${matches.length} inline font-size styles in workspace-app.js (e.g. "${matches[0][0]}")`);
-  }
-});
-
-harness.test("T1.F7.2", "F7: Zero inline color hex styles in public/workspace-app.js", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  const matches = findMatches(code, /style="[^"]*color:\s*#[0-9a-fA-F]{3,8}[^"]*"/i);
-  if (matches.length > 0) {
-    throw new Error(`Found ${matches.length} inline color hex styles in workspace-app.js (e.g. "${matches[0][0]}")`);
-  }
-});
-
-harness.test("T1.F7.3", "F7: Zero inline background styles in public/workspace-app.js", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  const matches = findMatches(code, /style="[^"]*background:\s*#[0-9a-fA-F]{3,8}[^"]*"/i);
-  if (matches.length > 0) {
-    throw new Error(`Found ${matches.length} inline background styles in workspace-app.js (e.g. "${matches[0][0]}")`);
-  }
-});
-
-harness.test("T1.F7.4", "F7: Dynamic shiftDot.style.background mutation replaced with semantic class", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  if (/shiftDot\.style\.background\s*=/i.test(code)) {
-    throw new Error("workspace-app.js still contains dynamic JS style injection: shiftDot.style.background = ...");
-  }
-});
-
-harness.test("T1.F7.5", "F7: Zero hardcoded inline border or padding styles in workspace-shell.js", () => {
-  const code = readProjectFile("workspace-shell.js");
-  const matches = findMatches(code, /style="[^"]*(padding|border)[^"]*"/i);
-  if (matches.length > 0) {
-    throw new Error(`Found ${matches.length} inline padding/border styles in workspace-shell.js`);
   }
 });
 
@@ -781,10 +443,10 @@ harness.test("T1.F8.8", "F8: Public XML sitemap renders valid <urlset> with all 
   }
 });
 
-harness.test("T1.F8.9", "F8: Public robots.txt disallows /workspace/ and references sitemap", () => {
+harness.test("T1.F8.9", "F8: Public robots.txt allows crawling and references sitemap", () => {
   const robots = publicSiteModule.renderRobots();
-  if (!robots.includes("Disallow: /workspace/")) {
-    throw new Error("renderRobots() does not disallow /workspace/");
+  if (!robots.includes("Allow: /") || robots.includes("Disallow:")) {
+    throw new Error("renderRobots() should allow the whole public site");
   }
   if (!robots.includes("Sitemap:")) {
     throw new Error("renderRobots() missing Sitemap reference");
@@ -877,7 +539,7 @@ harness.test("T1.F10.5", "F10: Display hero font clamp lower bound does not exce
 
 // --- Feature F11: Privacy & Internal Routing Preservation ---
 harness.test("T1.F11.1", "F11: Exactly 0 personal email addresses in source files (excluding website-capture)", () => {
-  const files = ["public-site.mjs", "workspace-shell.js", "public/workspace-app.js", "public/site-interactions.js", "styles.css", "public-site.css"];
+  const files = ["public-site.mjs", "public/site-interactions.js", "public-site.css"];
   for (const f of files) {
     const content = readProjectFile(f);
     if (!content) continue;
@@ -890,7 +552,7 @@ harness.test("T1.F11.1", "F11: Exactly 0 personal email addresses in source file
 });
 
 harness.test("T1.F11.2", "F11: Exactly 0 personal 10-digit phone numbers or +91 strings in source files", () => {
-  const files = ["public-site.mjs", "workspace-shell.js", "public/workspace-app.js", "public/site-interactions.js"];
+  const files = ["public-site.mjs", "public/site-interactions.js"];
   for (const f of files) {
     const content = readProjectFile(f);
     if (!content) continue;
@@ -914,7 +576,7 @@ harness.test("T1.F11.3", "F11: Exactly 0 physical street addresses in rendered m
 });
 
 harness.test("T1.F11.4", "F11: Exactly 0 external HTTP/HTTPS network calls or external font CDNs", () => {
-  const files = ["public-site.mjs", "public/site-interactions.js", "public/workspace-app.js", "public-site.css", "styles.css"];
+  const files = ["public-site.mjs", "public/site-interactions.js", "public-site.css"];
   for (const f of files) {
     const content = readProjectFile(f);
     if (!content) continue;
@@ -972,30 +634,26 @@ harness.test("T1.F12.4", "F12: Audit log confirms Rule 6 (100% Tabular Numeral A
   }
 });
 
-harness.test("T1.F12.5", "F12: Audit log records verified status across all 40 views", () => {
+harness.test("T1.F12.5", "F12: Audit log records verified status across all 33 public routes", () => {
   const doc = readProjectFile("DESIGN.md");
   if (!doc) throw new Error("DESIGN.md not found");
-  if (!/34 views|27 public.*7 workspace|40 views|33 public.*7 workspace/i.test(doc)) {
-    throw new Error("DESIGN.md audit log does not document coverage of all 40 views");
+  if (!/33 public routes/i.test(doc)) {
+    throw new Error("DESIGN.md audit log does not document coverage of all 33 public routes");
   }
 });
 
 // --- Feature F13: WCAG 2.2 AA Accessibility & Motion ---
-harness.test("T1.F13.1", "F13: Accessible skip-to-content links present in both public and workspace shells", () => {
+harness.test("T1.F13.1", "F13: Accessible skip-to-content links present in public shell", () => {
   const home = publicSiteModule.renderPublicRequest("/");
   if (!home.body.includes("<a class=\"skip-link\" href=\"#main\">Skip to main content</a>")) {
     throw new Error("Public site missing accessible skip link to #main");
   }
-  if (!workspaceShell.includes("<a class=\"skip-link\" href=\"#app-view\">Skip to main content</a>")) {
-    throw new Error("Workspace shell missing accessible skip link to #app-view");
-  }
 });
 
 harness.test("T1.F13.2", "F13: High-contrast focus rings (:focus-visible) define outline >= 2px", () => {
-  const cssWms = readProjectFile("styles.css");
   const cssPub = readProjectFile("public-site.css");
-  if (!cssWms.includes(":focus-visible") || !cssPub.includes(":focus-visible")) {
-    throw new Error("Missing :focus-visible rules in styles.css or public-site.css");
+  if (!cssPub.includes(":focus-visible")) {
+    throw new Error("Missing :focus-visible rules in public-site.css");
   }
 });
 
@@ -1006,30 +664,23 @@ harness.test("T1.F13.3", "F13: Interactive touch targets meet minimum 24px requi
   }
 });
 
-harness.test("T1.F13.4", "F13: Mobile drawer and modal scripts support Escape key dismissal", () => {
+harness.test("T1.F13.4", "F13: Mobile drawer script supports Escape key dismissal", () => {
   const scriptSite = readProjectFile("public/site-interactions.js");
-  const scriptWms = readProjectFile("public/workspace-app.js");
-  if (!scriptSite.includes("Escape") || !scriptWms.includes("Escape")) {
-    throw new Error("site-interactions.js or workspace-app.js missing Escape key handler");
+  if (!scriptSite.includes("Escape")) {
+    throw new Error("site-interactions.js missing Escape key handler");
   }
 });
 
-harness.test("T1.F13.5", "F13: Both stylesheets implement @media (prefers-reduced-motion) blocks", () => {
-  const cssWms = readProjectFile("styles.css");
+harness.test("T1.F13.5", "F13: Public stylesheet implements @media (prefers-reduced-motion) blocks", () => {
   const cssPub = readProjectFile("public-site.css");
-  if (!cssWms.includes("prefers-reduced-motion") || !cssPub.includes("prefers-reduced-motion")) {
-    throw new Error("styles.css or public-site.css missing @media (prefers-reduced-motion) overrides");
+  if (!cssPub.includes("prefers-reduced-motion")) {
+    throw new Error("public-site.css missing @media (prefers-reduced-motion) overrides");
   }
 });
 
 // --- Feature F14: Build & Static Validation ---
 harness.test("T1.F14.1", "F14: Syntax check passes for proxy.js", () => {
   execSync("node --check proxy.js", { cwd: ROOT_DIR, stdio: "pipe" });
-});
-
-harness.test("T1.F14.2", "F14: Syntax check passes for public/workspace-app.js", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  new vm.Script(code, { filename: "public/workspace-app.js" });
 });
 
 harness.test("T1.F14.3", "F14: Syntax check passes for public/site-interactions.js", () => {
@@ -1042,13 +693,6 @@ harness.test("T1.F14.4", "F14: Syntax check passes for public-site.mjs", () => {
   if (!publicSiteModule.getPublicPaths) throw new Error("public-site.mjs exports missing");
 });
 
-harness.test("T1.F14.5", "F14: Syntax check passes for workspace-shell.js", () => {
-  if (typeof workspaceShell !== "string" || workspaceShell.length === 0) {
-    throw new Error("workspace-shell.js did not export non-empty workspaceShell string");
-  }
-});
-
-
 // =============================================================================
 // TIER 2: BOUNDARY & CORNER CASES (Stress, Edge Cases, Malformed States)
 // =============================================================================
@@ -1056,56 +700,6 @@ console.log("\n--- Executing Tier 2: Boundary & Corner Cases ---");
 harness.setTier("tier2");
 
 // --- Storage & State Resiliency Boundaries (12 tests) ---
-harness.test("T2.STOR.1", "STOR: Handling corrupted JSON string in localStorage recovers safely", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  // Inspect error handling in loadState
-  if (!code.includes("try") || !code.includes("catch")) {
-    throw new Error("loadState in workspace-app.js lacks try-catch block for JSON parsing errors");
-  }
-});
-
-harness.test("T2.STOR.2", "STOR: Empty JSON object in localStorage re-seeds default arrays", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  if (!code.includes("Array.isArray(saved.inventory)")) {
-    throw new Error("loadState does not validate Array.isArray for saved.inventory");
-  }
-});
-
-harness.test("T2.STOR.3", "STOR: Zero stock count (onHand: 0) handled gracefully in inventory items", () => {
-  const seed = evaluateWorkspaceSeedData();
-  const testItem = { ...seed.seedInventory[0], onHand: 0 };
-  if (testItem.onHand !== 0) throw new Error("Zero count mutation failed");
-});
-
-harness.test("T2.STOR.4", "STOR: Reserved stock exceeding onHand handled without negative crash", () => {
-  const seed = evaluateWorkspaceSeedData();
-  const item = seed.seedInventory[0];
-  const available = Math.max(0, item.onHand - (item.onHand + 5));
-  if (available < 0) throw new Error("Negative stock calculation");
-});
-
-harness.test("T2.STOR.5", "STOR: Missing movements array in saved state falls back to seedMovements", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  if (!code.includes("clone(seedMovements)")) {
-    throw new Error("loadState missing fallback clone(seedMovements)");
-  }
-});
-
-harness.test("T2.STOR.6", "STOR: legacy identifying text is normalized before rendering", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  if (!code.includes("function normalizeState(saved)") || !code.includes("settings: { ...seedSettings")) throw new Error("Saved data normalization is missing");
-});
-
-harness.test("T2.STOR.7", "STOR: legacy key is consulted only when current key is empty", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  if (!code.includes("rawNew === null ? localStorage.getItem(LEGACY_STORAGE_KEY) : null")) throw new Error("Legacy fallback can override current-key data");
-});
-
-harness.test("T2.STOR.8", "STOR: normalized legacy records are persisted under the current key", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  if (!code.includes("migrationNeeded = rawLegacy !== null") || !code.includes("if (migrationNeeded) saveState()")) throw new Error("Legacy migration does not persist normalized data");
-});
-
 harness.test("T2.STOR.9", "STOR: High order volume (1,000 synthetic entries) calculates sum correctly", () => {
   const orders = Array.from({ length: 1000 }, (_, i) => ({ units: i + 1, value: (i + 1) * 1000 }));
   const totalUnits = orders.reduce((acc, o) => acc + o.units, 0);
@@ -1168,44 +762,6 @@ harness.test("T2.SRCH.5", "SRCH: Public catalog search with uppercase query 'MCC
 harness.test("T2.SRCH.6", "SRCH: Public catalog search handles unicode characters without crash", () => {
   const page = renderPublicUrl("/products/?q=" + encodeURIComponent("स्विचगियर"));
   if (page.status !== 200) throw new Error("Unicode search query crashed handler");
-});
-
-harness.test("T2.SRCH.7", "SRCH: Workspace inventory search query filtering logic is case-insensitive", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  if (!code.includes("toLocaleLowerCase")) {
-    throw new Error("workspace-app.js search does not use toLocaleLowerCase");
-  }
-});
-
-harness.test("T2.SRCH.8", "SRCH: Workspace inventory pagination handles page out of range safely", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  if (!code.includes("Math.ceil") || !code.includes("inventoryPage")) {
-    throw new Error("workspace-app.js missing pagination bounds check");
-  }
-});
-
-harness.test("T2.SRCH.9", "SRCH: Workspace inventory sorting by SKU performs alphabetical comparison", () => {
-  const skus = ["PCC-630", "AMF-250", "MCC-400"];
-  skus.sort((a, b) => a.localeCompare(b));
-  if (skus[0] !== "AMF-250") throw new Error("Lexical sort error");
-});
-
-harness.test("T2.SRCH.10", "SRCH: Workspace inventory sorting by onHand performs numerical comparison", () => {
-  const items = [{ onHand: 14 }, { onHand: 4 }, { onHand: 26 }];
-  items.sort((a, b) => a.onHand - b.onHand);
-  if (items[0].onHand !== 4 || items[2].onHand !== 26) throw new Error("Numerical sort error");
-});
-
-harness.test("T2.SRCH.11", "SRCH: Workspace orders filtering by status 'Ready to pick' filters accurately", () => {
-  const seed = evaluateWorkspaceSeedData();
-  const ready = seed.seedOrders.filter(o => o.status === "Ready to pick");
-  if (ready.length < 1) throw new Error("Zero ready-to-pick orders in seed data");
-});
-
-harness.test("T2.SRCH.12", "SRCH: Workspace receipts filtering by status 'Received' filters accurately", () => {
-  const seed = evaluateWorkspaceSeedData();
-  const received = seed.seedReceipts.filter(r => r.status === "Received");
-  if (received.length < 1) throw new Error("Zero received items in seed receipts");
 });
 
 // --- Viewport Geometry & Responsive Math Boundaries (12 tests) ---
@@ -1276,22 +832,15 @@ harness.test("T2.RESP.11", "RESP: SLD console SVG specifies viewBox 0 0 440 160 
   }
 });
 
-harness.test("T2.RESP.12", "RESP: Tables declare .table-wrap or overflow-x: auto to prevent layout break", () => {
-  const cssWms = readProjectFile("styles.css");
-  if (!cssWms.includes(".table-wrap") && !cssWms.includes("overflow-x: auto")) {
-    throw new Error("styles.css missing .table-wrap overflow-x container rule");
-  }
-});
-
 // --- Color Science & OKLCH Gamut Boundaries (10 tests) ---
 harness.test("T2.COLR.1", "COLR: OKLCH surface tokens have Lightness L >= 0.90 (light) or L <= 0.25 (dark)", () => {
-  const css = readProjectFile("styles.css") + readProjectFile("public-site.css");
+  const css = readProjectFile("public-site.css");
   const tokens = extractOklchTokens(css);
   if (tokens.length === 0) throw new Error("No OKLCH tokens found in stylesheets");
 });
 
 harness.test("T2.COLR.2", "COLR: OKLCH canvas tokens have low Chroma C <= 0.030 for glare-free surface", () => {
-  const css = readProjectFile("styles.css");
+  const css = readProjectFile("public-site.css");
   const tokens = extractOklchTokens(css);
   const canvas = tokens.find(t => t.name.includes("canvas"));
   if (canvas) {
@@ -1440,42 +989,8 @@ harness.test("T2.DOM.3", "DOM: Indian numbering system groups correctly (1,00,00
 });
 
 harness.test("T2.DOM.4", "DOM: Tabular numeral CSS property declares font-variant-numeric: tabular-nums", () => {
-  const css = readProjectFile("styles.css");
-  if (!css.includes("tabular-nums")) throw new Error("styles.css missing tabular-nums");
-});
-
-harness.test("T2.DOM.5", "DOM: Empty table cell in receiving lines renders fallback text or dash", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  if (!code.includes("—") && !code.includes("-")) throw new Error("Missing dash fallback in tables");
-});
-
-harness.test("T2.DOM.6", "DOM: Modal container #modal-root initially exists in workspace-shell.js", () => {
-  if (!workspaceShell.includes('id="modal-root"')) {
-    throw new Error("workspace-shell.js missing #modal-root");
-  }
-});
-
-harness.test("T2.DOM.7", "DOM: Toast region #toast-region exists in workspace-shell.js", () => {
-  if (!workspaceShell.includes('id="toast-region"')) {
-    throw new Error("workspace-shell.js missing #toast-region");
-  }
-});
-
-harness.test("T2.DOM.8", "DOM: Breadcrumb current element has id crumb-current", () => {
-  if (!workspaceShell.includes('id="crumb-current"')) {
-    throw new Error("workspace-shell.js missing #crumb-current");
-  }
-});
-
-harness.test("T2.DOM.9", "DOM: SVG symbol library in workspace-shell contains at least 15 symbols", () => {
-  const count = (workspaceShell.match(/<symbol\s+id="/g) || []).length;
-  if (count < 15) throw new Error(`workspace-shell has ${count} symbols, expected >= 15`);
-});
-
-harness.test("T2.DOM.10", "DOM: SVG symbols declare viewBox='0 0 24 24'", () => {
-  if (!workspaceShell.includes('viewBox="0 0 24 24"')) {
-    throw new Error("SVG symbols missing viewBox='0 0 24 24'");
-  }
+  const css = readProjectFile("public-site.css");
+  if (!css.includes("tabular-nums")) throw new Error("public-site.css missing tabular-nums");
 });
 
 // --- Motion & Accessibility Boundaries (8 tests) ---
@@ -1485,8 +1000,8 @@ harness.test("T2.ACC.1", "ACC: prefers-reduced-motion overrides transition durat
 });
 
 harness.test("T2.ACC.2", "ACC: prefers-reduced-motion overrides animation duration to <= 0.01ms or none", () => {
-  const css = readProjectFile("styles.css");
-  if (!css.includes("prefers-reduced-motion")) throw new Error("Missing prefers-reduced-motion in styles.css");
+  const css = readProjectFile("public-site.css");
+  if (!css.includes("prefers-reduced-motion")) throw new Error("Missing prefers-reduced-motion in public-site.css");
 });
 
 harness.test("T2.ACC.3", "ACC: Mobile drawer close on Escape key restores focus to trigger button", () => {
@@ -1496,21 +1011,9 @@ harness.test("T2.ACC.3", "ACC: Mobile drawer close on Escape key restores focus 
   }
 });
 
-harness.test("T2.ACC.4", "ACC: Modal close restores focus to triggering element in workspace-app.js", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  if (!code.includes("modalReturnFocus")) {
-    throw new Error("workspace-app.js does not track modalReturnFocus");
-  }
-});
-
 harness.test("T2.ACC.5", "ACC: Touch target for .menu-toggle has dimensions >= 44x44px", () => {
   const css = readProjectFile("public-site.css");
   if (!css.includes("44px")) throw new Error("public-site.css lacks 44px menu-toggle size");
-});
-
-harness.test("T2.ACC.6", "ACC: Interactive tab controls have height >= 24px", () => {
-  const css = readProjectFile("styles.css");
-  if (!css.includes(".tab")) throw new Error("Missing .tab in styles.css");
 });
 
 harness.test("T2.ACC.7", "ACC: Tab focus traversal in open mobile drawer traps focus within container", () => {
@@ -1534,16 +1037,6 @@ harness.test("T2.ACC.8", "ACC: Skip link becomes visible on :focus", () => {
 console.log("\n--- Executing Tier 3: Cross-Feature Combinations ---");
 harness.setTier("tier3");
 
-harness.test("T3.INT.1", "INT: F1 ↔ F2: Tokens documented in DESIGN.md match CSS definitions in styles.css", () => {
-  const doc = readProjectFile("DESIGN.md");
-  const css = readProjectFile("styles.css");
-  if (!doc) throw new Error("DESIGN.md not found");
-  if (!css) throw new Error("styles.css not found");
-  if (!doc.includes("oklch(") || !css.includes("oklch(")) {
-    throw new Error("Token mismatch: oklch definitions missing in DESIGN.md or styles.css");
-  }
-});
-
 harness.test("T3.INT.2", "INT: F1 ↔ F2: Tokens documented in DESIGN.md match CSS definitions in public-site.css", () => {
   const doc = readProjectFile("DESIGN.md");
   const css = readProjectFile("public-site.css");
@@ -1558,63 +1051,6 @@ harness.test("T3.INT.3", "INT: F2 ↔ F8: Rendered public routes reference CSS c
   const home = publicSiteModule.renderPublicRequest("/");
   if (!home.body.includes("site-shell") || !home.body.includes("utility-bar")) {
     throw new Error("Public route missing core container classes");
-  }
-});
-
-harness.test("T3.INT.4", "INT: F3 ↔ F4: LocalStorage inventory state connects to Overview KPI count calculation", () => {
-  const seed = evaluateWorkspaceSeedData();
-  const totalUnits = seed.seedInventory.reduce((acc, i) => acc + i.onHand, 0);
-  if (totalUnits !== 140) {
-    throw new Error(`Calculated total units ${totalUnits}, expected 140`);
-  }
-});
-
-harness.test("T3.INT.5", "INT: F3 ↔ F4: Receiving schedule receipt lines match known inventory SKUs", () => {
-  const seed = evaluateWorkspaceSeedData();
-  const skus = new Set(seed.seedInventory.map(i => i.sku));
-  for (const receipt of seed.seedReceipts) {
-    if (receipt.lines) {
-      for (const line of receipt.lines) {
-        if (!skus.has(line.sku)) {
-          throw new Error(`Receipt ${receipt.id} references unknown SKU: ${line.sku}`);
-        }
-      }
-    }
-  }
-});
-
-harness.test("T3.INT.6", "INT: F3 ↔ F4: Order statuses map to valid workflow lifecycle states", () => {
-  const seed = evaluateWorkspaceSeedData();
-  const validStatuses = new Set(["Ready to pick", "Picking", "Packed", "Dispatched"]);
-  for (const order of seed.seedOrders) {
-    if (!validStatuses.has(order.status)) {
-      throw new Error(`Order ${order.id} has invalid status: ${order.status}`);
-    }
-  }
-});
-
-harness.test("T3.INT.7", "INT: F4 ↔ F5: Workspace table columns use .numeric with right-aligned tabular nums", () => {
-  const css = readProjectFile("styles.css");
-  if (!/\.numeric[^{]*\{[^}]*text-align:\s*right/i.test(css)) {
-    throw new Error("styles.css missing text-align: right on .numeric");
-  }
-  if (!/\.numeric[^{]*\{[^}]*tabular-nums/i.test(css)) {
-    throw new Error("styles.css missing tabular-nums on .numeric");
-  }
-});
-
-harness.test("T3.INT.8", "INT: F4 ↔ F6: Workspace action buttons define 8-state styling coverage", () => {
-  const css = readProjectFile("styles.css");
-  if (!css.includes(".button-primary") || !css.includes(".button-secondary")) {
-    throw new Error("styles.css missing button class definitions");
-  }
-});
-
-harness.test("T3.INT.9", "INT: F5 ↔ F7: Workspace templates use semantic CSS classes instead of inline styles", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  const inlineCount = (code.match(/style="/g) || []).length;
-  if (inlineCount > 0) {
-    throw new Error(`workspace-app.js still contains ${inlineCount} inline style attributes`);
   }
 });
 
@@ -1640,27 +1076,12 @@ harness.test("T3.INT.12", "INT: F8 ↔ F11: Public contact page provides Sales E
   }
 });
 
-harness.test("T3.INT.13", "INT: F4 ↔ F13: Workspace modal dialogs support keyboard focus trapping and Escape dismissal", () => {
-  const code = readProjectFile("public/workspace-app.js");
-  if (!code.includes("closeModal") || !code.includes("modalReturnFocus")) {
-    throw new Error("workspace-app.js missing modal dismissal or return focus logic");
-  }
-});
-
 harness.test("T3.INT.14", "INT: F8 ↔ F13: Public mobile drawer coordinates with aria-expanded and reduced motion", () => {
   const code = readProjectFile("public/site-interactions.js");
   if (!code.includes("aria-expanded")) {
     throw new Error("site-interactions.js missing aria-expanded toggle on mobile menu");
   }
 });
-
-harness.test("T3.INT.15", "INT: F3 ↔ F11: Demo settings reset preserves address privacy sanitization", () => {
-  const seed = evaluateWorkspaceSeedData();
-  if (/Former Site|Former Address/i.test(seed.seedSettings.address)) {
-    throw new Error("seedSettings contains unsanitized street address");
-  }
-});
-
 
 // =============================================================================
 // TIER 4: REAL-WORLD SCENARIOS (End-to-End User Workflows)
@@ -1700,37 +1121,6 @@ harness.test("T4.SCN.1", "SCN 1: EPC Tender Engineer Switchgear Specification Fl
   }
 });
 
-harness.test("T4.SCN.2", "SCN 2: Warehouse Supervisor Shift Management Flow", () => {
-  const seed = evaluateWorkspaceSeedData();
-  // Step 1: Verify 4 KPI cards calculate correctly from state
-  const skus = seed.seedInventory.length;
-  const units = seed.seedInventory.reduce((acc, i) => acc + i.onHand, 0);
-  const readyOrders = seed.seedOrders.filter(o => o.status !== "Dispatched").length;
-  const lowStock = seed.seedInventory.filter(i => i.onHand <= i.reorder).length;
-
-  if (skus !== 12 || units !== 140 || readyOrders !== 6 || lowStock !== 4) {
-    throw new Error(`Supervisor KPI calculation discrepancy: skus=${skus}, units=${units}, readyOrders=${readyOrders}, lowStock=${lowStock}`);
-  }
-});
-
-harness.test("T4.SCN.3", "SCN 3: Inbound Receiving Intake & Dock Operation Flow", () => {
-  const seed = evaluateWorkspaceSeedData();
-  const awaitingReceipt = seed.seedReceipts.find(r => r.status === "Awaiting");
-  if (!awaitingReceipt) throw new Error("No awaiting receipt found for dock intake");
-  if (awaitingReceipt.dock !== "Dock 02" || awaitingReceipt.id !== "GRN-26108") {
-    throw new Error(`Unexpected awaiting receipt: ${awaitingReceipt.id} at ${awaitingReceipt.dock}`);
-  }
-});
-
-harness.test("T4.SCN.4", "SCN 4: Outbound Dispatch Picking & Fulfillment Flow", () => {
-  const seed = evaluateWorkspaceSeedData();
-  const readyOrder = seed.seedOrders.find(o => o.status === "Ready to pick");
-  if (!readyOrder) throw new Error("No ready order for picking flow");
-  if (readyOrder.customer !== "Sample Customer A" || readyOrder.units !== 14) {
-    throw new Error(`Unexpected ready order: ${readyOrder.id} for ${readyOrder.customer}`);
-  }
-});
-
 harness.test("T4.SCN.5", "SCN 5: Industrial SCADA Telemetry & Breaker Operation Flow", () => {
   const home = publicSiteModule.renderPublicRequest("/");
   if (!home.body.includes("sld-console") || !home.body.includes("sld-breaker-btn")) {
@@ -1752,25 +1142,13 @@ harness.test("T4.SCN.6", "SCN 6: Mobile Navigation & Accessibility Trapping on 3
   }
 });
 
-harness.test("T4.SCN.7", "SCN 7: Warehouse Rack Map Inspection & Utilization Telemetry", () => {
-  const seed = evaluateWorkspaceSeedData();
-  const bayMap = new Map();
-  for (const item of seed.seedInventory) {
-    bayMap.set(item.bin, item);
-  }
-  if (!bayMap.has("A-02-01") || !bayMap.has("C-02-03")) {
-    throw new Error("Expected rack coordinates A-02-01 and C-02-03 not mapped to SKUs");
-  }
-});
-
 harness.test("T4.SCN.8", "SCN 8: WCAG 2.2 AA Reduced-Motion & Contrast Verification Flow", () => {
-  const cssWms = readProjectFile("styles.css");
   const cssPub = readProjectFile("public-site.css");
-  if (!cssWms.includes("prefers-reduced-motion") || !cssPub.includes("prefers-reduced-motion")) {
+  if (!cssPub.includes("prefers-reduced-motion")) {
     throw new Error("Missing prefers-reduced-motion override in stylesheets");
   }
-  if (!cssWms.includes("animation: none") && !/animation-duration:\s*0?\.01ms/i.test(cssWms)) {
-    throw new Error("prefers-reduced-motion in styles.css does not cancel animations");
+  if (!cssPub.includes("animation: none") && !/animation-duration:\s*0?\.01ms/i.test(cssPub)) {
+    throw new Error("prefers-reduced-motion in public-site.css does not cancel animations");
   }
 });
 

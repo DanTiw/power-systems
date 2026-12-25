@@ -275,25 +275,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .utility-separator { padding-inline: 4px; color: var(--border-dark-hairline); }
-.utility-workspace-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
-  border: 1px solid rgba(224, 122, 30, 0.35);
-  border-radius: 2px;
-  color: var(--ink-dark-primary);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .04em;
-  background: rgba(224, 122, 30, 0.08);
-  transition: border-color .16s ease, background-color .16s ease;
-}
-.utility-workspace-link:hover {
-  color: var(--ink-dark-primary);
-  border-color: var(--pub-saffron);
-  background: rgba(224, 122, 30, 0.2);
-}
 
 /* Header & Navigation */
 .site-header {
@@ -3466,7 +3447,6 @@ h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; word-break: break-wo
   .utility-branding { min-width: 0; gap: 6px; overflow: hidden; }
   .utility-pride-badge { flex: 0 0 auto; white-space: nowrap; font-size: 7.5px; letter-spacing: .06em; padding: 2px 5px; }
   .utility-separator { padding-inline: 3px; }
-  .utility-workspace-link { flex: 0 0 auto; font-size: 8px; padding: 2px 6px; white-space: nowrap; }
   .header-inner { min-height: 64px; gap: 8px; }
   .wordmark { font-size: 17px; gap: 8px; min-width: 0; }
 

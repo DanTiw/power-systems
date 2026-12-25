@@ -38,20 +38,6 @@ const nextConfig = {
       {
         source: "/IMG/:file(CERT_.*)",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }]
-      },
-      {
-        source: "/workspace/:path*",
-        headers: [
-          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" }
-        ]
-      },
-      {
-        source: "/workspace/",
-        headers: [
-          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" }
-        ]
       }
     ];
   }
